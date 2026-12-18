@@ -54,11 +54,11 @@ a:hover { color: var(--color-accent); }
 .work-item:hover .work-panel, .work-item:focus-visible .work-panel { box-shadow: var(--shadow-lg, var(--shadow-md)); transform: translateY(-3px); }
 .work-wash { position: absolute; inset: 0; }
 .story-glow { position: absolute; inset: -12%; background:
-    radial-gradient(circle at 24% 20%, color-mix(in oklch, var(--brand) 85%, white 6%), transparent 46%),
-    radial-gradient(circle at 78% 14%, color-mix(in oklch, var(--brand) 55%, white 30%), transparent 48%),
-    radial-gradient(circle at 60% 88%, color-mix(in oklch, var(--brand) 70%, black 10%), transparent 55%),
+    radial-gradient(circle at 24% 20%, color-mix(in oklch, var(--brand) 52%, white 38%), transparent 50%),
+    radial-gradient(circle at 78% 14%, color-mix(in oklch, var(--brand) 36%, white 58%), transparent 52%),
+    radial-gradient(circle at 60% 88%, color-mix(in oklch, var(--brand) 42%, white 38%), transparent 58%),
     var(--color-bg);
-  filter: blur(38px) saturate(1.3);
+  filter: blur(38px) saturate(1.1);
 }
 .work-pill { position: absolute; display: flex; align-items: center; gap: 0; font-size: 12.5px; color: #1b1a19; }
 .work-pill-meta { top: 16px; right: 16px; gap: 1px; }
@@ -75,12 +75,12 @@ a:hover { color: var(--color-accent); }
 }
 
 /* case thumbnails living inside .work-wash — schematic mockups, one accent hue each */
-.craft-thumb { position: relative; width: 100%; height: 100%; --brand: #0f9d78; }
-.craft-thumb img { position: absolute; left: 11%; right: 11%; top: 13%; bottom: 13%; width: auto; height: auto; max-width: none; object-fit: cover; object-position: 50% 30%; border-radius: 12px; box-shadow: 0 2px 6px rgba(20,22,28,0.10), 0 22px 44px rgba(20,22,28,0.20); }
-.nasym-thumb { position: relative; width: 100%; height: 100%; --brand: #e0574a; }
+.craft-thumb { position: relative; width: 100%; height: 100%; --brand: #2f8fd1; }
+.craft-thumb img { position: absolute; inset: 9%; margin: auto; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 14px 34px rgba(20,22,28,0.22)); }
+.nasym-thumb { position: relative; width: 100%; height: 100%; --brand: #2f9e6b; }
 .nasym-thumb-phone { position: absolute; height: 140%; width: auto; aspect-ratio: 440 / 916; left: 50%; top: 15%; transform: translateX(-50%); filter: drop-shadow(0 3px 8px rgba(20,22,28,0.12)) drop-shadow(0 18px 34px rgba(20,22,28,0.24)); }
 /* edge thumb: schematic browser chrome + token labels */
-.edge-thumb { position: relative; width: 100%; height: 100%; --et-r: 9px; --brand: #0078d4; --brand-ink: #005a9e; }
+.edge-thumb { position: relative; width: 100%; height: 100%; --et-r: 9px; --brand: #e07a5c; --brand-ink: #ad4a24; }
 .edge-thumb-win { position: absolute; left: 11%; right: 11%; top: 13%; bottom: 13%; background: #f3f3f3; border-radius: 12px; box-shadow: 0 2px 6px rgba(20,22,28,0.10), 0 22px 44px rgba(20,22,28,0.20); overflow: hidden; font-family: var(--font-body); display: flex; flex-direction: column; }
 .et-tabs { display: flex; align-items: flex-end; gap: 6px; padding: 10px 10px 0 calc(10px + var(--et-r)); background: #f3f3f3; }
 .et-tab { position: relative; padding: 9px 16px; display: flex; align-items: center; gap: 8px; font-size: 12px; color: #6b6a68; border-radius: var(--et-r) var(--et-r) 0 0; }
@@ -105,7 +105,7 @@ a:hover { color: var(--color-accent); }
 @media (max-width: 700px) { .et-tag { display: none; } }
 /* agent review: a content-review window showing a citation, a flagged
    unknown, and the final call handed back to the designer */
-.agent-review { position: relative; width: 100%; height: 100%; --brand: #6d4aff; --brand-ink: #4b2fd1; }
+.agent-review { position: relative; width: 100%; height: 100%; --brand: #4a63e8; --brand-ink: #2d3fa0; }
 .agent-review-win { position: absolute; left: 11%; right: 11%; top: 13%; bottom: 13%; background: #fff; border-radius: 12px; box-shadow: 0 2px 6px rgba(20,22,28,0.10), 0 22px 44px rgba(20,22,28,0.20); overflow: hidden; }
 .arw-bar { display: flex; align-items: center; gap: 8px; padding: 11px 16px; background: #f3f3f3; font-size: 12px; color: #4a4846; border-bottom: 1px solid #e2e2e2; }
 .arw-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--brand); flex: none; }
