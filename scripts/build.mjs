@@ -7,21 +7,59 @@
 //   node scripts/build.mjs                  # production build, base=/portfolio/, out=_site
 //   node scripts/build.mjs --base=/         # local build, served from the root
 //   node scripts/build.mjs --base=/ --out=_site_local
+//
+// Written against only old-style fs APIs (no cpSync/rmSync, added in Node
+// 16.7/14.14) so it also runs on older Node installs.
 
-import { cpSync, rmSync, mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { join, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  statSync,
+  copyFileSync,
+  unlinkSync,
+  rmdirSync,
+  readFileSync,
+  writeFileSync,
+} from 'fs';
+import { join, dirname } from 'path';
+import { fileURLToPath } from 'url';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 
 const args = Object.fromEntries(
   process.argv.slice(2).map((a) => {
     const [k, v] = a.replace(/^--/, '').split('=');
-    return [k, v ?? true];
+    return [k, v === undefined ? true : v];
   })
 );
-const base = args.base ?? '/portfolio/';
-const outDir = join(root, args.out ?? '_site');
+const base = args.base || '/portfolio/';
+const outDir = join(root, args.out || '_site');
+
+function removeDir(dir) {
+  if (!existsSync(dir)) return;
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const p = join(dir, entry.name);
+    if (entry.isDirectory()) removeDir(p);
+    else unlinkSync(p);
+  }
+  rmdirSync(dir);
+}
+
+function copyDir(src, dest) {
+  mkdirSync(dest, { recursive: true });
+  for (const entry of readdirSync(src, { withFileTypes: true })) {
+    const s = join(src, entry.name);
+    const d = join(dest, entry.name);
+    if (entry.isDirectory()) copyDir(s, d);
+    else copyFileSync(s, d);
+  }
+}
+
+function copyFile(src, dest) {
+  mkdirSync(dirname(dest), { recursive: true });
+  copyFileSync(src, dest);
+}
 
 const pages = [
   { src: 'index.dc.html', out: 'index.html' },
@@ -33,21 +71,21 @@ const pages = [
   { src: 'projects/crafting-inc.dc.html', out: 'projects/crafting-inc/index.html' },
 ];
 
-rmSync(outDir, { recursive: true, force: true });
+removeDir(outDir);
 mkdirSync(outDir, { recursive: true });
 
 // shared, unchanged at any depth (paths are anchored by <base href> in every page)
-cpSync(join(root, '_ds'), join(outDir, '_ds'), { recursive: true });
-cpSync(join(root, 'assets'), join(outDir, 'assets'), { recursive: true });
-if (existsSync(join(root, '.nojekyll'))) cpSync(join(root, '.nojekyll'), join(outDir, '.nojekyll'));
-cpSync(join(root, 'robots.txt'), join(outDir, 'robots.txt'));
-cpSync(join(root, 'image-slot.js'), join(outDir, 'image-slot.js'));
-cpSync(join(root, 'support.js'), join(outDir, 'support.js'));
+copyDir(join(root, '_ds'), join(outDir, '_ds'));
+copyDir(join(root, 'assets'), join(outDir, 'assets'));
+if (existsSync(join(root, '.nojekyll'))) copyFile(join(root, '.nojekyll'), join(outDir, '.nojekyll'));
+copyFile(join(root, 'robots.txt'), join(outDir, 'robots.txt'));
+copyFile(join(root, 'image-slot.js'), join(outDir, 'image-slot.js'));
+copyFile(join(root, 'support.js'), join(outDir, 'support.js'));
 
 for (const { src, out } of pages) {
   const html = readFileSync(join(root, src), 'utf8').replace(
     /<base href="[^"]*">/,
-    `<base href="${base}">`
+    '<base href="' + base + '">'
   );
   const outPath = join(outDir, out);
   mkdirSync(dirname(outPath), { recursive: true });
@@ -55,8 +93,8 @@ for (const { src, out } of pages) {
 }
 
 // nasym's own local asset subfolder (fig-assets.css, embedded component images, etc.)
-cpSync(join(root, 'projects/nasym'), join(outDir, 'projects/nasym'), { recursive: true });
+copyDir(join(root, 'projects/nasym'), join(outDir, 'projects/nasym'));
 
 // _source/ (raw design exports, drafts) is intentionally NOT copied — never deployed
 
-console.log(`Built ${pages.length} pages into ${outDir} (base=${base})`);
+console.log('Built ' + pages.length + ' pages into ' + outDir + ' (base=' + base + ')');

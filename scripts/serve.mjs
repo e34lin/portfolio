@@ -2,21 +2,21 @@
 // Zero-dependency static file server for previewing a built site.
 // Usage: node scripts/serve.mjs [--dir=_site] [--port=8080]
 
-import http from 'node:http';
-import { createReadStream, existsSync, statSync } from 'node:fs';
-import { extname, join, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import http from 'http';
+import { createReadStream, existsSync, statSync } from 'fs';
+import { extname, join, dirname } from 'path';
+import { fileURLToPath } from 'url';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 
 const args = Object.fromEntries(
   process.argv.slice(2).map((a) => {
     const [k, v] = a.replace(/^--/, '').split('=');
-    return [k, v ?? true];
+    return [k, v === undefined ? true : v];
   })
 );
-const dir = join(root, args.dir ?? '_site');
-const port = Number(args.port ?? process.env.PORT ?? 8080);
+const dir = join(root, args.dir || '_site');
+const port = Number(args.port || process.env.PORT || 8080);
 
 const types = {
   '.html': 'text/html; charset=utf-8',
@@ -34,7 +34,7 @@ const types = {
 };
 
 if (!existsSync(dir)) {
-  console.error(`No build found at ${dir}. Run "npm run build:local" first.`);
+  console.error('No build found at ' + dir + '. Run "npm run build:local" first.');
   process.exit(1);
 }
 
@@ -54,5 +54,5 @@ http
     createReadStream(filePath).pipe(res);
   })
   .listen(port, () => {
-    console.log(`Serving ${dir} at http://localhost:${port}/`);
+    console.log('Serving ' + dir + ' at http://localhost:' + port + '/');
   });
