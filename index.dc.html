@@ -71,7 +71,7 @@ a:hover { color: var(--color-accent); }
 .mini { display: grid; grid-template-columns: 76px minmax(0,1fr); gap: var(--space-4); align-items: start; text-decoration: none; color: inherit; padding-top: var(--space-4); border-top: 1px solid var(--color-divider); }
 .mini-fig { margin: 0; border-radius: var(--radius-md); overflow: hidden; }
 .mini-fig image-slot { display: block; width: 100%; aspect-ratio: 1/1; transition: transform 420ms cubic-bezier(.2,.6,.2,1); }
-.mini:hover .nasym-thumb, .mini:hover .craft-thumb, .mini:hover .agent-thumb, .lead:hover .craft-thumb { transform: scale(1.03); }
+.mini:hover .nasym-thumb, .mini:hover .craft-thumb, .lead:hover .craft-thumb, .lead:hover .agent-review { transform: scale(1.03); }
 .craft-thumb { position: relative; overflow: hidden; width: 100%; }
 .craft-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 42%; }
 .mini-fig .craft-thumb { aspect-ratio: 1/1; }
@@ -110,16 +110,20 @@ a:hover { color: var(--color-accent); }
 .more[data-also="cards"] .mini-fig .edge-thumb { aspect-ratio: 16/10; }
 .more[data-also="gallery"] .mini-fig .edge-thumb { aspect-ratio: 3/2; }
 @media (max-width: 700px) { .et-tag { font-size: 9.5px; } }
-/* agent thumb: schematic citation chip beside drafted copy */
-.agent-thumb { position: relative; overflow: hidden; width: 100%; aspect-ratio: 1/1; background: radial-gradient(circle at 25% 20%, color-mix(in oklch, var(--color-accent) 16%, transparent), transparent 55%), var(--color-bg); }
-.agent-card { position: absolute; left: 10%; right: 10%; top: 14%; bottom: 14%; background: #fff; border-radius: 10px; box-shadow: 0 10px 26px rgba(20,22,28,0.14); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; justify-content: center; }
-.agent-line { height: 8px; border-radius: 4px; background: #ececec; }
-.agent-line.s { width: 58%; }
-.agent-line.m { width: 82%; }
-.agent-chip { align-self: flex-start; margin-top: 2px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; line-height: 1; padding: 6px 9px; border-radius: 6px; background: var(--color-accent-100); border: 1px solid var(--color-accent-300); color: var(--color-accent-700); }
-.more[data-also="imagetop"] .mini-fig .agent-thumb { aspect-ratio: 4/3; }
-.more[data-also="cards"] .mini-fig .agent-thumb { aspect-ratio: 16/10; }
-.more[data-also="gallery"] .mini-fig .agent-thumb { aspect-ratio: 3/2; }
+/* agent review: a content-review window showing a citation, a flagged
+   unknown, and the final call handed back to the designer */
+.agent-review { position: relative; overflow: hidden; width: 100%; aspect-ratio: 16/10; background: radial-gradient(circle at 20% 15%, color-mix(in oklch, var(--color-accent) 14%, transparent), transparent 55%), radial-gradient(circle at 90% 100%, color-mix(in oklch, var(--color-accent) 10%, transparent), transparent 50%), var(--color-bg); }
+.agent-review-win { position: absolute; left: 7%; right: -10%; top: 12%; bottom: -6%; background: #fff; border-radius: 12px 0 0 0; box-shadow: 0 2px 6px rgba(20,22,28,0.08), 0 22px 44px rgba(20,22,28,0.16); overflow: hidden; }
+.arw-bar { display: flex; align-items: center; gap: 8px; padding: 11px 16px; background: #f3f3f3; font-size: 12px; color: #4a4846; border-bottom: 1px solid #e2e2e2; }
+.arw-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-accent); flex: none; }
+.arw-body { padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.arw-l { width: 86%; height: 9px; border-radius: 4px; background: #e2e2e2; }
+.arw-l.s { width: 54%; }
+.arw-chip { font-size: 11px; line-height: 1.3; padding: 7px 10px; border-radius: 7px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.arw-chip[data-k="cite"] { background: var(--color-accent-100); border: 1px solid var(--color-accent-300); color: var(--color-accent-700); }
+.arw-chip[data-k="flag"] { background: #fdf3e7; border: 1px solid #f0d9b5; color: #8a5a10; }
+.arw-stamp { position: absolute; right: 7%; bottom: 10%; font-size: 11px; letter-spacing: 0.02em; padding: 8px 12px; border-radius: 8px; background: #1b1a19; color: #fff; box-shadow: 0 8px 20px rgba(20,22,28,0.22); }
+@media (max-width: 700px) { .arw-stamp { display: none; } }
 .mini-n { font-family: var(--display); font-weight: 400; font-size: 20px; line-height: 1; color: var(--color-accent-700); margin: 0 0 8px; }
 .mini-title { font-family: var(--display); font-weight: 400; font-size: 21px; line-height: 1.12; margin: 0 0 5px; }
 .mini-role { font-size: 11.5px; letter-spacing: 0.05em; text-transform: uppercase; color: color-mix(in srgb, var(--color-text) 55%, transparent); margin: 0 0 6px; }
@@ -245,18 +249,28 @@ footer { display: flex; flex-wrap: wrap; align-items: baseline; justify-content:
         </div></figure>
       </a>
 
-      <sc-if value="{{ craftFeatured }}" hint-placeholder-val="{{ false }}">
-        <a class="lead" href="projects/crafting-inc/">
-          <div class="lead-body">
-            <p class="lead-num">02</p>
-            <h2 class="lead-title">Crafting Sandbox</h2>
-            <p class="lead-role">Developer tools · Web app</p>
-            <p class="lead-copy">A single-machine interface for cloud dev environments, without disrupting existing multi-service users.</p>
-            <span class="lead-arrow">View case study →</span>
+      <a class="lead" href="projects/edge-agent/">
+        <div class="lead-body">
+          <p class="lead-num">02</p>
+          <h2 class="lead-title">Edge Agents</h2>
+          <p class="lead-role">AI tooling · Content design</p>
+          <p class="lead-copy">Scoping an AI content-design skill that cites its sources and always hands the final copy back to a person.</p>
+          <span class="lead-arrow">View case study →</span>
+        </div>
+        <figure class="lead-fig"><div class="agent-review" style="transition: transform 420ms cubic-bezier(.2,.6,.2,1);" role="img" aria-label="Schematic of a content review: drafted copy, a citation, a flagged unknown, and the final call left to the designer">
+          <div class="agent-review-win">
+            <div class="arw-bar"><span class="arw-dot"></span>Content review · edge-ui-design</div>
+            <div class="arw-body">
+              <div class="arw-l"></div>
+              <div class="arw-l"></div>
+              <div class="arw-l s"></div>
+              <span class="arw-chip" data-k="cite">Cites: Settings writing guidance §4.2</span>
+              <span class="arw-chip" data-k="flag">Flagged: tone unclear for this case</span>
+            </div>
           </div>
-          <figure class="lead-fig"><div class="craft-thumb" style="aspect-ratio: 16/10; transition: transform 420ms cubic-bezier(.2,.6,.2,1);"><img src="assets/craft-laptop.png" alt="The Crafting Sandbox dashboard"></div></figure>
-        </a>
-      </sc-if>
+          <span class="arw-stamp">Final call → Designer</span>
+        </div></figure>
+      </a>
 
     </div>
   </section>
@@ -275,17 +289,15 @@ footer { display: flex; flex-wrap: wrap; align-items: baseline; justify-content:
           </div>
         </a>
       </sc-if>
-      <sc-if value="{{ craftMinor }}" hint-placeholder-val="{{ true }}">
-        <a class="mini" href="projects/crafting-inc/">
-          <figure class="mini-fig"><div class="craft-thumb" style="border-radius: 10px; transition: transform 420ms cubic-bezier(.2,.6,.2,1);"><img src="assets/craft-laptop.png" alt="The Crafting Sandbox dashboard"></div></figure>
-          <div>
-            <p class="mini-n">02</p>
-            <p class="mini-title">Crafting Sandbox</p>
-            <p class="mini-role">Developer tools · Web app</p>
-            <p class="mini-copy">A single-machine interface for cloud dev environments, without disrupting existing multi-service users.</p>
-          </div>
-        </a>
-      </sc-if>
+      <a class="mini" href="projects/crafting-inc/">
+        <figure class="mini-fig"><div class="craft-thumb" style="border-radius: 10px; transition: transform 420ms cubic-bezier(.2,.6,.2,1);"><img src="assets/craft-laptop.png" alt="The Crafting Sandbox dashboard"></div></figure>
+        <div>
+          <p class="mini-n">02</p>
+          <p class="mini-title">Crafting Sandbox</p>
+          <p class="mini-role">Developer tools · Web app</p>
+          <p class="mini-copy">A single-machine interface for cloud dev environments, without disrupting existing multi-service users.</p>
+        </div>
+      </a>
       <a class="mini" href="projects/nasym/">
         <figure class="mini-fig"><div class="nasym-thumb" style="border-radius: 10px; transition: transform 420ms cubic-bezier(.2,.6,.2,1);"><div class="nasym-thumb-phone"><img src="assets/nasym-cover.svg" alt="The NaSYMSurgical app" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;"><img src="assets/nasym-mesh.png" alt="" style="position:absolute;left:20.55%;top:27.36%;width:58.95%;height:40.65%;object-fit:fill;"></div></div></figure>
         <div>
@@ -293,22 +305,6 @@ footer { display: flex; flex-wrap: wrap; align-items: baseline; justify-content:
           <p class="mini-title">NaSYMSurgical</p>
           <p class="mini-role">Mobile product · Medical UX</p>
           <p class="mini-copy">Real-time nasal symmetry measurement for rhinoplasty, on hardware surgeons already carry.</p>
-        </div>
-      </a>
-      <a class="mini" href="projects/edge-agent/">
-        <figure class="mini-fig"><div class="agent-thumb" role="img" aria-label="Schematic of a citation chip beside drafted copy">
-          <div class="agent-card">
-            <div class="agent-line m"></div>
-            <div class="agent-line"></div>
-            <div class="agent-line s"></div>
-            <span class="agent-chip">Source: writing guidance</span>
-          </div>
-        </div></figure>
-        <div>
-          <p class="mini-n">04</p>
-          <p class="mini-title">Edge Agents</p>
-          <p class="mini-role">AI tooling · Content design</p>
-          <p class="mini-copy">Scoping an AI content-design skill that cites its sources and always hands the final copy back to a person.</p>
         </div>
       </a>
     </div>
