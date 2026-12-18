@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<base href="/portfolio/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/liz-modernist-70284a96-fc1c-4876-8891-e6e8d24beee1/styles.css">
+<script src="_ds/liz-modernist-70284a96-fc1c-4876-8891-e6e8d24beee1/_ds_bundle.js"></script>
+<script src="image-slot.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<title>Edge Agents — Elizabeth Lin</title>
+<meta name="description" content="Case study: the content-design skill inside Edge Agents, Copilot's internal toolkit for the Edge team, and the scoping decisions that keep it a reviewer with sources instead of an autocomplete.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta property="og:title" content="Edge Agents — Elizabeth Lin">
+<meta property="og:description" content="Teaching Copilot to cite its sources: scoping an AI content-design skill that drafts and reviews, but always hands the final call back to a person.">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary">
+<style>
+:root { --display: "Instrument Serif", Georgia, serif; --leading: 26px; --edge: clamp(20px, 5vw, 72px); --measure: 58ch; --label-ink: color-mix(in srgb, var(--color-text) 70%, transparent); }
+body { margin: 0; text-wrap: pretty; }
+a { color: var(--color-accent-700); }
+a:hover { color: var(--color-accent); }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 var(--edge); }
+.nav { padding-inline: max(var(--edge), calc((100% - 1160px) / 2 + var(--edge))); position: sticky; top: 0; z-index: 10; }
+.nav a.nav-brand { font-size: 18px; font-family: var(--font-heading); font-weight: var(--font-heading-weight); color: var(--color-text); }
+.nav a.nav-brand:hover { color: var(--color-accent); }
+.backlink { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; letter-spacing: 0.01em; text-decoration: none; color: color-mix(in srgb, var(--color-text) 76%, transparent); padding: calc(1.1 * var(--leading)) 0 0; }
+.backlink:hover { color: var(--color-accent); }
+.backlink + .header { padding-top: calc(1.1 * var(--leading)); }
+.backlink span { font-size: 15px; line-height: 1; }
+.kicker { display: block; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent-700); margin: 0 0 var(--space-3); }
+.header { padding: calc(2.4 * var(--leading)) 0 calc(1.8 * var(--leading)); }
+.display { font-family: var(--display); font-weight: 400; font-size: clamp(32px, 4.6vw, 52px); line-height: 1.04; letter-spacing: -0.015em; margin: 0; max-width: 20ch; }
+.hero-q { font-size: 18px; line-height: 1.55; max-width: 58ch; margin: var(--space-4) 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent); }
+.meta-row { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); row-gap: var(--space-4); column-gap: var(--space-6); margin-top: var(--space-6); align-items: start; }
+.meta-label { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--label-ink); margin: 0 0 4px; }
+.meta-value { font-size: 15px; margin: 0; font-family: var(--font-heading); font-weight: var(--font-heading-weight); }
+.hero-figure { margin: 0 0 calc(0.6 * var(--leading)); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-md); }
+.hero-figure image-slot { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+
+[data-div="none"] .panel { border-top-color: transparent; }
+.panel { display: grid; grid-template-columns: minmax(0,190px) minmax(0,1fr); gap: var(--space-3) clamp(24px,4vw,64px); align-items: start; padding: calc(1.7 * var(--leading)) 0; border-top: 1px solid var(--color-divider); }
+.panel > .section-title { grid-column: 1; grid-row: 1; }
+.panel > :not(.section-title) { grid-column: 2; }
+.section-title { font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 17.5px; line-height: 1.3; letter-spacing: -0.005em; margin: 0; color: var(--color-text); }
+[data-st="caps"] .section-title { font-size: 12.5px; letter-spacing: 0.11em; text-transform: uppercase; color: var(--label-ink); }
+[data-st="accent"] .section-title { color: var(--color-accent-700); }
+[data-st="ticked"] .section-title { position: relative; padding-left: 16px; }
+[data-st="ticked"] .section-title::before { content: ""; position: absolute; left: 0; top: 0.42em; width: 7px; height: 7px; border-radius: 50%; background: var(--color-accent); }
+.section-body { font-size: 16px; line-height: 1.6; max-width: var(--measure); margin: 0; color: color-mix(in srgb, var(--color-text) 82%, transparent); }
+.section-body + .section-body { margin-top: var(--space-3); }
+.lede { font-size: 17.5px; line-height: 1.55; color: var(--color-text); }
+
+.chapter { display: flex; align-items: center; gap: clamp(14px,2vw,22px); margin: calc(2.6 * var(--leading)) 0 0; }
+.chapter[data-ch="band"] { padding: 15px clamp(20px,2.4vw,28px); border-radius: var(--radius-md); background: var(--color-accent); color: var(--color-bg); box-shadow: var(--shadow-sm); }
+.chapter[data-ch="tint"] { padding: 15px clamp(20px,2.4vw,28px); border-radius: var(--radius-md); background: var(--color-accent-100); border: 1px solid var(--color-accent-300); color: var(--color-accent-700); }
+.chapter[data-ch="rule"] { display: block; padding-top: calc(1.1 * var(--leading)); border-top: 1px solid var(--color-accent); color: var(--color-accent-700); }
+.chapter[data-ch="eyebrow"] { display: block; padding-top: calc(1.1 * var(--leading)); border-top: 1px solid var(--color-divider); }
+.chapter[data-ch="eyebrow"] .chapter-t { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent); }
+.chapter[data-ch="number"] { padding-top: calc(1.1 * var(--leading)); border-top: 1px solid var(--color-divider); display: block; }
+.chapter[data-ch="large"] { display: block; padding-top: calc(1.4 * var(--leading)); }
+.chapter[data-ch="large"] .chapter-t { font-size: clamp(38px,5vw,60px); line-height: 1; letter-spacing: -0.03em; }
+.chapter[data-ch="rule"] .chapter-t, .chapter[data-ch="number"] .chapter-t { font-size: clamp(28px,3.4vw,40px); line-height: 1.05; letter-spacing: -0.025em; }
+.chapter-t { font-family: var(--display); font-weight: 400; font-size: clamp(19px,2.1vw,24px); line-height: 1.2; letter-spacing: -0.01em; margin: 0; }
+.chapter + .panel { border-top: 0; padding-top: calc(1.5 * var(--leading)); }
+[data-rail-target] { scroll-margin-top: 90px; }
+
+.list { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-3); max-width: 68ch; }
+.list li { font-size: 16px; line-height: 1.6; color: color-mix(in srgb, var(--color-text) 82%, transparent); padding-left: 18px; position: relative; }
+.list li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 6px; height: 6px; border-radius: 50%; background: var(--color-accent); }
+.list li strong { color: var(--color-text); font-weight: 600; }
+
+.cards3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: clamp(20px,2.6vw,32px); margin-top: var(--space-4); }
+.tcard { padding: 18px 20px; border-radius: var(--radius-md); background: var(--glass-bg); border: 1px solid var(--glass-border); box-shadow: var(--shadow-sm); }
+.tcard-k { font-size: 10.5px; letter-spacing: 0.11em; text-transform: uppercase; color: var(--color-accent); margin: 0 0 8px; font-family: var(--font-heading); font-weight: var(--font-heading-weight); }
+.tcard-n { font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 15px; margin: 0 0 6px; }
+.tcard-b { font-size: 14.5px; line-height: 1.55; margin: 0; color: color-mix(in srgb, var(--color-text) 78%, transparent); }
+
+.pull { margin: var(--space-4) 0 0; padding: 20px 24px; border-radius: var(--radius-md); background: var(--color-accent-100); border: 1px solid var(--color-accent-300); font-size: 16.5px; line-height: 1.55; color: var(--color-accent-700); max-width: 62ch; }
+
+.case { margin: var(--space-4) 0 0; padding: clamp(20px,2.4vw,28px); border-radius: var(--radius-md); background: var(--glass-bg); border: 1px solid var(--glass-border); box-shadow: var(--shadow-sm); }
+.case-k { font-size: 10.5px; letter-spacing: 0.11em; text-transform: uppercase; color: var(--color-accent); margin: 0 0 10px; font-family: var(--font-heading); font-weight: var(--font-heading-weight); }
+.case p.section-body { max-width: 64ch; }
+
+/* draft placeholder marker — remove the data-tbd styling once real content replaces the bracketed text */
+[data-tbd] { border: 1px dashed var(--color-accent-300); background: color-mix(in srgb, var(--color-accent) 6%, var(--glass-bg)); }
+[data-tbd]::before { content: "PLACEHOLDER"; display: block; font-size: 10px; letter-spacing: 0.12em; font-family: var(--font-heading); font-weight: var(--font-heading-weight); color: var(--color-accent-700); margin-bottom: 8px; }
+
+.inline-fig { margin: var(--space-4) 0 0; overflow: hidden; border-radius: var(--radius-md); }
+.inline-fig image-slot { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; transition: transform 420ms cubic-bezier(.2,.6,.2,1); }
+.inline-fig:hover image-slot { transform: scale(1.02); }
+.inline-fig figcaption { font-size: 13px; line-height: 1.45; margin-top: 10px; color: var(--label-ink); }
+.panel > .cards3, .panel > .case { grid-column: 2; }
+
+.rail { display: none; }
+@media (min-width: 1560px) {
+  .rail { display: block; position: fixed; top: 50%; transform: translateY(-50%); left: calc((100vw - 1160px) / 2 - 188px); width: 164px; z-index: 5; }
+  .rail-grp { margin: 0 0 18px; }
+  .rail-grp:last-child { margin-bottom: 0; }
+  .rail-h { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent-700); margin: 0 0 7px; font-family: var(--font-heading); font-weight: var(--font-heading-weight); }
+  .rail a { display: block; font-size: 12px; line-height: 1.45; padding: 3px 0 3px 14px; text-decoration: none; color: var(--label-ink); border-left: 1px solid var(--color-divider); transition: color 120ms ease, border-color 120ms ease; }
+  .rail a:hover { color: var(--color-text); border-left-color: var(--color-accent-300); }
+  .rail a[data-active] { color: var(--color-text); border-left-color: var(--color-accent); }
+}
+
+.next { margin: 0 0 calc(2 * var(--leading)); padding: clamp(28px,3vw,44px); border-radius: var(--radius-lg); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-3) clamp(24px,3vw,40px); text-decoration: none; background: var(--glass-bg); border: 1px solid var(--glass-border); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); box-shadow: var(--shadow-sm); color: var(--color-text); transition: box-shadow 200ms ease, transform 200ms ease; }
+.next:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+.next-body { max-width: 46ch; }
+.next-label { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 6px; opacity: 0.85; }
+.next-title { font-family: var(--display); font-weight: 400; font-size: clamp(24px,3vw,34px); margin: 0; letter-spacing: -0.01em; }
+.next-desc { font-size: 15px; line-height: 1.55; margin: 0 0 10px; color: color-mix(in srgb, var(--color-text) 78%, transparent); }
+.next-go { font-size: 12.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent-700); }
+.next-fig { margin: 0; width: clamp(140px, 22%, 220px); flex: none; border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-sm); }
+@media (max-width: 700px) { .next-fig { display: none; } }
+
+/* Edge schematic, reused for the "next project" card linking back to the Edge case study */
+.edge-thumb { position: relative; overflow: hidden; width: 100%; aspect-ratio: 4/3; background: radial-gradient(circle at 20% 15%, color-mix(in oklch, var(--et-brand) 14%, transparent), transparent 55%), radial-gradient(circle at 90% 100%, color-mix(in oklch, var(--et-brand) 12%, transparent), transparent 50%), var(--color-bg); --et-r: 9px; --et-brand: #0078d4; --et-brand-ink: #005a9e; }
+.edge-thumb-win { position: absolute; left: 9%; right: -14%; top: 15%; bottom: -8%; background: #f3f3f3; border-radius: 12px 0 0 0; box-shadow: 0 2px 6px rgba(20,22,28,0.08), 0 22px 44px rgba(20,22,28,0.16); overflow: hidden; font-family: var(--font-body); }
+.et-tabs { display: flex; align-items: flex-end; gap: 6px; padding: 10px 10px 0 calc(10px + var(--et-r)); background: #f3f3f3; }
+.et-tab { position: relative; padding: 9px 16px; display: flex; align-items: center; gap: 8px; font-size: 12px; color: #6b6a68; border-radius: var(--et-r) var(--et-r) 0 0; }
+.et-tab[data-on] { background: #fff; color: #1b1a19; }
+.et-tab[data-on]::before, .et-tab[data-on]::after { content: ""; position: absolute; bottom: 0; width: var(--et-r); height: var(--et-r); background: #fff; }
+.et-tab[data-on]::before { left: calc(-1 * var(--et-r)); -webkit-mask: radial-gradient(circle at 0 0, transparent calc(var(--et-r) - .5px), #000 var(--et-r)); mask: radial-gradient(circle at 0 0, transparent calc(var(--et-r) - .5px), #000 var(--et-r)); }
+.et-tab[data-on]::after { right: calc(-1 * var(--et-r)); -webkit-mask: radial-gradient(circle at 100% 0, transparent calc(var(--et-r) - .5px), #000 var(--et-r)); mask: radial-gradient(circle at 100% 0, transparent calc(var(--et-r) - .5px), #000 var(--et-r)); }
+.et-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--et-brand); }
+.et-bar { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: #fff; border-bottom: 1px solid #e2e2e2; }
+.et-ico { width: 14px; height: 14px; border-radius: 4px; background: #6b6a68; opacity: 0.35; flex: none; }
+.et-omni { flex: 1; height: 28px; border-radius: 14px; background: #f3f3f3; border: 1px solid #e2e2e2; display: flex; align-items: center; gap: 8px; padding: 0 12px; font-size: 11.5px; color: #6b6a68; }
+.et-lock { width: 10px; height: 10px; border-radius: 2px; background: var(--et-brand); flex: none; }
+.et-body { padding: 18px 20px; display: grid; gap: 10px; background: #fff; }
+.et-h { width: 44%; height: 12px; border-radius: 4px; background: #e2e2e2; }
+.et-l { width: 78%; height: 8px; border-radius: 4px; background: #ececec; }
+.et-l.s { width: 60%; }
+.et-btn { width: max-content; margin-top: 6px; padding: 7px 14px; border-radius: 7px; background: var(--et-brand); color: #fff; font-size: 11px; font-weight: 600; }
+.next-fig .et-tab { font-size: 10px; padding: 8px 10px; white-space: nowrap; }
+.next-fig .et-body { padding: 12px 14px; }
+
+footer.credits { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-3) var(--space-6); padding: calc(1.2 * var(--leading)) 0 calc(2 * var(--leading)); margin-top: calc(0.6 * var(--leading)); border-top: 1px solid var(--color-divider); font-size: 13px; color: var(--label-ink); }
+.cred-name { font-family: var(--display); font-weight: 400; font-size: 19px; line-height: 1; color: var(--color-text); margin: 0; }
+.cred-links { display: flex; gap: var(--space-4); flex-wrap: wrap; }
+.cred-links a { color: var(--label-ink); text-decoration: none; border-bottom: 1px solid var(--color-divider); padding-bottom: 2px; }
+.cred-links a:hover { color: var(--color-accent); border-bottom-color: var(--color-accent); }
+.cred-year { margin: 0; }
+
+@media (max-width: 800px) {
+  .panel { grid-template-columns: 1fr; }
+  .panel > .section-title, .panel > :not(.section-title) { grid-column: 1; }
+  .meta-row { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+.reveal { opacity: 0; transform: translateY(10px); transition: opacity 500ms cubic-bezier(.33,0,.35,1), transform 500ms cubic-bezier(.16,.7,.28,1); }
+.reveal.is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal, .reveal.is-in { opacity: 1; transform: none; transition: none; } }
+.progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 20; pointer-events: none; }
+.progress span { display: block; height: 100%; width: 0%; background: var(--color-accent); transition: width 90ms linear; }
+
+@keyframes dcFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes dcLift { from { transform: translateY(13px); } to { transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .nav { animation: dcFade 600ms cubic-bezier(.33,0,.35,1) both; }
+  .backlink { animation: dcFade 660ms cubic-bezier(.33,0,.35,1) both, dcLift 660ms cubic-bezier(.16,.7,.28,1) both; animation-delay: 80ms; }
+  .header > * { --i: 0; animation: dcFade 700ms cubic-bezier(.33,0,.35,1) both, dcLift 700ms cubic-bezier(.16,.7,.28,1) both; animation-delay: calc(140ms + var(--i) * 78ms); }
+  .header > :nth-child(2) { --i: 1; }
+  .header > :nth-child(3) { --i: 2; }
+  .header > :nth-child(4) { --i: 3; }
+  .hero-figure { transition-duration: 740ms; transition-timing-function: cubic-bezier(.33,0,.35,1), cubic-bezier(.16,.7,.28,1); transition-delay: 470ms; }
+}
+</style>
+</helmet>
+<div data-st="{{ titleStyle }}" data-div="{{ dividerStyle }}">
+<div class="progress"><span></span></div>
+<nav class="nav">
+  <a href="./" class="nav-brand" style="text-decoration:none;">Elizabeth Lin</a>
+  <a href="./#work">Work</a>
+  <a href="about/">About</a>
+  <a href="assets/resume.pdf" target="_blank" rel="noopener">Resume</a>
+  <a href="mailto:lizlin.lin@gmail.com"><button type="button" class="btn btn-primary">Get in touch</button></a>
+</nav>
+<nav class="rail" aria-label="Sections">
+  <div class="rail-grp">
+    <p class="rail-h">Overview</p>
+    <a href="#thread">The thread</a>
+    <a href="#toolkit">How it's organized</a>
+  </div>
+  <div class="rail-grp">
+    <p class="rail-h">Owning it</p>
+    <a href="#skill">What I built</a>
+  </div>
+  <div class="rail-grp">
+    <p class="rail-h">Scoping it down</p>
+    <a href="#scope">What didn't work</a>
+    <a href="#trial">A narrower trial</a>
+  </div>
+  <div class="rail-grp">
+    <p class="rail-h">Where it's going</p>
+    <a href="#reach">Reaching where people work</a>
+  </div>
+  <div class="rail-grp">
+    <p class="rail-h">Outcome</p>
+    <a href="#reflection">Reflection</a>
+  </div>
+</nav>
+<div class="wrap">
+
+  <a class="backlink" href="./#work"><span>←</span>All work</a>
+
+  <header class="header">
+    <span class="kicker">Edge Agents</span>
+    <h1 class="display">Teaching Copilot to cite its sources</h1>
+    <p class="hero-q">Edge Agents is the toolkit that teaches Copilot how the Edge team works. The open question underneath my piece of it: how much authority should an AI assistant get over a team's writing guidance, and what should it always hand back to a person?</p>
+    <div class="meta-row">
+      <div><p class="meta-label">Role</p><p class="meta-value">Content Designer, Edge Agents</p></div>
+      <div><p class="meta-label">Status</p><p class="meta-value">Shipped Nov 2026, edge-ui-design</p></div>
+      <div><p class="meta-label">Scale</p><p class="meta-value">20 of 189 marketplace plugins</p></div>
+      <div><p class="meta-label">Scope</p><p class="meta-value">Content-design skill, owned; design-system knowledge file, contributed</p></div>
+    </div>
+  </header>
+
+  <figure class="hero-figure">
+    <image-slot id="ea-hero" shape="rect" placeholder="Drop a screenshot of the content-design skill citing guidance in a review"></image-slot>
+  </figure>
+
+  <section class="panel" id="thread" data-rail-target>
+    <p class="section-title">The thread</p>
+    <p class="section-body lede">Edge Agents is a shared toolkit, skills, plugins and reference material, that teaches Copilot how the Edge team builds pages, reviews changes, and writes product copy. I own the content-design skill end to end, and contributed to the design-system knowledge file several other skills draw on.</p>
+    <p class="section-body">The interesting problem wasn't getting Copilot to produce copy that sounded plausible. It already could, easily. It was deciding how much authority to give it, and building the part of the system that would say where an answer came from instead of just handing one back.</p>
+  </section>
+
+  <section class="panel" id="toolkit" data-rail-target>
+    <p class="section-title">How it's organized</p>
+    <p class="section-body">A skill teaches Copilot one task. A plugin bundles related skills together. A profile decides which plugins load by default for a given team.</p>
+    <ul class="list" style="margin-top: var(--space-4)">
+      <li><strong>Skill.</strong> One task, like drafting or reviewing a piece of UI copy against Edge's writing guidance.</li>
+      <li><strong>Plugin.</strong> A bundle of related skills. My content-design skill ships inside <code>edge-ui-design</code>, alongside the skills that handle building and reviewing components.</li>
+      <li><strong>Profile.</strong> Which plugins load without anyone asking for them. The default Edge developer profile loads 20 of the marketplace's 189 plugins.</li>
+      <li><strong>Evals.</strong> Automated checks for whether Copilot picked the right skill for a task and actually followed its guidance, not just whether it produced something that looked plausible.</li>
+    </ul>
+    <p class="section-body" style="margin-top: var(--space-4)">That scale is worth sitting with. With 189 plugins in the marketplace, almost any task has a skill competing for Copilot's attention. Getting the content-design skill picked for the right task, and staying quiet on the ones it shouldn't touch, was as much the job as writing the guidance inside it.</p>
+  </section>
+
+  <div class="chapter" data-ch="number" data-n="01"><h2 class="chapter-t">Owning it</h2></div>
+
+  <section class="panel" id="skill" data-rail-target>
+    <p class="section-title">What I built</p>
+    <p class="section-body">It turns Edge's writing guidance, voice, tone, terminology, the house rules for buttons, dialogs, Settings descriptions and error messages, into a workflow Copilot can run: draft a pass at a piece of copy, or review copy someone else already wrote against the same guidance.</p>
+    <div class="pull">The decision that mattered more than any prompt: the skill cites the guidance it used, flags what it doesn't know, and leaves the final copy with the designer. It's a reviewer with sources, not an autocomplete.</div>
+    <p class="section-body" style="margin-top: var(--space-4)">That boundary was deliberate, and it was the actual design work. A content skill with open-ended authority to just rewrite things is a fundamentally different, riskier thing to ship than one that always shows its reasoning and stops short of the last call. I scoped it to the second, even though the first would have looked more impressive in a demo.</p>
+  </section>
+
+  <div class="chapter" data-ch="number" data-n="02"><h2 class="chapter-t">Scoping it down</h2></div>
+
+  <section class="panel" id="scope" data-rail-target>
+    <p class="section-title">What didn't work</p>
+    <p class="section-body">The first version of the guidance tried to give Copilot more to work with. I added two broad writing guides into the skill wholesale, on the assumption that more source material would make its drafts and reviews more grounded.</p>
+    <div class="case" data-tbd>
+      <p class="case-k">Result</p>
+      <p class="section-body">[PLACEHOLDER — confirm the actual result: no clear benefit over the narrower baseline, and no clean way to tell which guide, if either, was doing the work. Swap for the real finding once it's written up.]</p>
+    </div>
+    <p class="section-body" style="margin-top: var(--space-4)">That's a useful result on its own, even as a negative one. More context isn't automatically better guidance, especially for a skill whose whole premise is citing a specific source. A skill pulling from two broad, general guides can't point at a precise rule as cleanly as one pulling from a narrow, Edge-specific one.</p>
+  </section>
+
+  <section class="panel" id="trial" data-rail-target>
+    <p class="section-title">A narrower trial</p>
+    <p class="section-body">The one adjustment that did show a difference was much smaller in scope: Settings copy that distinguishes what the browser is doing automatically from what the user has to do themselves, a distinction that's easy to blur and easy to get right once someone names it as a rule.</p>
+    <div class="case" data-tbd>
+      <p class="case-k">Before / after</p>
+      <p class="section-body">[PLACEHOLDER — drop in the real before/after Settings copy example here.]</p>
+    </div>
+    <p class="section-body" style="margin-top: var(--space-4)">It's still a local trial, not a rule applied across Edge's Settings surface yet. The honest status: promising enough to keep running, not proven enough to generalize.</p>
+  </section>
+
+  <div class="chapter" data-ch="number" data-n="03"><h2 class="chapter-t">Where it's going</h2></div>
+
+  <section class="panel" id="reach" data-rail-target>
+    <p class="section-title">Reaching where people already work</p>
+    <p class="section-body">Right now the guidance mostly reaches people at implementation, inside Copilot. The strongest opportunity is putting the same reviewed guidance everywhere copy actually gets written and checked, not only where it gets built.</p>
+    <div class="cards3">
+      <div class="tcard">
+        <p class="tcard-k">Drafting</p>
+        <p class="tcard-n">Figma</p>
+        <p class="tcard-b">A prototype returns a cited review inside Figma Desktop, using an existing Copilot sign-in. Not deployed yet, and first-time sign-in isn't verified end to end.</p>
+      </div>
+      <div class="tcard">
+        <p class="tcard-k">Reviewing</p>
+        <p class="tcard-n">Microsoft 365</p>
+        <p class="tcard-b">The M365 writing agent already reads the guidance through a repository-backed wiki, so a reviewer gets the same citations without leaving the review doc.</p>
+      </div>
+      <div class="tcard">
+        <p class="tcard-k">Implementing</p>
+        <p class="tcard-n">Copilot</p>
+        <p class="tcard-b">Where the skill already lives today, drafting and reviewing copy against the same guidance at the point the code gets written.</p>
+      </div>
+    </div>
+    <div class="pull">The Microsoft Language System gives a model for how to scope this as it grows: keep the shared Microsoft guidance as the base, and add Edge-specific rules only where they actually diverge, starting with error messages. Not a bigger guide. A more precise one.</div>
+  </section>
+
+  <div class="chapter" data-ch="number" data-n="04"><h2 class="chapter-t">Outcome</h2></div>
+
+  <section class="panel" id="reflection" data-rail-target>
+    <p class="section-title">Reflection</p>
+    <p class="section-body" data-tbd>[PLACEHOLDER — add a real number here if one exists, e.g. review cycles or rework reduced on copy PRs. Until then, this stays qualitative: the metric worth judging this on isn't more plugins or more generated text. It's less rework in review and more consistent copy across surfaces that used to each invent their own version of the same rule.]</p>
+    <p class="section-body" style="margin-top: var(--space-4)">The actual work underneath it wasn't prompt-writing. It was the same judgment call as any design-system decision: deciding what this tool gets to decide on its own, and what it always has to hand back to a person. Most of the conversation around AI and design treats that boundary as a limitation to engineer away. I think it's the part worth keeping.</p>
+  </section>
+
+  <a class="next" href="projects/edge/">
+    <div class="next-body">
+      <p class="next-label">Next project</p>
+      <h2 class="next-title">Microsoft Edge</h2>
+      <p class="next-desc">Retokenizing a browser onto a semantic system that was still being defined, without changing how it looked.</p>
+      <span class="next-go">Read it →</span>
+    </div>
+    <figure class="next-fig"><div class="edge-thumb" role="img" aria-label="Schematic of the Edge browser chrome">
+      <div class="edge-thumb-win">
+        <div class="et-tabs"><div class="et-tab" data-on><span class="et-dot"></span>Microsoft Edge</div><div class="et-tab">New tab</div></div>
+        <div class="et-bar"><span class="et-ico"></span><span class="et-ico"></span><span class="et-omni"><span class="et-lock"></span>microsoft.com/edge</span><span class="et-ico"></span></div>
+        <div class="et-body"><div class="et-h"></div><div class="et-l"></div><div class="et-l s"></div><div class="et-btn">Primary action</div></div>
+      </div>
+    </div></figure>
+  </a>
+
+</div>
+<div class="wrap"><footer class="credits">
+  <p class="cred-name">Elizabeth Lin</p>
+  <div class="cred-links"><a href="mailto:lizlin.lin@gmail.com">lizlin.lin@gmail.com</a><a href="https://www.linkedin.com/in/e34lin/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+  <p class="cred-year">© 2026</p>
+</footer></div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;titleStyle&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;ticked&quot;,&quot;options&quot;:[&quot;plain&quot;,&quot;caps&quot;,&quot;accent&quot;,&quot;ticked&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Section breaks&quot;},&quot;dividerStyle&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;hairline&quot;,&quot;options&quot;:[&quot;hairline&quot;,&quot;none&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Section breaks&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      titleStyle: this.props.titleStyle ?? 'ticked',
+      dividerStyle: this.props.dividerStyle ?? 'hairline',
+    };
+  }
+  componentDidMount() {
+    const io = window.IntersectionObserver && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ? new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.06 })
+      : null;
+    this.revealTargets = [...document.querySelectorAll('.panel, .chapter, .next, .hero-figure')];
+    if (io) { this.revealTargets.forEach(el => { el.classList.add('reveal'); io.observe(el); }); }
+    this.io = io;
+    this.revealFailsafe = setTimeout(() => { this.revealTargets.forEach(el => el.classList.add('is-in')); }, 2000);
+    if (io) {
+      const probe = document.createElement('div');
+      probe.setAttribute('aria-hidden', 'true');
+      probe.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;pointer-events:none';
+      document.body.appendChild(probe);
+      this.probeIo = new IntersectionObserver((es) => {
+        if (!es.some(e => e.isIntersecting)) return;
+        clearTimeout(this.revealFailsafe);
+        this.revealFailsafe = null;
+        this.probeIo.disconnect();
+        probe.remove();
+      });
+      this.probeIo.observe(probe);
+    }
+    const bar = document.querySelector('.progress span');
+    if (bar) {
+      this.onProg = () => {
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.width = (h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0) + '%';
+      };
+      window.addEventListener('scroll', this.onProg, { passive: true });
+      window.addEventListener('resize', this.onProg);
+      this.onProg();
+    }
+
+    const links = [...document.querySelectorAll('.rail a')];
+    const targets = [...document.querySelectorAll('[data-rail-target]')];
+    if (!links.length || !targets.length) return;
+    const mark = () => {
+      let best = null, bestTop = -Infinity;
+      for (const t of targets) {
+        const top = t.getBoundingClientRect().top - 100;
+        if (top <= 0 && top > bestTop) { bestTop = top; best = t; }
+      }
+      if (!best) best = targets[0];
+      for (const a of links) {
+        if (a.getAttribute('href') === '#' + best.id) a.setAttribute('data-active', '');
+        else a.removeAttribute('data-active');
+      }
+    };
+    let queued = false;
+    this.onScroll = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => { queued = false; mark(); });
+    };
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    window.addEventListener('resize', this.onScroll);
+    mark();
+  }
+  componentWillUnmount() {
+    if (this.revealFailsafe) clearTimeout(this.revealFailsafe);
+    if (this.io) this.io.disconnect();
+    if (this.probeIo) this.probeIo.disconnect();
+    if (this.onProg) { window.removeEventListener('scroll', this.onProg); window.removeEventListener('resize', this.onProg); }
+    window.removeEventListener('scroll', this.onScroll);
+    window.removeEventListener('resize', this.onScroll);
+  }
+}
+
+</script>
+</body>
+</html>

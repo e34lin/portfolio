@@ -1,0 +1,10 @@
+{
+  "name": "portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs --base=/portfolio/",
+    "build:local": "node scripts/build.mjs --base=/ --out=_site_local",
+    "preview": "npm run build:local && node scripts/serve.mjs --dir=_site_local"
+  }
+}
