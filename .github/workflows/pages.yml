@@ -42,9 +42,10 @@ jobs:
           cp about.dc.html _site/about/index.html
 
           # project case studies
-          mkdir -p _site/projects/edge _site/projects/edge-components _site/projects/nasym _site/projects/crafting-inc
+          mkdir -p _site/projects/edge _site/projects/edge-components _site/projects/edge-agent _site/projects/nasym _site/projects/crafting-inc
           cp projects/edge.dc.html _site/projects/edge/index.html
           cp projects/edge-components.dc.html _site/projects/edge-components/index.html
+          cp projects/edge-agent.dc.html _site/projects/edge-agent/index.html
           cp projects/nasym.dc.html _site/projects/nasym/index.html
           cp projects/crafting-inc.dc.html _site/projects/crafting-inc/index.html
 
