@@ -81,6 +81,7 @@ if (existsSync(join(root, '.nojekyll'))) copyFile(join(root, '.nojekyll'), join(
 copyFile(join(root, 'robots.txt'), join(outDir, 'robots.txt'));
 copyFile(join(root, 'image-slot.js'), join(outDir, 'image-slot.js'));
 copyFile(join(root, 'support.js'), join(outDir, 'support.js'));
+copyFile(join(root, 'loading.js'), join(outDir, 'loading.js'));
 
 for (const { src, out } of pages) {
   const html = readFileSync(join(root, src), 'utf8').replace(

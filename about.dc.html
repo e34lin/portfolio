@@ -5,8 +5,20 @@
 <base href="/portfolio/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="support.js"></script>
+<script>try{if(sessionStorage.getItem('dc-ldg-seen')){document.write('<style>#ldg-overlay{display:none!important}</style>')}}catch(e){}</script>
+<script src="loading.js" defer></script>
+<style>
+/* Loading boot cover — inline so it paints before the CDN fetch even starts.
+   Colors mirror the slate palette in _ds/.../styles.css; update both if it changes. */
+#ldg-overlay{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#eef1f6;opacity:1;transition:opacity .4s ease;}
+#ldg-mark{font-size:34px;line-height:1;color:#38457c;animation:ldg-pulse 1.3s ease-in-out infinite;}
+#ldg-pct{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em;color:#69738c;min-width:2.4em;text-align:center;}
+@keyframes ldg-pulse{0%,100%{opacity:.4;transform:scale(.9)}50%{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion: reduce){#ldg-mark{animation:none}}
+</style>
 </head>
 <body>
+<div id="ldg-overlay" aria-hidden="true"><span id="ldg-mark">✳</span><span id="ldg-pct">0%</span></div>
 <x-dc>
 <helmet>
 <title>About — Elizabeth Lin</title>
