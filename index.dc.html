@@ -383,11 +383,41 @@ class Component extends DCLogic {
       probe.remove();
     });
     this.probeIo.observe(probe);
+
+    // keep the sidebar's current-page marker in sync with which section
+    // (#work or #about) is actually in view, instead of leaving it fixed
+    // on Work now that About scrolls into the same page.
+    const navLinks = [...document.querySelectorAll('.side-nav a')];
+    const navSections = ['work', 'about'].map(id => document.getElementById(id)).filter(Boolean);
+    if (navLinks.length && navSections.length) {
+      const markCurrent = () => {
+        let best = null, bestTop = -Infinity;
+        for (const s of navSections) {
+          const top = s.getBoundingClientRect().top - 120;
+          if (top <= 0 && top > bestTop) { bestTop = top; best = s; }
+        }
+        if (!best) best = navSections[0];
+        for (const a of navLinks) {
+          if (a.getAttribute('href') === '#' + best.id) a.setAttribute('aria-current', 'location');
+          else a.removeAttribute('aria-current');
+        }
+      };
+      let queued = false;
+      this.onNavScroll = () => {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(() => { queued = false; markCurrent(); });
+      };
+      window.addEventListener('scroll', this.onNavScroll, { passive: true });
+      window.addEventListener('resize', this.onNavScroll);
+      markCurrent();
+    }
   }
   componentWillUnmount() {
     if (this.revealFailsafe) clearTimeout(this.revealFailsafe);
     if (this.io) this.io.disconnect();
     if (this.probeIo) this.probeIo.disconnect();
+    if (this.onNavScroll) { window.removeEventListener('scroll', this.onNavScroll); window.removeEventListener('resize', this.onNavScroll); }
   }
 }
 
