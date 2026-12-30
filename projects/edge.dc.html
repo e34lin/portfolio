@@ -11,7 +11,6 @@
 <helmet>
 <link rel="stylesheet" href="_ds/liz-modernist-70284a96-fc1c-4876-8891-e6e8d24beee1/styles.css">
 <script src="_ds/liz-modernist-70284a96-fc1c-4876-8891-e6e8d24beee1/_ds_bundle.js"></script>
-<script src="image-slot.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -43,7 +42,6 @@ a:hover { color: var(--color-accent); }
 .meta-label { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--label-ink); margin: 0 0 4px; }
 .meta-value { font-size: 15px; margin: 0; font-family: var(--font-heading); font-weight: var(--font-heading-weight); }
 .hero-figure { margin: 0 0 calc(0.6 * var(--leading)); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-md); }
-.hero-figure image-slot { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
 
 /* hero: abstract recreation, no work files */
 .hero-art { position: relative; padding: clamp(22px,3.4vw,48px); --hero-brand: #0078d4; background: radial-gradient(circle at 12% 10%, color-mix(in oklch, var(--hero-brand) 7%, transparent), transparent 28%), radial-gradient(circle at 92% 95%, color-mix(in oklch, var(--hero-brand) 5%, transparent), transparent 24%), var(--color-bg); border: 1px solid var(--glass-border); border-radius: var(--radius-lg); display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: clamp(12px,2vw,24px); align-items: center; }
@@ -238,8 +236,6 @@ a:hover { color: var(--color-accent); }
 .demo-note { font-size: 12.5px; line-height: 1.5; color: var(--label-ink); margin: 12px 0 0; }
 .inline-fig { margin: var(--space-4) 0 0; }
 .inline-fig { overflow: hidden; border-radius: var(--radius-md); }
-.inline-fig image-slot { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; transition: transform 420ms cubic-bezier(.2,.6,.2,1); }
-.inline-fig:hover image-slot { transform: scale(1.02); }
 .inline-fig figcaption { font-size: 13px; line-height: 1.45; margin-top: 10px; color: var(--label-ink); }
 .craft-fig { position: relative; max-width: 923px; margin-left: auto; margin-right: auto; }
 .craft-tag { position: absolute; transform: translate(-50%,-100%); font-size: 10.5px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; padding: 4px 8px; border-radius: 6px; background: rgba(255,255,255,0.92); border: 1px solid #0078d4; color: #0078d4; box-shadow: var(--shadow-sm); white-space: nowrap; }
@@ -259,7 +255,6 @@ a:hover { color: var(--color-accent); }
 @media (max-width: 700px) { .evid-row { grid-template-columns: 1fr; } }
 .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px,2vw,24px); margin-top: var(--space-4); }
 .gallery figure { margin: 0; display: flex; flex-direction: column; }
-.gallery image-slot { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; }
 .gallery figcaption { font-size: 13px; line-height: 1.45; margin-top: 10px; color: var(--label-ink); }
 .panel > .gallery, .panel > .map, .panel > .demo, .panel > .pull, .panel > .dg { grid-column: 2; }
 
@@ -284,7 +279,6 @@ a:hover { color: var(--color-accent); }
 .next-desc { font-size: 15px; line-height: 1.55; margin: 0 0 10px; color: color-mix(in srgb, var(--color-text) 78%, transparent); }
 .next-go { font-size: 12.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent-700); }
 .next-fig { margin: 0; width: clamp(140px, 22%, 220px); flex: none; border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-sm); }
-.next-fig image-slot { display: block; width: 100%; aspect-ratio: 4/3; }
 @media (max-width: 700px) { .next-fig { display: none; } }
 footer.credits { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-3) var(--space-6); padding: calc(1.2 * var(--leading)) 0 calc(2 * var(--leading)); margin-top: calc(0.6 * var(--leading)); border-top: 1px solid var(--color-divider); font-size: 13px; color: var(--label-ink); }.cred-name { font-family: var(--display); font-weight: 400; font-size: 19px; line-height: 1; color: var(--color-text); margin: 0; }
 .cred-links { display: flex; gap: var(--space-4); flex-wrap: wrap; }

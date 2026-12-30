@@ -11,7 +11,6 @@
 <helmet>
 <link rel="stylesheet" href="_ds/liz-modernist-70284a96-fc1c-4876-8891-e6e8d24beee1/styles.css">
 <script src="_ds/liz-modernist-70284a96-fc1c-4876-8891-e6e8d24beee1/_ds_bundle.js"></script>
-<script src="image-slot.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -51,7 +50,6 @@ body { margin: 0; text-wrap: pretty; }
 .meta-label { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--label-ink); margin: 0 0 4px; }
 .meta-value { font-size: 15px; margin: 0; font-family: var(--font-heading); font-weight: var(--font-heading-weight); }
 .hero-figure { margin: 0 0 calc(0.6 * var(--leading)); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-md); }
-.hero-figure image-slot { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
 
 .laptop { margin: 0 0 calc(0.6 * var(--leading)); padding: 0 6% 24px; display: flex; flex-direction: column; align-items: center; }
 .laptop-lid { width: 100%; background: linear-gradient(180deg, #26272d 0%, #1d1e23 100%); border-radius: clamp(14px, 1.9vw, 26px); padding: 1.7%; box-shadow: var(--shadow-lg); position: relative; }
@@ -177,14 +175,11 @@ body { margin: 0; text-wrap: pretty; }
 .panel > .comps { grid-column: 1 / -1; }
 .inline-fig { margin: var(--space-4) 0 0; }
 .inline-fig { overflow: hidden; border-radius: var(--radius-md); }
-.inline-fig image-slot { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; transition: transform 420ms cubic-bezier(.2,.6,.2,1); }
-.inline-fig:hover image-slot { transform: scale(1.02); }
 .inline-fig figcaption { font-size: 13px; line-height: 1.45; margin-top: 10px; color: var(--label-ink); }
 .comp figure { margin: 0 0 12px; border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-sm); }
 .comp figure:has(.win), .comp figure.states { background: var(--glass-bg, rgba(255,255,255,0.55)); backdrop-filter: var(--glass-blur); border: 1px solid color-mix(in srgb, var(--glass-border, #fff) 55%, transparent); border-radius: var(--radius-md); padding: clamp(20px, 2.6vw, 32px); overflow: visible; box-shadow: var(--shadow-sm); aspect-ratio: 385 / 263; display: flex; flex-direction: column; justify-content: center; box-sizing: border-box; }
 .comp .win { box-sizing: border-box; box-shadow: var(--shadow-md); }
 .comp .win-screen { }
-.comp image-slot { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; }
 .states { align-items: center; gap: 10px; }
 .states img.state { display: block; width: 100%; height: auto; border-radius: 8px; box-shadow: var(--shadow-md); background: #fff; }
 .state-cap { font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--label-ink); margin: 0 0 8px; }
@@ -269,7 +264,6 @@ body { margin: 0; text-wrap: pretty; }
 .finals { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: clamp(16px,2vw,24px); margin: 0; }
 .panel > .finals { grid-column: 1 / -1; }
 .finals figure { margin: 0; display: flex; flex-direction: column; }
-.finals image-slot { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; }
 .finals figcaption { font-size: 13px; line-height: 1.45; margin-top: 10px; color: var(--label-ink); }
 
 .stats { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px,3vw,40px); margin-top: var(--space-4); }
@@ -299,7 +293,6 @@ body { margin: 0; text-wrap: pretty; }
 .next-desc { font-size: 15px; line-height: 1.55; margin: 0 0 10px; color: color-mix(in srgb, var(--color-text) 78%, transparent); }
 .next-go { font-size: 12.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent-700); }
 .next-fig { margin: 0; width: clamp(140px, 22%, 220px); flex: none; border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-sm); }
-.next-fig image-slot { display: block; width: 100%; aspect-ratio: 4/3; }
 .nasym-thumb { position: relative; overflow: hidden; width: 100%; background-image: radial-gradient(circle at 50% 42%, rgba(74,95,214,0.10), rgba(74,95,214,0) 62%); aspect-ratio: 4/3; background: #f6f6f9; }
 .nasym-thumb-phone { position: absolute; height: 150%; width: auto; aspect-ratio: 440 / 916; left: 50%; top: 7%; transform: translateX(-50%); filter: drop-shadow(0 3px 8px rgba(20,22,28,0.10)) drop-shadow(0 18px 34px rgba(20,22,28,0.22)); }
 @media (max-width: 700px) { .next-fig { display: none; } }
