@@ -1,6 +1,6 @@
 # Modernist design system
 
-Modernist is round, glassy and clean, set entirely in Archivo: a soft warm-white ground with faint accent glows, translucent glass surfaces with backdrop blur, soft corner radii (8px controls, 6px small) and hairline rules. Red stays the single accent, spent sparingly on primary actions and small emphasis.
+Modernist is round, glassy and clean, set entirely in Aspekta: a cool blue-gray ground with faint accent glows, translucent glass surfaces with backdrop blur, soft corner radii (8px controls, 6px small) and hairline rules. Ink indigo stays the single accent, spent sparingly on primary actions and small emphasis.
 
 ## How to use this
 
@@ -15,11 +15,11 @@ Soft, layered, luminous. The body carries faint accent-tinted glows on a warm wh
 
 ## Color
 
-A cool light ground (`--color-bg` #f2f3f6, lit by subtle accent glows in the body background) with `--color-text` #26282e and a single indigo accent #4a5fd6 (a mono scheme: the `--color-accent-2-*` variables mirror the accent ramp exactly; treat them as one role). Each role carries a 100–900 tonal ramp (`--color-neutral-100` … `--color-accent-2-900`) generated in OKLCH on a shared perceptual lightness scale. Use the light steps (100–300) for tinted fills, hovers and subtle borders, 500 as the role's base, and the dark steps (700–900) for text on tinted fills and for pressed states; prefer ramp steps over ad-hoc `color-mix()`. For elevation use `--shadow-sm/md/lg` (already tuned to the ground) rather than ad-hoc box-shadows.
+A cool light ground (`--color-bg` #eef1f6, lit by subtle accent glows in the body background) with `--color-text` #1c2230 and a single ink-indigo accent #38457c (a mono scheme: the `--color-accent-2-*` variables mirror the accent ramp exactly; treat them as one role). Each role carries a 100–900 tonal ramp (`--color-neutral-100` … `--color-accent-2-900`) generated in OKLCH on a shared perceptual lightness scale. Use the light steps (100–300) for tinted fills, hovers and subtle borders, 500 as the role's base, and the dark steps (700–900) for text on tinted fills and for pressed states; prefer ramp steps over ad-hoc `color-mix()`. For elevation use `--shadow-sm/md/lg` (already tuned to the ground) rather than ad-hoc box-shadows.
 
 ## Type
 
-Archivo for headings over Archivo for body text, loaded as `--font-heading` / `--font-body`; headings sit at weight 600 (`--font-heading-weight`) — confident, not heavy. Density 1.00× is baked into the `--space-*` scale — use the variables, not raw numbers.
+Aspekta (self-hosted, OFL-1.1) for headings over Aspekta for body text, loaded as `--font-heading` / `--font-body`; headings sit at weight 650 (`--font-heading-weight`) — confident, not heavy. Density 1.00× is baked into the `--space-*` scale — use the variables, not raw numbers.
 
 ## Icons
 
