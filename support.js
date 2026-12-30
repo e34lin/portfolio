@@ -435,6 +435,9 @@
       } else {
         if (key === "class") key = "className";
         else if (key === "for") key = "htmlFor";
+        else if (key === "dc-src") key = "src";
+        // ^ lets a template author write dc-src="{{ expr }}" instead of src="{{ expr }}"
+        //   so the browser's HTML parser never sees an unresolved {{ }} as a literal img URL
         else if (key.startsWith("on"))
           key = EVENT_MAP[key] || "on" + key[2].toUpperCase() + key.slice(3);
       }

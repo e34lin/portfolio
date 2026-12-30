@@ -80,6 +80,8 @@ copyDir(join(root, 'assets'), join(outDir, 'assets'));
 if (existsSync(join(root, '.nojekyll'))) copyFile(join(root, '.nojekyll'), join(outDir, '.nojekyll'));
 copyFile(join(root, 'robots.txt'), join(outDir, 'robots.txt'));
 copyFile(join(root, 'image-slot.js'), join(outDir, 'image-slot.js'));
+// empty sidecar so <image-slot>'s fetch() doesn't 404 outside the authoring tool
+copyFile(join(root, '.image-slots.state.json'), join(outDir, '.image-slots.state.json'));
 copyFile(join(root, 'support.js'), join(outDir, 'support.js'));
 copyFile(join(root, 'loading.js'), join(outDir, 'loading.js'));
 
