@@ -431,7 +431,7 @@ footer.credits { display: flex; flex-wrap: wrap; align-items: baseline; justify-
     <div class="iphone">
       <div class="iphone-screen" style="position: absolute; inset: 0;">
         <img class="shot" src="assets/nasym-cover.svg" alt="The NaSYMSurgical app cover screen">
-        <img class="iphone-mesh" src="assets/nasym-mesh.png" alt="">
+        <img class="iphone-mesh" src="assets/nasym-mesh.png" alt="A wireframe mesh of a face with a vertical symmetry axis drawn down the center">
       </div>
     </div>
   </figure>
@@ -825,9 +825,9 @@ footer.credits { display: flex; flex-wrap: wrap; align-items: baseline; justify-
       <div class="ba-stage stage">
         <div class="ba-phone">
           <div class="ba-screen">
-            <img src="{{ cmpAfter }}" alt="Revised symmetry screen with Zoom and Angle controls" draggable="false">
-            <img src="{{ cmpBefore }}" alt="Tested symmetry screen with only a symmetry toggle" draggable="false" style="clip-path: inset(0 {{ cmpR }}% 0 0)">
-            <img class="ba-mesh" src="{{ cmpMesh }}" alt="" draggable="false" style="width: {{ meshW }}%; left: {{ meshL }}%; top: {{ meshT }}%; height: {{ meshH }}%;">
+            <img dc-src="{{ cmpAfter }}" alt="Revised symmetry screen with Zoom and Angle controls" draggable="false">
+            <img dc-src="{{ cmpBefore }}" alt="Tested symmetry screen with only a symmetry toggle" draggable="false" style="clip-path: inset(0 {{ cmpR }}% 0 0)">
+            <img class="ba-mesh" dc-src="{{ cmpMesh }}" alt="" draggable="false" style="width: {{ meshW }}%; left: {{ meshL }}%; top: {{ meshT }}%; height: {{ meshH }}%;">
             <span class="ba-mid"></span>
             <div class="ba-tags"><span class="ba-tag">Tested</span><span class="ba-tag">Revised</span></div>
             <input class="ba-range" type="range" min="0" max="100" value="{{ cmp }}" onChange="{{ setCmp }}" aria-label="Compare tested and revised screens">
@@ -857,7 +857,7 @@ footer.credits { display: flex; flex-wrap: wrap; align-items: baseline; justify-
     <div class="wt-stage">
       <div class="ba-phone">
         <div class="wt-screen">
-          <img class="shot" src="{{ wtSrc }}" alt="{{ wtAlt }}" draggable="false">
+          <img class="shot" dc-src="{{ wtSrc }}" alt="{{ wtAlt }}" draggable="false">
           <span class="wt-typed" style="top: 43.4%; display: {{ wtD1 }};">{{ wtEmail }}</span>
           <span class="wt-typed" style="top: 50.5%; display: {{ wtD1 }};">{{ wtPw }}</span>
           <span class="wt-typed" style="top: 26.7%; display: {{ wtD3 }};">{{ wtFn }}</span>

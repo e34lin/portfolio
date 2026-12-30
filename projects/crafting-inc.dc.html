@@ -737,8 +737,8 @@ footer.credits { display: flex; flex-wrap: wrap; align-items: baseline; justify-
           <div class="win-screen">
             <div class="win-chrome"><span style="background:#e5484d"></span><span style="background:#f5a623"></span><span style="background:#34c759"></span></div>
             <div class="cba-view" data-tab="{{ cbaTab }}">
-              <img src="{{ cbaAfter }}" alt="Redesigned screen" draggable="false">
-              <img src="{{ cbaBefore }}" alt="Original screen" draggable="false" style="clip-path: inset(0 {{ cbaR }}% 0 0)">
+              <img dc-src="{{ cbaAfter }}" alt="Redesigned screen" draggable="false">
+              <img dc-src="{{ cbaBefore }}" alt="Original screen" draggable="false" style="clip-path: inset(0 {{ cbaR }}% 0 0)">
               <div class="cba-tags"><span class="cba-tag">Before</span><span class="cba-tag">After</span></div>
               <input class="cba-range" type="range" min="0" max="100" value="{{ cba }}" onChange="{{ setCba }}" aria-label="Compare original and redesigned screens">
               <div class="cba-line" style="left: {{ cba }}%"><span class="cba-knob"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8l4 4-4 4M6 8l-4 4 4 4M2 12h20"></path></svg></span></div>
