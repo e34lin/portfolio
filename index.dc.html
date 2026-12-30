@@ -68,16 +68,16 @@ a:hover { color: var(--color-accent); }
 .group-h { display: flex; align-items: baseline; gap: var(--space-4); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: color-mix(in srgb, var(--color-text) 52%, transparent); margin: 0 0 calc(1.1 * var(--leading)); }
 .group-h::after { content: ""; flex: 1; height: 1px; background: var(--color-divider); }
 
-/* work list — neutral page chrome; each case study is its own full-page
-   "story" panel, stacked one after another so scrolling pages through them.
+/* work list — neutral page chrome; each case study is its own full-width
+   "story" panel, stacked one after another edge to edge beside the sidebar.
    The panel carries a mostly neutral wash with just a sliver of its own hue
    tucked into two corners, and a crisp mockup floating on top; metadata
    lives in a plain text row below the panel rather than chips overlaid on
    the artwork, so legibility never depends on what color sits behind it. */
 .work-list { display: flex; flex-direction: column; }
-.work-item { width: 100%; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: var(--space-6); text-decoration: none; color: inherit; padding: calc(1.6 * var(--leading)) 0; border-top: 1px solid var(--color-divider); }
+.work-item { width: 100%; display: flex; flex-direction: column; gap: var(--space-6); text-decoration: none; color: inherit; padding: calc(1.6 * var(--leading)) 0; border-top: 1px solid var(--color-divider); }
 .work-list > .work-item:first-child { border-top: 0; }
-.work-panel { position: relative; overflow: hidden; border-radius: var(--radius-lg); width: 100%; flex: 1 1 auto; min-height: 0; max-height: 62vh; aspect-ratio: 16/9; box-shadow: var(--shadow-sm); transition: box-shadow 260ms ease, transform 260ms ease; }
+.work-panel { position: relative; overflow: hidden; border-radius: var(--radius-lg); width: 100%; aspect-ratio: 21/9; box-shadow: var(--shadow-sm); transition: box-shadow 260ms ease, transform 260ms ease; }
 .work-item:hover .work-panel, .work-item:focus-visible .work-panel { box-shadow: var(--shadow-lg, var(--shadow-md)); transform: translateY(-3px); }
 .work-wash { position: absolute; inset: 0; background: var(--color-neutral-100); }
 .story-glow { position: absolute; inset: -15%; background:
@@ -93,8 +93,7 @@ a:hover { color: var(--color-accent); }
 .work-item:hover .work-title, .work-item:focus-visible .work-title { color: var(--color-accent); }
 .work-desc { margin: 0; font-size: 14px; line-height: 1.55; max-width: 52ch; color: color-mix(in srgb, var(--color-text) 68%, transparent); }
 @media (max-width: 860px) {
-  .work-item { min-height: auto; justify-content: flex-start; }
-  .work-panel { max-height: none; aspect-ratio: 16/10; }
+  .work-panel { aspect-ratio: 16/10; }
 }
 
 /* case thumbnails living inside .work-wash — schematic mockups, one accent hue each */
