@@ -86,7 +86,7 @@ a:hover { color: var(--color-accent); }
     var(--color-neutral-100);
   filter: blur(44px) saturate(0.9);
 }
-.work-meta { display: flex; flex-direction: column; gap: 6px; padding: 0 2px; }
+.work-meta { display: flex; flex-direction: column; gap: 6px; padding: 0 var(--edge); }
 .work-eyebrow { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: color-mix(in srgb, var(--color-text) 52%, transparent); }
 .work-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--brand); flex: none; }
 .work-title { font-family: var(--display); font-weight: 400; font-size: clamp(20px, 2.3vw, 27px); margin: 0; letter-spacing: -0.01em; color: var(--color-text); transition: color 180ms ease; }
@@ -207,10 +207,9 @@ footer { display: flex; flex-wrap: wrap; align-items: baseline; justify-content:
   </sc-if>
 </div>
 
-<div class="wrap">
-  <section class="projects" id="work">
-    <p class="group-h">RECENT WORK</p>
-    <div class="work-list">
+<section class="projects" id="work">
+  <div class="wrap"><p class="group-h">RECENT WORK</p></div>
+  <div class="work-list">
 
       <a class="work-item" href="projects/edge/" style="--brand: #e07a5c; --brand-ink: #ad4a24;">
         <div class="work-panel">
@@ -281,7 +280,6 @@ footer { display: flex; flex-wrap: wrap; align-items: baseline; justify-content:
 
     </div>
   </section>
-</div>
 <div class="wrap"><footer>
   <p class="cred-name">Elizabeth Lin</p>
   <p class="cred-year">© 2026</p>
