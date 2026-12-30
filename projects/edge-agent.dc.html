@@ -28,9 +28,29 @@ body { margin: 0; text-wrap: pretty; }
 a { color: var(--color-accent-700); }
 a:hover { color: var(--color-accent); }
 .wrap { max-width: 1160px; margin: 0 auto; padding: 0 var(--edge); }
-.nav { padding-inline: max(var(--edge), calc((100% - 1160px) / 2 + var(--edge))); position: sticky; top: 0; z-index: 10; }
-.nav a.nav-brand { font-size: 18px; font-family: var(--font-heading); font-weight: var(--font-heading-weight); color: var(--color-text); }
-.nav a.nav-brand:hover { color: var(--color-accent); }
+/* persistent left sidebar — current-page nav up top, contact pinned to
+   the bottom, in place of a top bar + separate contact card/footer */
+.layout { display: flex; align-items: flex-start; }
+.side { position: sticky; top: 0; flex: none; width: 196px; height: 100vh; box-sizing: border-box; padding: calc(1.3 * var(--leading)) clamp(16px,2vw,28px); display: flex; flex-direction: column; justify-content: space-between; }
+.side-nav { display: flex; flex-direction: column; gap: var(--space-3); }
+.side-nav a { font-size: 14px; color: color-mix(in srgb, var(--color-text) 56%, transparent); text-decoration: none; }
+.side-nav a:hover { color: var(--color-text); }
+.side-nav a[aria-current="location"] { color: var(--color-text); }
+.side-mark { display: inline-block; margin-right: 7px; font-size: 11px; color: var(--color-accent); }
+.side-contact { display: flex; flex-direction: column; gap: var(--space-3); }
+.side-avail { font-size: 12.5px; line-height: 1.4; color: color-mix(in srgb, var(--color-text) 55%, transparent); margin: 0; }
+.side-links { display: flex; flex-direction: column; gap: var(--space-2); }
+.side-links a { font-size: 13px; color: color-mix(in srgb, var(--color-text) 70%, transparent); text-decoration: none; }
+.side-links a:hover { color: var(--color-accent); }
+.main { flex: 1; min-width: 0; }
+@media (max-width: 860px) {
+  .layout { flex-direction: column; }
+  .side { position: static; width: auto; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-4) var(--edge); background: var(--glass-bg); border-bottom: 1px solid var(--glass-border); }
+  .side-nav { flex-direction: row; gap: var(--space-4); }
+  .side-contact { flex-direction: row; align-items: center; gap: var(--space-4); }
+  .side-avail { display: none; }
+  .side-links { flex-direction: row; flex-wrap: wrap; gap: var(--space-4); }
+}
 .backlink { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; letter-spacing: 0.01em; text-decoration: none; color: color-mix(in srgb, var(--color-text) 76%, transparent); padding: calc(1.1 * var(--leading)) 0 0; }
 .backlink:hover { color: var(--color-accent); }
 .backlink + .header { padding-top: calc(1.1 * var(--leading)); }
@@ -100,8 +120,8 @@ a:hover { color: var(--color-accent); }
 .panel > .cards3, .panel > .case { grid-column: 2; }
 
 .rail { display: none; }
-@media (min-width: 1560px) {
-  .rail { display: block; position: fixed; top: 50%; transform: translateY(-50%); left: calc((100vw - 1160px) / 2 - 188px); width: 164px; z-index: 5; }
+@media (min-width: 1756px) {
+  .rail { display: block; position: fixed; top: 50%; transform: translateY(-50%); left: calc((100vw - 1356px) / 2 + 8px); width: 164px; z-index: 5; }
   .rail-grp { margin: 0 0 18px; }
   .rail-grp:last-child { margin-bottom: 0; }
   .rail-h { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent-700); margin: 0 0 7px; font-family: var(--font-heading); font-weight: var(--font-heading-weight); }
@@ -163,7 +183,7 @@ footer.credits { display: flex; flex-wrap: wrap; align-items: baseline; justify-
 @keyframes dcFade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes dcLift { from { transform: translateY(13px); } to { transform: none; } }
 @media (prefers-reduced-motion: no-preference) {
-  .nav { animation: dcFade 600ms cubic-bezier(.33,0,.35,1) both; }
+  .side { animation: dcFade 600ms cubic-bezier(.33,0,.35,1) both; }
   .backlink { animation: dcFade 660ms cubic-bezier(.33,0,.35,1) both, dcLift 660ms cubic-bezier(.16,.7,.28,1) both; animation-delay: 80ms; }
   .header > * { --i: 0; animation: dcFade 700ms cubic-bezier(.33,0,.35,1) both, dcLift 700ms cubic-bezier(.16,.7,.28,1) both; animation-delay: calc(140ms + var(--i) * 78ms); }
   .header > :nth-child(2) { --i: 1; }
@@ -175,13 +195,22 @@ footer.credits { display: flex; flex-wrap: wrap; align-items: baseline; justify-
 </helmet>
 <div data-st="{{ titleStyle }}" data-div="{{ dividerStyle }}">
 <div class="progress"><span></span></div>
-<nav class="nav">
-  <a href="./" class="nav-brand" style="text-decoration:none;">Elizabeth Lin</a>
-  <a href="./#work">Work</a>
-  <a href="about/">About</a>
-  <a href="assets/resume.pdf" target="_blank" rel="noopener">Resume</a>
-  <a href="mailto:lizlin.lin@gmail.com"><button type="button" class="btn btn-primary">Get in touch</button></a>
-</nav>
+<div class="layout">
+<aside class="side">
+  <nav class="side-nav">
+    <a href="./#work" aria-current="location"><span class="side-mark">✳</span>Work</a>
+    <a href="about/">About</a>
+  </nav>
+  <div class="side-contact">
+    <p class="side-avail">Currently open to full-time roles.</p>
+    <div class="side-links">
+      <a href="mailto:lizlin.lin@gmail.com">lizlin.lin@gmail.com</a>
+      <a href="assets/resume.pdf" target="_blank" rel="noopener">Resume</a>
+      <a href="https://www.linkedin.com/in/e34lin/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+  </div>
+</aside>
+<div class="main">
 <nav class="rail" aria-label="Sections">
   <div class="rail-grp">
     <p class="rail-h">Overview</p>
@@ -330,6 +359,8 @@ footer.credits { display: flex; flex-wrap: wrap; align-items: baseline; justify-
   <div class="cred-links"><a href="mailto:lizlin.lin@gmail.com">lizlin.lin@gmail.com</a><a href="https://www.linkedin.com/in/e34lin/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
   <p class="cred-year">© 2026</p>
 </footer></div>
+</div>
+</div>
 </div>
 
 </x-dc>
