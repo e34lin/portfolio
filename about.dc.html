@@ -72,20 +72,24 @@ a:hover { color: var(--color-accent); }
 .about-sub { font-size: 16px; line-height: 1.6; max-width: var(--measure); margin: var(--space-4) 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent); }
 .about-portrait { margin: 0; }
 .about-portrait img { display: block; width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; border-radius: 20px; }
-.about-skills { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: var(--space-6); padding: calc(1.8 * var(--leading)) 0; border-top: 1px solid var(--color-divider); margin-top: calc(1.8 * var(--leading)); }
-.about-skill-group { padding-top: 14px; border-top: 2px solid color-mix(in srgb, var(--color-text) 18%, var(--color-divider)); }
-.about-skill-label { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin: 0 0 10px; }
+.about-skills { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: var(--space-6) clamp(24px,3vw,40px); margin-top: calc(4 * var(--leading)); padding-bottom: calc(1.6 * var(--leading)); }
+.about-skill-label { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin: 0 0 12px; }
 /* a real list with a small marker, rather than <br>-joined text, gives the
    grid a little of the rhythm the rest of the site already has (the
    work-dot beside each case study's eyebrow) instead of reading as a bare
-   text dump */
+   text dump. Spacing and the label's weight separate each group now,
+   instead of a rule over every one of them. */
 .about-skill-list { list-style: none; font-size: 15px; line-height: 1.8; margin: 0; padding: 0; color: color-mix(in srgb, var(--color-text) 85%, transparent); }
 .about-skill-list li { position: relative; padding-left: 14px; }
 .about-skill-list li::before { content: ""; position: absolute; left: 0; top: 0.66em; width: 6px; height: 6px; border-radius: 50%; background: color-mix(in srgb, var(--color-text) 55%, transparent); }
-.about-contact { padding: calc(1.8 * var(--leading)) 0 calc(2.2 * var(--leading)); border-top: 1px solid var(--color-divider); }
-.about-contact-row { display: flex; gap: var(--space-3); flex-wrap: wrap; margin-top: var(--space-4); }
 @media (max-width: 1000px) { .about-skills { grid-template-columns: repeat(2, minmax(0,1fr)); } }
-@media (max-width: 800px) { .about-header { grid-template-columns: 1fr; } }
+@media (max-width: 800px) {
+  .about-header { grid-template-columns: 1fr; }
+  /* photo first on mobile so the read goes name -> face -> bio, instead of
+     making a reader scroll past a full-width image mid-paragraph */
+  .about-header > div { order: 2; }
+  .about-portrait { order: 1; }
+}
 
 footer { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-3) var(--space-6); padding: calc(1.2 * var(--leading)) 0 calc(2 * var(--leading)); margin-top: calc(0.6 * var(--leading)); border-top: 1px solid var(--color-divider); font-size: 13px; color: color-mix(in srgb, var(--color-text) 66%, transparent); }
 .cred-name { font-family: var(--display); font-weight: 580; font-size: 19px; line-height: 1; color: var(--color-text); margin: 0; }
@@ -103,6 +107,7 @@ footer { display: flex; flex-wrap: wrap; align-items: baseline; justify-content:
   .about-header > div > * { --i: 0; animation: dcFade 700ms cubic-bezier(.33,0,.35,1) both, dcLift 700ms cubic-bezier(.16,.7,.28,1) both; animation-delay: calc(120ms + var(--i) * 78ms); }
   .about-header > div > :nth-child(2) { --i: 1; }
   .about-header > div > :nth-child(3) { --i: 2; }
+  .about-header > div > :nth-child(4) { --i: 3; }
   .about-portrait { animation: dcFade 760ms cubic-bezier(.33,0,.35,1) both, dcLift 760ms cubic-bezier(.16,.7,.28,1) both; animation-delay: 180ms; }
 }
 
@@ -137,6 +142,7 @@ footer { display: flex; flex-wrap: wrap; align-items: baseline; justify-content:
       <h1 class="about-h">Hi, I'm Elizabeth.</h1>
       <p class="about-sub">I'm a Product Designer at Microsoft, working on Edge. Most of my work sits between design and engineering. I read the code to find out how a product is actually built, and I make the pieces other designers work from.</p>
       <p class="about-sub">Outside of work I have two dogs, play a lot of tennis, and bring a camera more places than I need to. I'm usually also trying to track down a better version of whatever I ate last.</p>
+      <p class="about-sub">I'm open to full-time roles, and always happy to talk, whether that's a project, a collaboration, or just design systems — <a href="mailto:lizlin.lin@gmail.com">say hello</a>.</p>
     </div>
     <figure class="about-portrait"><img src="assets/about-portrait.jpg" alt="Elizabeth Lin"></figure>
   </div>
@@ -158,14 +164,6 @@ footer { display: flex; flex-wrap: wrap; align-items: baseline; justify-content:
       <ul class="about-skill-list"><li>Microsoft Edge</li><li>Crafting Inc.</li><li>Sunnybrook Research Institute</li></ul>
     </div>
   </div>
-  <div class="about-contact">
-    <span class="kicker">Get in touch</span>
-    <p class="about-sub">I'm open to full-time roles, and always happy to talk, whether that's a project, a collaboration, or just design systems.</p>
-    <div class="about-contact-row">
-      <a href="mailto:lizlin.lin@gmail.com"><button type="button" class="btn btn-primary">Email me</button></a>
-      <a href="https://www.linkedin.com/in/e34lin/" target="_blank" rel="noopener"><button type="button" class="btn btn-secondary">LinkedIn ↗</button></a>
-    </div>
-  </div>
 </div>
 <div class="wrap"><footer>
   <p class="cred-name">Elizabeth Lin</p>
@@ -184,7 +182,7 @@ class Component extends DCLogic {
       ? new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.06 })
       : null;
     if (!io) return;
-    this.revealTargets = [...document.querySelectorAll('.about-skills, .about-contact, footer')];
+    this.revealTargets = [...document.querySelectorAll('.about-skills, footer')];
     this.revealTargets.forEach(el => { el.classList.add('reveal'); io.observe(el); });
     this.io = io;
     // Failsafe: reveal everything if the observer never fires. The 1px probe
