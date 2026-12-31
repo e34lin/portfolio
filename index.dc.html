@@ -31,7 +31,7 @@
 <meta name="description" content="Elizabeth Lin, Product Designer working across Microsoft Edge, cross-platform design systems, and the theming infrastructure that keeps them consistent.">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <meta property="og:title" content="Elizabeth Lin — Product Designer">
-<meta property="og:description" content="Product design, systems-first — case studies from Microsoft Edge, Crafting Inc., and Sunnybrook Research Institute.">
+<meta property="og:description" content="Case studies from Microsoft Edge, Crafting Inc., and Sunnybrook Research Institute — the parts of the product you click without thinking.">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <style>
@@ -79,7 +79,10 @@ a:hover { color: var(--color-accent); }
 
 .hero-flush { padding: calc(2.6 * var(--leading)) 0 calc(1.8 * var(--leading)); }
 .hero-glow { margin: calc(1.6 * var(--leading)) 0 calc(1.8 * var(--leading)); padding: calc(2 * var(--leading)) clamp(24px,4vw,56px); border-radius: var(--radius-lg); background: var(--glass-bg); border: 1px solid var(--glass-border); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); box-shadow: var(--shadow-md); }
-.display { font-family: var(--display); font-weight: 580; font-size: clamp(40px, 6.4vw, 82px); line-height: 1.0; letter-spacing: -0.018em; margin: 0; max-width: 14ch; }
+/* sized for the longer "Hello! I'm Elizabeth..." headline - shorter and
+   more line-height than the old one-liner needed, so it reads as two
+   comfortable lines instead of one huge line or a tall wrapped stack */
+.display { font-family: var(--display); font-weight: 580; font-size: clamp(28px, 4.2vw, 52px); line-height: 1.18; letter-spacing: -0.015em; margin: 0; max-width: 23ch; }
 .display em { font-style: normal; color: var(--color-accent); }
 .hero-flush .sub, .hero-glow .sub { font-size: 17px; line-height: 1.6; max-width: var(--measure); margin: var(--space-6) 0 0; color: color-mix(in srgb, var(--color-text) 75%, transparent); }
 
@@ -244,17 +247,17 @@ footer { display: flex; flex-wrap: wrap; align-items: baseline; justify-content:
 <div class="wrap">
   <sc-if value="{{ isGlowHero }}" hint-placeholder-val="{{ false }}">
     <section class="hero-glow">
-      <span class="kicker">Product Designer</span>
-      <h1 class="display">Product design, <em>systems-first.</em></h1>
-      <p class="sub">I'm Elizabeth Lin, a Product Designer working across Microsoft Edge, cross-platform design systems, and the theming infrastructure that keeps them consistent. That work runs from component tokens up to the products people use every day.</p>
+      <span class="kicker">Elizabeth Lin · Product Designer</span>
+      <h1 class="display">Hello! I'm Elizabeth. I design the parts of <em>Microsoft Edge</em> you click without thinking.</h1>
+      <p class="sub">I work across cross-platform design systems and the theming infrastructure that keeps them consistent, from component tokens up to the products people use every day.</p>
       <p class="avail">Open to full-time roles. <a href="mailto:lizlin.lin@gmail.com">Get in touch</a>.</p>
     </section>
   </sc-if>
   <sc-if value="{{ isFlushHero }}" hint-placeholder-val="{{ true }}">
     <section class="hero-flush">
-      <span class="kicker">Product Designer</span>
-      <h1 class="display">Product design, <em>systems-first.</em></h1>
-      <p class="sub">I'm Elizabeth Lin, a Product Designer working across Microsoft Edge, cross-platform design systems, and the theming infrastructure that keeps them consistent. That work runs from component tokens up to the products people use every day.</p>
+      <span class="kicker">Elizabeth Lin · Product Designer</span>
+      <h1 class="display">Hello! I'm Elizabeth. I design the parts of <em>Microsoft Edge</em> you click without thinking.</h1>
+      <p class="sub">I work across cross-platform design systems and the theming infrastructure that keeps them consistent, from component tokens up to the products people use every day.</p>
       <p class="avail">Open to full-time roles. <a href="mailto:lizlin.lin@gmail.com">Get in touch</a>.</p>
     </section>
     
