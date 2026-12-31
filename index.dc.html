@@ -46,11 +46,11 @@ a { color: var(--color-accent-700); }
 a:hover { color: var(--color-accent); }
 /* left-aligned, not centered: this sits flush against the sidebar, so a
    centered .wrap would drift away from the nav as soon as .main is wider
-   than the max-width + the edge padding. 1740px is sized off terishim.com's
-   own case-study panel, measured live at a ~2560px window (its panel runs
-   about 41% of that viewport) - wide enough that only genuinely ultra-wide
-   screens see any margin at all; a laptop or smaller never reaches the cap */
-.wrap { max-width: 1740px; margin: 0; padding: 0 var(--edge); }
+   than the max-width + the edge padding. 1450px - Elizabeth's pick between
+   a wider and a centered option on a preview page - leaves a real but
+   smaller margin on ultra-wide screens than a wider cap would; a laptop
+   or smaller never reaches the cap */
+.wrap { max-width: 1450px; margin: 0; padding: 0 var(--edge); }
 .kicker { display: block; font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent-700); margin: 0 0 var(--space-3); }
 .rule { height: 1px; border: 0; margin: 0; background: var(--color-divider); }
 
