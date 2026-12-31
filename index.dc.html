@@ -206,8 +206,15 @@ a:hover { color: var(--color-accent); }
 .about-portrait { margin: 0; }
 .about-portrait img { display: block; width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; border-radius: 20px; }
 .about-skills { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: var(--space-6); padding: calc(1.8 * var(--leading)) 0; border-top: 1px solid var(--color-divider); margin-top: calc(1.8 * var(--leading)); }
+.about-skill-group { padding-top: 14px; border-top: 2px solid var(--color-divider); }
 .about-skill-label { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin: 0 0 10px; }
-.about-skill-list { font-size: 15px; line-height: 1.7; margin: 0; color: color-mix(in srgb, var(--color-text) 85%, transparent); }
+/* a real list with a small marker, rather than <br>-joined text, gives the
+   grid a little of the rhythm the rest of the page already has (the
+   work-dot beside each case study's eyebrow) instead of reading as a bare
+   text dump */
+.about-skill-list { list-style: none; font-size: 15px; line-height: 1.8; margin: 0; padding: 0; color: color-mix(in srgb, var(--color-text) 85%, transparent); }
+.about-skill-list li { position: relative; padding-left: 14px; }
+.about-skill-list li::before { content: ""; position: absolute; left: 0; top: 0.68em; width: 5px; height: 5px; border-radius: 50%; background: color-mix(in srgb, var(--color-text) 38%, transparent); }
 .about-contact { padding: calc(1.8 * var(--leading)) 0 calc(2.2 * var(--leading)); border-top: 1px solid var(--color-divider); }
 .about-contact-row { display: flex; gap: var(--space-3); flex-wrap: wrap; margin-top: var(--space-4); }
 @media (max-width: 1000px) { .about-skills { grid-template-columns: repeat(2, minmax(0,1fr)); } }
@@ -376,21 +383,21 @@ footer { display: flex; flex-wrap: wrap; align-items: baseline; justify-content:
       <figure class="about-portrait"><img src="assets/about-portrait.jpg" alt="Elizabeth Lin"></figure>
     </div>
     <div class="about-skills">
-      <div>
+      <div class="about-skill-group">
         <p class="about-skill-label">Systems</p>
-        <p class="about-skill-list">Design tokens<br>Theming architecture<br>Component libraries</p>
+        <ul class="about-skill-list"><li>Design tokens</li><li>Theming architecture</li><li>Component libraries</li></ul>
       </div>
-      <div>
+      <div class="about-skill-group">
         <p class="about-skill-label">Product</p>
-        <p class="about-skill-list">User research<br>End-to-end flows<br>Prototyping and testing</p>
+        <ul class="about-skill-list"><li>User research</li><li>End-to-end flows</li><li>Prototyping and testing</li></ul>
       </div>
-      <div>
+      <div class="about-skill-group">
         <p class="about-skill-label">Technical</p>
-        <p class="about-skill-list">Reading production source<br>Chromium and upstream<br>Front-end in Swift</p>
+        <ul class="about-skill-list"><li>Reading production source</li><li>Chromium and upstream</li><li>Front-end in Swift</li></ul>
       </div>
-      <div>
+      <div class="about-skill-group">
         <p class="about-skill-label">Where</p>
-        <p class="about-skill-list">Microsoft Edge<br>Crafting Inc.<br>Sunnybrook Research Institute</p>
+        <ul class="about-skill-list"><li>Microsoft Edge</li><li>Crafting Inc.</li><li>Sunnybrook Research Institute</li></ul>
       </div>
     </div>
     <div class="about-contact">
