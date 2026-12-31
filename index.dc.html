@@ -194,29 +194,6 @@ a:hover { color: var(--color-accent); }
 .arw-stamp { position: absolute; right: -2.6%; bottom: -2.6%; font-size: 11px; letter-spacing: 0.02em; padding: 8px 12px; border-radius: 8px; background: #1b1a19; color: #fff; box-shadow: 0 8px 20px rgba(20,22,28,0.22); }
 @media (max-width: 700px) { .arw-stamp { display: none; } }
 
-/* About, folded into the landing page as its own section rather than a
-   separate route, so it scrolls into view instead of navigating away */
-.about-section { padding: calc(2.4 * var(--leading)) 0 0; border-top: 1px solid var(--color-divider); margin-top: calc(1 * var(--leading)); }
-.about-header { display: grid; grid-template-columns: minmax(0,7fr) minmax(0,5fr); gap: var(--space-6) clamp(24px,4vw,56px); align-items: center; }
-.about-h { font-family: var(--display); font-weight: 400; font-size: clamp(34px, 4.6vw, 56px); line-height: 1.04; letter-spacing: -0.02em; margin: 0; }
-.about-sub { font-size: 16px; line-height: 1.6; max-width: var(--measure); margin: var(--space-4) 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent); }
-.about-portrait { margin: 0; }
-.about-portrait img { display: block; width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; border-radius: 20px; }
-.about-skills { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: var(--space-6); padding: calc(1.8 * var(--leading)) 0; border-top: 1px solid var(--color-divider); margin-top: calc(1.8 * var(--leading)); }
-.about-skill-group { padding-top: 14px; border-top: 2px solid color-mix(in srgb, var(--color-text) 18%, var(--color-divider)); }
-.about-skill-label { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin: 0 0 10px; }
-/* a real list with a small marker, rather than <br>-joined text, gives the
-   grid a little of the rhythm the rest of the page already has (the
-   work-dot beside each case study's eyebrow) instead of reading as a bare
-   text dump */
-.about-skill-list { list-style: none; font-size: 15px; line-height: 1.8; margin: 0; padding: 0; color: color-mix(in srgb, var(--color-text) 85%, transparent); }
-.about-skill-list li { position: relative; padding-left: 14px; }
-.about-skill-list li::before { content: ""; position: absolute; left: 0; top: 0.66em; width: 6px; height: 6px; border-radius: 50%; background: color-mix(in srgb, var(--color-text) 55%, transparent); }
-.about-contact { padding: calc(1.8 * var(--leading)) 0 calc(2.2 * var(--leading)); border-top: 1px solid var(--color-divider); }
-.about-contact-row { display: flex; gap: var(--space-3); flex-wrap: wrap; margin-top: var(--space-4); }
-@media (max-width: 1000px) { .about-skills { grid-template-columns: repeat(2, minmax(0,1fr)); } }
-@media (max-width: 800px) { .about-header { grid-template-columns: 1fr; } }
-
 footer { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-3) var(--space-6); padding: calc(1.2 * var(--leading)) 0 calc(2 * var(--leading)); margin-top: calc(0.6 * var(--leading)); border-top: 1px solid var(--color-divider); font-size: 13px; color: color-mix(in srgb, var(--color-text) 66%, transparent); }
 .cred-name { font-family: var(--display); font-weight: 400; font-size: 19px; line-height: 1; color: var(--color-text); margin: 0; }
 .cred-year { margin: 0; }
@@ -251,7 +228,7 @@ footer { display: flex; flex-wrap: wrap; align-items: baseline; justify-content:
 <aside class="side">
   <nav class="side-nav">
     <a href="#work" aria-current="location"><span class="side-mark">✳</span>Work</a>
-    <a href="#about">About</a>
+    <a href="about/">About</a>
   </nav>
   <div class="side-contact">
     <p class="side-avail">Currently open to full-time roles.</p>
@@ -368,46 +345,6 @@ footer { display: flex; flex-wrap: wrap; align-items: baseline; justify-content:
   </div>
 </section>
 
-<section class="about-section" id="about">
-  <div class="wrap">
-    <div class="about-header">
-      <div>
-        <span class="kicker">About</span>
-        <h2 class="about-h">Hi, I'm Elizabeth.</h2>
-        <p class="about-sub">I'm a Product Designer at Microsoft, working on Edge. Most of my work sits between design and engineering. I read the code to find out how a product is actually built, and I make the pieces other designers work from.</p>
-        <p class="about-sub">Outside of work I have two dogs, play a lot of tennis, and bring a camera more places than I need to. I'm usually also trying to track down a better version of whatever I ate last.</p>
-      </div>
-      <figure class="about-portrait"><img src="assets/about-portrait.jpg" alt="Elizabeth Lin"></figure>
-    </div>
-    <div class="about-skills">
-      <div class="about-skill-group">
-        <p class="about-skill-label">Systems</p>
-        <ul class="about-skill-list"><li>Design tokens</li><li>Theming architecture</li><li>Component libraries</li></ul>
-      </div>
-      <div class="about-skill-group">
-        <p class="about-skill-label">Product</p>
-        <ul class="about-skill-list"><li>User research</li><li>End-to-end flows</li><li>Prototyping and testing</li></ul>
-      </div>
-      <div class="about-skill-group">
-        <p class="about-skill-label">Technical</p>
-        <ul class="about-skill-list"><li>Reading production source</li><li>Chromium and upstream</li><li>Front-end in Swift</li></ul>
-      </div>
-      <div class="about-skill-group">
-        <p class="about-skill-label">Where</p>
-        <ul class="about-skill-list"><li>Microsoft Edge</li><li>Crafting Inc.</li><li>Sunnybrook Research Institute</li></ul>
-      </div>
-    </div>
-    <div class="about-contact">
-      <span class="kicker">Get in touch</span>
-      <p class="about-sub">I'm open to full-time roles, and always happy to talk, whether that's a project, a collaboration, or just design systems.</p>
-      <div class="about-contact-row">
-        <a href="mailto:lizlin.lin@gmail.com"><button type="button" class="btn btn-primary">Email me</button></a>
-        <a href="https://www.linkedin.com/in/e34lin/" target="_blank" rel="noopener"><button type="button" class="btn btn-secondary">LinkedIn ↗</button></a>
-      </div>
-    </div>
-  </div>
-</section>
-
 <div class="wrap"><footer>
   <p class="cred-name">Elizabeth Lin</p>
   <p class="cred-year">© 2026</p>
@@ -434,7 +371,7 @@ class Component extends DCLogic {
       ? new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.06 })
       : null;
     if (!io) return;
-    this.revealTargets = [...document.querySelectorAll('.work-list > .work-item, .about-header, .about-skills, .about-contact, footer')];
+    this.revealTargets = [...document.querySelectorAll('.work-list > .work-item, footer')];
     this.revealTargets.forEach(el => { el.classList.add('reveal'); io.observe(el); });
     this.io = io;
     // Failsafe: reveal everything if the observer never fires. The 1px probe
@@ -453,41 +390,11 @@ class Component extends DCLogic {
       probe.remove();
     });
     this.probeIo.observe(probe);
-
-    // keep the sidebar's current-page marker in sync with which section
-    // (#work or #about) is actually in view, instead of leaving it fixed
-    // on Work now that About scrolls into the same page.
-    const navLinks = [...document.querySelectorAll('.side-nav a')];
-    const navSections = ['work', 'about'].map(id => document.getElementById(id)).filter(Boolean);
-    if (navLinks.length && navSections.length) {
-      const markCurrent = () => {
-        let best = null, bestTop = -Infinity;
-        for (const s of navSections) {
-          const top = s.getBoundingClientRect().top - 120;
-          if (top <= 0 && top > bestTop) { bestTop = top; best = s; }
-        }
-        if (!best) best = navSections[0];
-        for (const a of navLinks) {
-          if (a.getAttribute('href') === '#' + best.id) a.setAttribute('aria-current', 'location');
-          else a.removeAttribute('aria-current');
-        }
-      };
-      let queued = false;
-      this.onNavScroll = () => {
-        if (queued) return;
-        queued = true;
-        requestAnimationFrame(() => { queued = false; markCurrent(); });
-      };
-      window.addEventListener('scroll', this.onNavScroll, { passive: true });
-      window.addEventListener('resize', this.onNavScroll);
-      markCurrent();
-    }
   }
   componentWillUnmount() {
     if (this.revealFailsafe) clearTimeout(this.revealFailsafe);
     if (this.io) this.io.disconnect();
     if (this.probeIo) this.probeIo.disconnect();
-    if (this.onNavScroll) { window.removeEventListener('scroll', this.onNavScroll); window.removeEventListener('resize', this.onNavScroll); }
   }
 }
 
