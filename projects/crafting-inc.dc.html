@@ -169,7 +169,10 @@ body { margin: 0; text-wrap: pretty; }
 .wfcap { font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 12px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--color-accent); margin: calc(1.4 * var(--leading)) 0 0; }
 .wfcap-sub { font-size: 14px; line-height: 1.55; margin: 6px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent); max-width: 60ch; }
 .panel > .wfcap, .panel > .wfcap-sub, .panel > .ftree { grid-column: 1 / -1; }
-.sbscroll { margin-top: var(--space-4); overflow-x: auto; overflow-y: hidden; }
+/* the diagram opens scrolled to its horizontal center (see centre() below),
+   so both edges are cut off by design until the visitor scrolls - fade them
+   instead of hard-clipping so it reads as "more to see" rather than broken */
+.sbscroll { margin-top: var(--space-4); overflow-x: auto; overflow-y: hidden; mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent); -webkit-mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent); }
 .panel > .sbscroll { grid-column: 1 / -1; }
 .sbmap { position: relative; width: 1400px; height: 560px; }
 .sbmap svg { position: absolute; inset: 0; }
