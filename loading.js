@@ -29,7 +29,7 @@
   if (!reduceMotion) overlay.classList.add('ldg-play'); // triggers the EL letters' one-time bounce-in
 
   let shown = 0;
-  let target = 8;
+  let pageReady = false; // flips true only on the real readiness signal, never on a clock
 
   function setRing(pct) {
     shown = pct;
@@ -37,21 +37,36 @@
   }
   setRing(0);
 
+  // The caption's dots run on their own slower, offset rhythm — not tied to
+  // the ring's timing at all, so the two never read as one coordinated thing.
   let dotsTimer = null;
   if (!reduceMotion && captionEl) {
     const dots = ['', '.', '..', '...'];
     let i = 0;
-    dotsTimer = setInterval(() => {
-      captionEl.textContent = CAPTION_BASE + dots[i % dots.length];
-      i++;
-    }, 320);
+    setTimeout(() => {
+      if (done) return;
+      dotsTimer = setInterval(() => {
+        captionEl.textContent = CAPTION_BASE + dots[i % dots.length];
+        i++;
+      }, 460);
+    }, 180);
   } else if (captionEl) {
     captionEl.textContent = CAPTION_BASE + '...';
   }
 
-  function tick() {
+  // The ring creeps continuously along a smooth asymptotic curve (never
+  // jumping between fixed checkpoints, never going flat) until the real
+  // readiness signal arrives, at which point it eases the rest of the way
+  // to 100 and the overlay clears. No part of this is on a fixed interval,
+  // so it can't fall into step with the caption's dots.
+  let start = null;
+  function tick(now) {
     if (done) return;
-    shown += (target - shown) * 0.18;
+    if (start === null) start = now;
+    const elapsed = now - start;
+    const creep = 82 * (1 - Math.exp(-elapsed / 850));
+    const target = pageReady ? 100 : creep;
+    shown += (target - shown) * (pageReady ? 0.3 : 0.1);
     if (Math.abs(target - shown) < 0.15) shown = target;
     setRing(shown);
     requestAnimationFrame(tick);
@@ -78,8 +93,12 @@
   }
 
   function poll() {
-    if (ready()) { hide(); return; }
-    if (window.React && window.ReactDOM) target = Math.max(target, 60);
+    if (ready()) {
+      pageReady = true;
+      // give the ring a moment to ease up to 100 before the whole thing fades
+      setTimeout(hide, reduceMotion ? 0 : 260);
+      return;
+    }
     requestAnimationFrame(poll);
   }
   poll();
