@@ -10,15 +10,22 @@
 <style>
 /* Loading boot cover — inline so it paints before the CDN fetch even starts.
    Colors mirror the slate palette in _ds/.../styles.css; update both if it changes. */
-#ldg-overlay{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#eef1f6;opacity:1;transition:opacity .4s ease;}
-#ldg-mark{font-size:34px;line-height:1;color:#38457c;animation:ldg-pulse 1.3s ease-in-out infinite;}
-#ldg-pct{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em;color:#69738c;min-width:2.4em;text-align:center;}
-@keyframes ldg-pulse{0%,100%{opacity:.4;transform:scale(.9)}50%{opacity:1;transform:scale(1)}}
-@media (prefers-reduced-motion: reduce){#ldg-mark{animation:none}}
+#ldg-overlay{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#eef1f6;opacity:1;transition:opacity .4s cubic-bezier(.4,0,.2,1);}
+.ldg-ring{position:relative;width:64px;height:64px;display:flex;align-items:center;justify-content:center;}
+.ldg-ring svg{position:absolute;inset:0;transform:rotate(-90deg);}
+.ldg-ring-track{stroke:#dbe0ea;stroke-width:1.5;fill:none;}
+.ldg-ring-fill{stroke:#38457c;stroke-width:1.5;fill:none;stroke-linecap:round;}
+#ldg-mark{position:relative;font:580 13px/1 "Aspekta Variable",system-ui,sans-serif;letter-spacing:.02em;color:#1c2230;display:flex;}
+#ldg-mark span{display:inline-block;opacity:0;transform:translateY(-10px);}
+#ldg-overlay.ldg-play #ldg-mark span{animation:ldg-letter-in 480ms cubic-bezier(.34,1.56,.64,1) forwards;}
+#ldg-overlay.ldg-play #ldg-mark span:nth-child(2){animation-delay:90ms;}
+@keyframes ldg-letter-in{0%{opacity:0;transform:translateY(-10px)}60%{opacity:1;transform:translateY(2px)}100%{opacity:1;transform:translateY(0)}}
+#ldg-caption{margin:0;font:12.5px/1 "Aspekta Variable",system-ui,sans-serif;color:#69738c;letter-spacing:.01em;min-width:7.5em;text-align:center;}
+@media (prefers-reduced-motion: reduce){#ldg-overlay{transition:none}.ldg-ring svg{display:none}#ldg-mark span{opacity:1!important;transform:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<div id="ldg-overlay" aria-hidden="true"><span id="ldg-mark">✳</span><span id="ldg-pct">0%</span></div>
+<div id="ldg-overlay" aria-hidden="true"><div class="ldg-ring"><svg viewBox="0 0 64 64"><circle class="ldg-ring-track" cx="32" cy="32" r="27"></circle><circle class="ldg-ring-fill" id="ldg-ring-fill" cx="32" cy="32" r="27" stroke-dasharray="169.6" stroke-dashoffset="169.6"></circle></svg><span id="ldg-mark"><span>E</span><span>L</span></span></div><p id="ldg-caption">Just one sec...</p></div>
 <x-dc>
 <helmet>
 <title>About — Elizabeth Lin</title>

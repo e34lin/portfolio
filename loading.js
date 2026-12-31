@@ -20,19 +20,40 @@
 
   const reduceMotion = window.matchMedia
     && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const pctEl = document.getElementById('ldg-pct');
-  let shown = 0;
-  let target = 8;
+  const ring = document.getElementById('ldg-ring-fill');
+  const captionEl = document.getElementById('ldg-caption');
+  const CIRCUMFERENCE = 169.6; // 2 * PI * r, r=27 (see the <circle> in each page)
+  const CAPTION_BASE = 'Just one sec'; // swap this one string to change the wording
   let done = false;
 
-  function setPct(n) {
-    shown = n;
-    if (pctEl) pctEl.textContent = Math.round(n) + '%';
+  if (!reduceMotion) overlay.classList.add('ldg-play'); // triggers the EL letters' one-time bounce-in
+
+  let shown = 0;
+  let target = 8;
+
+  function setRing(pct) {
+    shown = pct;
+    if (ring) ring.style.strokeDashoffset = String(CIRCUMFERENCE * (1 - pct / 100));
+  }
+  setRing(0);
+
+  let dotsTimer = null;
+  if (!reduceMotion && captionEl) {
+    const dots = ['', '.', '..', '...'];
+    let i = 0;
+    dotsTimer = setInterval(() => {
+      captionEl.textContent = CAPTION_BASE + dots[i % dots.length];
+      i++;
+    }, 320);
+  } else if (captionEl) {
+    captionEl.textContent = CAPTION_BASE + '...';
   }
 
   function tick() {
     if (done) return;
-    if (shown < target) setPct(shown + (target - shown) * 0.12 + 0.4);
+    shown += (target - shown) * 0.18;
+    if (Math.abs(target - shown) < 0.15) shown = target;
+    setRing(shown);
     requestAnimationFrame(tick);
   }
   if (!reduceMotion) requestAnimationFrame(tick);
@@ -45,7 +66,9 @@
   function hide() {
     if (done) return;
     done = true;
-    setPct(100);
+    clearInterval(dotsTimer);
+    if (captionEl) captionEl.textContent = CAPTION_BASE + '...';
+    setRing(100);
     if (reduceMotion) {
       overlay.remove();
       return;
@@ -56,7 +79,7 @@
 
   function poll() {
     if (ready()) { hide(); return; }
-    if (window.React && window.ReactDOM) target = Math.max(target, 55);
+    if (window.React && window.ReactDOM) target = Math.max(target, 60);
     requestAnimationFrame(poll);
   }
   poll();
