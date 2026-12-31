@@ -44,10 +44,13 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 a { color: var(--color-accent-700); }
 a:hover { color: var(--color-accent); }
-/* left-aligned, not centered: .work-list sits flush against the sidebar
-   with no horizontal margin of its own, so a centered .wrap drifts away
-   from it as soon as .main is wider than 1160px + the edge padding */
-.wrap { max-width: 1160px; margin: 0; padding: 0 var(--edge); }
+/* left-aligned, not centered: this sits flush against the sidebar, so a
+   centered .wrap would drift away from the nav as soon as .main is wider
+   than the max-width + the edge padding. 1740px is sized off terishim.com's
+   own case-study panel, measured live at a ~2560px window (its panel runs
+   about 41% of that viewport) - wide enough that only genuinely ultra-wide
+   screens see any margin at all; a laptop or smaller never reaches the cap */
+.wrap { max-width: 1740px; margin: 0; padding: 0 var(--edge); }
 .kicker { display: block; font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent-700); margin: 0 0 var(--space-3); }
 .rule { height: 1px; border: 0; margin: 0; background: var(--color-divider); }
 
@@ -112,7 +115,7 @@ a:hover { color: var(--color-accent); }
 /* small year + role marker on each panel, pulled from that case study's own
    meta block - stays neutral/monochrome per the site's gray palette, rather
    than tinting it with the panel's brand accent */
-.work-chip { position: absolute; top: 14px; right: 14px; z-index: 1; font-size: 11px; letter-spacing: 0.01em; padding: 5px 10px; border-radius: 999px; background: color-mix(in srgb, var(--color-bg, #fff) 86%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border: 1px solid rgba(20,22,28,0.08); color: color-mix(in srgb, var(--color-text) 80%, transparent); box-shadow: 0 2px 8px rgba(20,22,28,0.07); }
+.work-chip { position: absolute; top: 14px; right: 14px; z-index: 1; font-size: 11px; letter-spacing: 0.01em; padding: 5px 10px; border-radius: 999px; background: color-mix(in srgb, var(--color-bg, #fff) 92%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border: 1px solid rgba(20,22,28,0.12); color: var(--color-text); box-shadow: 0 2px 10px rgba(20,22,28,0.1); }
 @media (max-width: 520px) { .work-chip { font-size: 10px; padding: 4px 8px; } }
 /* work-list now sits inside the same .wrap as the hero and the "Recent
    work" label, so its own edge padding would double up with the wrap's -
@@ -161,6 +164,22 @@ a:hover { color: var(--color-accent); }
 .et-tag[data-at="tab"] { left: -3.9%; top: -8%; }
 .et-tag[data-at="omni"] { right: -3.9%; top: 16.7%; transform: translateY(-50%); }
 .et-tag[data-at="btn"] { left: 14.2%; top: 47.3%; transform: translateY(-50%); }
+/* below this, the stage is no longer locked to its 960x390 cap and shrinks
+   with the viewport, but the chrome inside it (tabs, icons, the button) stays
+   fixed-px - so the tag offsets above (tuned for the capped size) start
+   drifting onto that chrome. Re-tuned for a representative width in this
+   band; 1570px is where the panel's own width starts hitting the cap. */
+@media (max-width: 1569px) {
+  .et-tag[data-at="omni"] { top: 13.8%; }
+  .et-tag[data-at="btn"] { left: 17.7%; top: 62.5%; }
+}
+/* the stage keeps shrinking as the viewport narrows, so one re-tune isn't
+   enough down to where the tags disappear at 700px - a second band for the
+   smaller sizes in between */
+@media (max-width: 1199px) {
+  .et-tag[data-at="omni"] { top: 17.9%; }
+  .et-tag[data-at="btn"] { left: 23%; top: 81.3%; }
+}
 @media (max-width: 700px) { .et-tag { display: none; } }
 /* agent review: a content-review window showing a citation, a flagged
    unknown, and the final call handed back to the designer */
