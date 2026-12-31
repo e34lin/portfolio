@@ -7,6 +7,7 @@
 <script src="support.js"></script>
 <script>try{if(sessionStorage.getItem('dc-ldg-seen')){document.write('<style>#ldg-overlay{display:none!important}</style>')}}catch(e){}</script>
 <script src="loading.js" defer></script>
+<script src="nav.js" defer></script>
 <style>
 /* Loading boot cover — inline so it paints before the CDN fetch even starts.
    Colors mirror the slate palette in _ds/.../styles.css; update both if it changes. */
@@ -23,6 +24,22 @@
 </head>
 <body>
 <div id="ldg-overlay" aria-hidden="true"><div class="ldg-ring"><svg viewBox="0 0 64 64"><circle class="ldg-ring-track" cx="32" cy="32" r="27"></circle><circle class="ldg-ring-fill" id="ldg-ring-fill" cx="32" cy="32" r="27" stroke-dasharray="169.6" stroke-dashoffset="169.6"></circle></svg><span id="ldg-mark"><span>E</span><span>L</span></span></div><p id="ldg-caption">Just one sec...</p></div>
+<div class="layout">
+<aside class="side">
+  <nav class="side-nav">
+    <a href="./#work" aria-current="location"><span class="side-mark">✳</span>Work</a>
+    <a href="about/">About</a>
+  </nav>
+  <div class="side-contact">
+    <p class="side-avail">Currently open to full-time roles.</p>
+    <div class="side-links">
+      <a href="mailto:lizlin.lin@gmail.com">lizlin.lin@gmail.com</a>
+      <a href="assets/resume.pdf" target="_blank" rel="noopener">Resume</a>
+      <a href="https://www.linkedin.com/in/e34lin/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+  </div>
+</aside>
+<div class="main">
 <x-dc>
 <helmet>
 <link rel="stylesheet" href="_ds/liz-modernist-70284a96-fc1c-4876-8891-e6e8d24beee1/styles.css">
@@ -385,22 +402,6 @@ footer.credits { display: flex; flex-wrap: wrap; align-items: baseline; justify-
 </style>
 </helmet>
 <div class="progress"><span></span></div>
-<div class="layout">
-<aside class="side">
-  <nav class="side-nav">
-    <a href="./#work" aria-current="location"><span class="side-mark">✳</span>Work</a>
-    <a href="about/">About</a>
-  </nav>
-  <div class="side-contact">
-    <p class="side-avail">Currently open to full-time roles.</p>
-    <div class="side-links">
-      <a href="mailto:lizlin.lin@gmail.com">lizlin.lin@gmail.com</a>
-      <a href="assets/resume.pdf" target="_blank" rel="noopener">Resume</a>
-      <a href="https://www.linkedin.com/in/e34lin/" target="_blank" rel="noopener">LinkedIn ↗</a>
-    </div>
-  </div>
-</aside>
-<div class="main">
 <nav class="rail" aria-label="Sections">
   <div class="rail-grp">
     <p class="rail-h">Overview</p>
@@ -961,8 +962,6 @@ footer.credits { display: flex; flex-wrap: wrap; align-items: baseline; justify-
   <div class="cred-links"><a href="mailto:lizlin.lin@gmail.com">lizlin.lin@gmail.com</a><a href="https://www.linkedin.com/in/e34lin/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
   <p class="cred-year">© 2026</p>
 </footer></div>
-</div>
-</div>
 
 </x-dc>
 <script type="text/x-dc" data-dc-script>
@@ -1136,5 +1135,7 @@ class Component extends DCLogic {
   }
 }
 </script>
+</div>
+</div>
 </body>
 </html>
