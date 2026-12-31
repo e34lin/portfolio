@@ -114,7 +114,10 @@ a:hover { color: var(--color-accent); }
    than tinting it with the panel's brand accent */
 .work-chip { position: absolute; top: 14px; right: 14px; z-index: 1; font-size: 11px; letter-spacing: 0.01em; padding: 5px 10px; border-radius: 999px; background: color-mix(in srgb, var(--color-bg, #fff) 86%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border: 1px solid rgba(20,22,28,0.08); color: color-mix(in srgb, var(--color-text) 80%, transparent); box-shadow: 0 2px 8px rgba(20,22,28,0.07); }
 @media (max-width: 520px) { .work-chip { font-size: 10px; padding: 4px 8px; } }
-.work-meta { display: flex; flex-direction: column; gap: 6px; padding: 0 var(--edge); }
+/* work-list now sits inside the same .wrap as the hero and the "Recent
+   work" label, so its own edge padding would double up with the wrap's -
+   title/description align to the panel's edge instead */
+.work-meta { display: flex; flex-direction: column; gap: 6px; }
 .work-eyebrow { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: color-mix(in srgb, var(--color-text) 52%, transparent); }
 .work-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--brand); flex: none; }
 .work-title { font-family: var(--display); font-weight: 400; font-size: clamp(20px, 2.3vw, 27px); margin: 0; letter-spacing: -0.01em; color: var(--color-text); transition: color 180ms ease; }
@@ -204,7 +207,7 @@ footer { display: flex; flex-wrap: wrap; align-items: baseline; justify-content:
   .hero-flush > :nth-child(2), .hero-glow > :nth-child(2) { --i: 1; }
   .hero-flush > :nth-child(3), .hero-glow > :nth-child(3) { --i: 2; }
   .hero-flush > :nth-child(4), .hero-glow > :nth-child(4) { --i: 3; }
-  .projects > .group-h { animation: dcFade 700ms cubic-bezier(.33,0,.35,1) both, dcLift 700ms cubic-bezier(.16,.7,.28,1) both; animation-delay: 420ms; }
+  .projects .group-h { animation: dcFade 700ms cubic-bezier(.33,0,.35,1) both, dcLift 700ms cubic-bezier(.16,.7,.28,1) both; animation-delay: 420ms; }
   .work-list > .work-item:first-child { animation: dcFade 720ms cubic-bezier(.33,0,.35,1) both, dcLift 720ms cubic-bezier(.16,.7,.28,1) both; animation-delay: 480ms; }
 }
 
@@ -259,7 +262,8 @@ footer { display: flex; flex-wrap: wrap; align-items: baseline; justify-content:
 </div>
 
 <section class="projects" id="work">
-  <div class="wrap"><p class="group-h">RECENT WORK</p></div>
+  <div class="wrap">
+  <p class="group-h">RECENT WORK</p>
   <div class="work-list">
 
       <a class="work-item" href="projects/edge/" style="--brand: #e07a5c; --brand-ink: #ad4a24;">
@@ -337,8 +341,9 @@ footer { display: flex; flex-wrap: wrap; align-items: baseline; justify-content:
         </div>
       </a>
 
-    </div>
-  </section>
+  </div>
+  </div>
+</section>
 
 <section class="about-section" id="about">
   <div class="wrap">
