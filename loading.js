@@ -26,8 +26,6 @@
   const CAPTION_BASE = 'Just one sec'; // swap this one string to change the wording
   let done = false;
 
-  if (!reduceMotion) overlay.classList.add('ldg-play'); // triggers the EL letters' one-time bounce-in
-
   let shown = 0;
   let pageReady = false; // flips true only on the real readiness signal, never on a clock
 
