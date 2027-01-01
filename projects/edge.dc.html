@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <base href="/portfolio/">
@@ -64,12 +64,12 @@ a:hover { color: var(--color-accent); }
 .layout { display: flex; align-items: flex-start; max-width: 1760px; margin: clamp(48px, 4vw, 64px) auto; background: #fff; border-radius: 28px; box-shadow: 0 1px 2px rgba(20,22,28,0.04), 0 30px 70px rgba(20,22,28,0.14); }
 .side { position: sticky; top: clamp(48px, 4vw, 64px); flex: none; width: 224px; height: calc(100vh - clamp(48px, 4vw, 64px)); box-sizing: border-box; padding-top: clamp(16px,2vw,28px); padding-bottom: calc(1.3 * var(--leading)); padding-left: clamp(16px,2vw,28px); padding-right: clamp(16px,2vw,28px); display: flex; flex-direction: column; justify-content: space-between; view-transition-name: sidebar; }
 .side-nav { display: flex; flex-direction: column; gap: var(--space-4); }
-.side-nav a { position: relative; display: inline-block; padding-left: 20px; font-size: 14px; color: color-mix(in srgb, var(--color-text) 56%, transparent); text-decoration: none; }
+.side-nav a { position: relative; display: inline-block; padding-left: 20px; font-size: 14px; color: color-mix(in srgb, var(--color-text) 70%, transparent); text-decoration: none; }
 .side-nav a:hover { color: var(--color-text); }
 .side-nav a[aria-current="location"] { color: var(--color-text); }
 .side-mark { position: absolute; left: 0; top: 50%; transform: translateY(-50%); font-size: 11px; color: var(--color-accent); }
 .side-contact { display: flex; flex-direction: column; gap: var(--space-3); padding-left: 20px; }
-.side-avail { font-size: 12.5px; line-height: 1.4; color: color-mix(in srgb, var(--color-text) 55%, transparent); margin: 0; }
+.side-avail { font-size: 12.5px; line-height: 1.4; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin: 0; }
 .side-links { display: flex; flex-direction: column; gap: var(--space-2); }
 .side-links a { font-size: 13px; color: color-mix(in srgb, var(--color-text) 70%, transparent); text-decoration: none; }
 .side-links a:hover { color: var(--color-accent); }
@@ -93,34 +93,41 @@ a:hover { color: var(--color-accent); }
 .display { font-family: var(--display); font-weight: 580; font-size: clamp(32px, 4.6vw, 52px); line-height: 1.04; letter-spacing: -0.012em; margin: 0; max-width: 20ch; }
 .hero-q { font-size: 18px; line-height: 1.55; max-width: 54ch; margin: var(--space-4) 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent); }
 .meta-row { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); row-gap: var(--space-4); column-gap: var(--space-6); margin-top: var(--space-6); align-items: start; }
-.meta-label { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--label-ink); margin: 0 0 4px; }
+.meta-label { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--label-ink); margin: 0 0 4px; }
 .meta-value { font-size: 15px; margin: 0; font-family: var(--font-heading); font-weight: var(--font-heading-weight); }
 .hero-figure { margin: 0 0 calc(0.6 * var(--leading)); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-md); }
 
-/* hero: abstract recreation, no work files */
-.hero-art { position: relative; padding: clamp(22px,3.4vw,48px); --hero-brand: #0078d4; background: radial-gradient(circle at 12% 10%, color-mix(in oklch, var(--hero-brand) 7%, transparent), transparent 28%), radial-gradient(circle at 92% 95%, color-mix(in oklch, var(--hero-brand) 5%, transparent), transparent 24%), var(--color-bg); border: 1px solid var(--glass-border); border-radius: var(--radius-lg); display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: clamp(12px,2vw,24px); align-items: center; }
-.hero-art .chrome { box-shadow: var(--shadow-md); }
-.hero-art .ch-body { padding: 16px 16px 18px; gap: 9px; }
-.hero-art .ch-btn { padding: 7px 12px; font-size: 11.5px; }
-.hero-side { display: grid; gap: 10px; min-width: 0; }
-.hero-cap { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--label-ink); }
-.hero-cap b { font-weight: 600; color: var(--color-text); letter-spacing: 0.06em; }
-.hero-code { margin: 0; padding: 12px 14px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; line-height: 1.9; white-space: normal; overflow: visible; color: #d7d9de; }
-.hero-code .kw { font-style: normal; color: #569cd6; }
-.hero-code .val { font-style: normal; color: #b5cea8; }
-.hero-code .cm { font-style: normal; color: #6a9955; }
-.hero-code i.val { color: #b5cea8; }
-.hero-code em { font-style: normal; font-weight: 600; color: #4ec9b0; }
+/* case study accent: Edge blue inside the content, site palette elsewhere */
+.header, .panel, .chapter { --color-accent: #2169eb; --color-accent-100: #f1f5fd; --color-accent-300: #b5cbf6; --color-accent-500: #2169eb; --color-accent-700: #1a55c2; }
 .code-win { border-radius: var(--radius-md); overflow: hidden; background: #14161c; border: 1px solid var(--glass-border); box-shadow: var(--shadow-sm); }
 .code-tb { display: flex; align-items: center; gap: 7px; padding: 9px 12px; background: #1d2027; border-bottom: 1px solid rgba(255,255,255,0.06); }
 .code-tb span { width: 8px; height: 8px; border-radius: 50%; background: #3a3e48; }
-.code-tb b { margin-left: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 400; font-size: 10.5px; color: #7c8494; }
-.code-win-lg { max-width: 100%; }
-.code-win-lg .src-code { padding: 18px 20px; line-height: 1.85; font-size: 12px; white-space: normal; overflow-wrap: anywhere; }
-.hero-eq { display: grid; justify-items: center; gap: 6px; color: var(--color-text); }
-.hero-eq span { font-family: var(--display); font-size: clamp(28px,3.4vw,44px); line-height: 1; }
-.hero-eq small { font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--label-ink); white-space: nowrap; }
-@media (max-width: 760px) { .hero-art { grid-template-columns: 1fr; } .hero-eq { grid-auto-flow: column; align-items: center; } .hero-code { font-size: 10.5px; } }
+.code-tb b { margin-left: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 400; font-size: 12px; color: #8b93a3; }
+.src-code { margin: 0; padding: 20px 22px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; line-height: 1.9; white-space: normal; overflow-wrap: anywhere; color: #9aa1af; }
+.src-code .cm { display: block; font-style: normal; color: #7f8796; }
+.src-code .cm:not(:first-child) { margin-top: 14px; }
+.src-code .val { font-style: normal; color: #fff; background: rgba(77,136,255,0.34); border-radius: 4px; padding: 2px 5px; }
+
+/* product drawings: shared by the hero and the sequencing figure */
+.art { display: block; width: 100%; height: auto; font-family: var(--font-body); font-size: 15px; }
+.art text { fill: #1b1a19; }
+.art .a-card { fill: #fff; filter: drop-shadow(0 1px 2px rgba(20,22,28,0.08)) drop-shadow(0 12px 22px rgba(20,22,28,0.12)); }
+.art .a-line { fill: none; stroke: #1b1a19; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.art .a-box { fill: #fff; stroke: #b9b7b4; }
+.art .a-fill { fill: #2169eb; }
+.art .a-wire { fill: none; stroke: #2169eb; stroke-width: 2; }
+.art .a-h { font-weight: 650; }
+.art .a-c { text-anchor: middle; font-weight: 500; }
+.art .a-on { fill: #fff; }
+.art .a-note { fill: #5d5c5a; }
+.art .a-old, .art .a-new { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.art .a-old { fill: #6b6a70; text-decoration: line-through; }
+.art .a-new { fill: #1d5fd8; font-weight: 600; }
+.art .a-shared { fill: #e3ecfd; stroke: #2169eb; stroke-width: 1.5; }
+.art .a-own { fill: none; stroke: #77757a; stroke-dasharray: 4 4; }
+.hero-art { background: radial-gradient(circle at 14% 10%, color-mix(in srgb, #0078d4 9%, #e9ebee), transparent 58%), #e9ebee; }
+.hero-art .art-narrow { display: none; }
+@media (max-width: 1000px) { .hero-art .art-wide { display: none; } .hero-art .art-narrow { display: block; max-width: 440px; margin: 0 auto; } }
 
 [data-div="none"] .panel { border-top-color: transparent; }
 .panel { display: grid; grid-template-columns: minmax(0,190px) minmax(0,1fr); gap: var(--space-3) clamp(24px,4vw,64px); align-items: start; padding: calc(1.7 * var(--leading)) 0; border-top: 1px solid var(--color-divider); }
@@ -164,51 +171,51 @@ a:hover { color: var(--color-accent); }
 .tcard-n { font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 15px; margin: 0 0 6px; }
 .tcard-b { font-size: 14.5px; line-height: 1.55; margin: 0; color: color-mix(in srgb, var(--color-text) 78%, transparent); }
 
-.pull { margin: var(--space-4) 0 0; padding: 20px 24px; border-radius: var(--radius-md); background: var(--color-accent-100); border: 1px solid var(--color-accent-300); font-size: 16.5px; line-height: 1.55; color: var(--color-accent-700); max-width: 62ch; }
+.pull { margin: var(--space-4) 0 0; padding: 22px 26px; border-radius: var(--radius-md); background: var(--color-accent-100); border: 1px solid var(--color-accent-300); font-size: 16.5px; line-height: 1.55; color: var(--color-text); max-width: none; }
 
 /* token mapping schematic */
-.map { margin: var(--space-4) 0 0; padding: clamp(18px,2.2vw,26px); border-radius: var(--radius-md); background: var(--glass-bg); border: 1px solid var(--glass-border); box-shadow: var(--shadow-sm); min-width: 0; }
-.map-head { display: grid; grid-template-columns: 84px 14px minmax(0,228px) 14px minmax(0,1fr) minmax(0,1fr); gap: 10px; align-items: end; margin-bottom: 12px; }
-.map-h { font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--label-ink); margin: 0; }
-.map-row { display: grid; grid-template-columns: 84px 14px minmax(0,228px) 14px minmax(0,1fr) minmax(0,1fr); gap: 10px; align-items: center; padding: 9px 0; border-top: 1px solid var(--color-divider); }
+.map { margin: var(--space-4) 0 0; padding: clamp(18px,2.2vw,26px); border-radius: var(--radius-md); background: var(--glass-bg); border: 1px solid var(--color-divider); min-width: 0; }
+.map-head { display: grid; grid-template-columns: 76px 14px minmax(266px,1fr) 14px 104px 104px; gap: 10px; align-items: end; margin-bottom: 12px; }
+.map-h { font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--label-ink); margin: 0; }
+.map-row { display: grid; grid-template-columns: 76px 14px minmax(266px,1fr) 14px 104px 104px; gap: 10px; align-items: center; padding: 9px 0; border-top: 1px solid var(--color-divider); }
 .map-arrow { text-align: center; color: var(--color-accent-700); font-size: 14px; }
 .chip { display: flex; align-items: center; gap: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; line-height: 1.3; color: var(--color-text); }
 .sw { width: 13px; height: 13px; border-radius: 3px; flex: none; border: 1px solid color-mix(in srgb, var(--color-text) 18%, transparent); }
-.tok { position: relative; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; line-height: 1.3; color: var(--color-accent-700); word-break: normal; overflow-wrap: break-word; }
+.tok { position: relative; justify-self: start; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; line-height: 1.3; color: var(--color-accent-700); word-break: normal; overflow-wrap: break-word; }
 .tok[data-spec] { cursor: help; border-bottom: 1px dotted var(--color-accent-300); }
 .tok[data-spec]::after { content: attr(data-spec); position: absolute; left: 0; bottom: calc(100% + 9px); white-space: pre; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; line-height: 1.5; letter-spacing: 0.01em; padding: 8px 10px; border-radius: var(--radius-sm); background: var(--color-text); color: var(--color-bg); box-shadow: var(--shadow-md); opacity: 0; transform: translateY(4px); transition: opacity 140ms ease, transform 140ms ease; pointer-events: none; z-index: 6; }
 .tok[data-spec]:hover::after, .tok[data-spec]:focus-visible::after { opacity: 1; transform: none; }
 .map { overflow: visible; }
 .map-out { display: flex; gap: 6px; align-items: center; }
-.map-out .chip { font-size: 11px; gap: 6px; }
-.map-note { font-size: 12.5px; line-height: 1.5; color: var(--label-ink); margin: 12px 0 0; }
+.map-out .chip { font-size: 12px; gap: 6px; }
+.map-note { font-size: 13px; line-height: 1.5; color: var(--label-ink); margin: 12px 0 0; }
 /* devtools styles-pane mock */
 .dt-panel { position: relative; background: #fff; border: 1px solid var(--color-divider); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); overflow: hidden; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; }
 .dt-tb { display: flex; gap: 4px; padding: 8px 12px 0; background: #f3f3f3; border-bottom: 1px solid var(--color-divider); position: relative; }
-.dt-tab { font-size: 11px; padding: 6px 12px; color: var(--label-ink); border-radius: 4px 4px 0 0; white-space: nowrap; flex: none; position: relative; }
+.dt-tab { font-size: 12px; padding: 6px 12px; color: var(--label-ink); border-radius: 4px 4px 0 0; white-space: nowrap; flex: none; position: relative; }
 .dt-tab[data-on] { background: #fff; color: var(--color-text); font-weight: 600; margin-bottom: -1px; padding-bottom: 7px; border: 1px solid var(--color-divider); border-bottom-color: #fff; }
-.dt-rule { padding: 8px 14px 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; color: var(--label-ink); }
+.dt-rule { padding: 8px 14px 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; color: var(--label-ink); }
 .dt-sel { color: #a626a4; }
 .dt-rows { padding: 2px 14px 6px; overflow: hidden; flex: 1; }
-.dt-group { margin: 8px 0 3px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; color: #6a9955; }
-.dt-row { display: flex; align-items: baseline; gap: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; line-height: 1.55; padding-left: 12px; white-space: nowrap; overflow: hidden; }
+.dt-group { margin: 8px 0 3px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: #4b7a38; }
+.dt-row { display: flex; align-items: baseline; gap: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; line-height: 1.7; padding-left: 12px; }
 .dt-sw { width: 9px; height: 9px; border-radius: 2px; flex: none; border: 1px solid rgba(0,0,0,0.15); }
-.dt-k { color: #881391; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex-shrink: 1; }
+.dt-k { color: #881391; min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 620px) { .dt-row { display: block; padding-left: 26px; text-indent: -14px; } .dt-row > * { text-indent: 0; } .dt-sw { display: inline-block; margin-right: 6px; } }
 .dt-v { color: #1a1aa6; flex: none; }
-.dt-close { padding-top: 0; }
-.dt-fade { position: absolute; left: 0; right: 0; bottom: 0; height: 26px; background: linear-gradient(to bottom, transparent, #fff); }
+.dt-close { padding: 0 14px 12px; }
 .opt-row { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: clamp(14px,2vw,20px); margin-top: var(--space-4); align-items: start; }
 .opt-row figure { margin: 0; min-width: 0; }
-.opt-row figcaption { font-size: 12px; line-height: 1.5; margin-top: 9px; color: var(--label-ink); }
+.opt-row figcaption { font-size: 13px; line-height: 1.5; margin-top: 9px; color: var(--label-ink); }
 .opt-row figcaption b { color: var(--color-text); }
 @media (max-width: 900px) { .opt-row { grid-template-columns: 1fr; } }
 
 
 
 /* diagrams */
-.dg { margin: var(--space-4) 0 0; padding: clamp(18px,2.2vw,26px); border-radius: var(--radius-md); background: var(--glass-bg); border: 1px solid var(--glass-border); box-shadow: var(--shadow-sm); }
-.dg-h { font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--label-ink); margin: 0 0 16px; }
-.dg-note { font-size: 12.5px; line-height: 1.5; color: var(--label-ink); margin: 16px 0 0; }
+.dg { margin: var(--space-4) 0 0; padding: clamp(18px,2.2vw,26px); border-radius: var(--radius-md); background: var(--glass-bg); border: 1px solid var(--color-divider); }
+.dg-h { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--label-ink); margin: 0 0 16px; }
+.dg-note { font-size: 13px; line-height: 1.5; color: var(--label-ink); margin: 16px 0 0; }
 
 /* sequencing: shared components vs surfaces */
 .seqd { display: grid; gap: clamp(14px,1.8vw,20px); }
@@ -216,32 +223,30 @@ a:hover { color: var(--color-accent); }
 .seq-pass[data-first] { border-color: var(--color-accent-300); background: var(--color-accent-100); }
 .seq-pn { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 13.5px; margin: 0 0 10px; color: var(--color-text); }
 .seq-pass[data-first] .seq-pn { color: var(--color-accent-700); }
-.seq-pn span { font-family: var(--font-body, inherit); font-weight: 400; font-size: 11.5px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--label-ink); }
+.seq-pn span { font-family: var(--font-body, inherit); font-weight: 400; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--label-ink); }
 .seq-chips { display: flex; flex-wrap: wrap; gap: 7px; }
-.seq-chip { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; padding: 5px 10px; border-radius: var(--radius-sm); background: var(--color-bg); border: 1px solid var(--color-divider); color: var(--label-ink); }
+.seq-chip { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; padding: 5px 10px; border-radius: var(--radius-sm); background: var(--color-bg); border: 1px solid var(--color-divider); color: var(--label-ink); }
 .seq-pass[data-first] .seq-chip { background: var(--color-bg); border-color: var(--color-accent-300); color: var(--color-accent-700); }
 .seq-down { text-align: center; margin: 0; font-size: 13px; line-height: 1; color: var(--color-accent-700); }
-.seq-grid { display: grid; grid-template-columns: repeat(8, minmax(0,1fr)); gap: 6px; }
-.seq-cell { aspect-ratio: 2.6 / 1; border-radius: var(--radius-sm); background: var(--color-accent-300); }
-.seq-cell[data-rest] { background: transparent; border: 1px dashed var(--color-divider); }
-.seq-key { display: flex; flex-wrap: wrap; gap: clamp(14px,2vw,22px); margin-top: 12px; }
-.seq-key b { display: inline-flex; align-items: center; gap: 7px; font-weight: 400; font-size: 12px; color: var(--label-ink); }
-.seq-key i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; background: var(--color-accent-300); font-style: normal; }
-.seq-key b[data-rest] i { background: transparent; border: 1px dashed var(--color-divider); }
-@media (max-width: 560px) { .seq-grid { grid-template-columns: repeat(4, minmax(0,1fr)); } }
+.seq-surface { display: grid; grid-template-columns: minmax(0,300px) minmax(0,1fr); gap: clamp(18px,3vw,36px); align-items: center; }
+.seq-key { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.seq-key li { display: grid; grid-template-columns: 16px minmax(0,1fr); gap: 10px; font-size: 14px; line-height: 1.5; color: color-mix(in srgb, var(--color-text) 80%, transparent); }
+.seq-key li::before { content: ""; width: 14px; height: 14px; margin-top: 3px; box-sizing: border-box; border-radius: 4px; background: #e3ecfd; border: 1.5px solid #2169eb; }
+.seq-key li[data-rest]::before { background: transparent; border: 1.5px dashed #77757a; }
+@media (max-width: 1000px) { .seq-surface { grid-template-columns: minmax(0,300px); } }
 
 /* two rendering worlds */
 .worlds { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px,1.8vw,22px); }
 .world { padding: 16px 18px 18px; border-radius: var(--radius-md); border: 1px solid var(--color-divider); background: color-mix(in srgb, var(--color-text) 3%, transparent); }
 .world-n { font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 14.5px; margin: 0 0 3px; }
-.world-s { font-size: 11.5px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--label-ink); margin: 0 0 12px; }
+.world-s { font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--label-ink); margin: 0 0 12px; }
 .world-l { display: grid; gap: 6px; margin: 0 0 14px; padding: 0; list-style: none; }
 .world-l li { font-size: 13px; line-height: 1.45; color: color-mix(in srgb, var(--color-text) 78%, transparent); padding-left: 14px; position: relative; }
 .world-l li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 5px; height: 5px; border-radius: 50%; background: var(--color-accent); }
-.world-tag { display: inline-block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; padding: 5px 8px; border-radius: var(--radius-sm); background: var(--color-bg); border: 1px solid var(--color-divider); color: var(--label-ink); }
+.world-tag { display: inline-block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; padding: 5px 8px; border-radius: var(--radius-sm); background: var(--color-bg); border: 1px solid var(--color-divider); color: var(--label-ink); }
 .worlds-join { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; margin-top: 4px; }
 .worlds-join::before, .worlds-join::after { content: ""; flex: 1; height: 1px; background: var(--color-accent-300); }
-.worlds-join span { font-size: 12.5px; color: var(--color-accent-700); white-space: nowrap; }
+.worlds-join span { font-size: 13px; color: var(--color-accent-700); text-align: center; }
 
 /* token layer stack */
 .stack { display: grid; gap: 10px; }
@@ -257,53 +262,69 @@ a:hover { color: var(--color-accent); }
 /* live theme demo */
 .demo { margin: var(--space-4) 0 0; min-width: 0; }
 .demo-bar { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; justify-content: space-between; margin-bottom: 12px; }
-.demo-h { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--label-ink); margin: 0; }
+.demo-h { font-size: 14px; color: var(--label-ink); margin: 0; }
 .swap { display: inline-flex; gap: 4px; padding: 3px; border-radius: var(--radius-md); background: var(--glass-bg); border: 1px solid var(--glass-border); }
-.swap button { font: inherit; font-size: 12.5px; line-height: 1; padding: 8px 12px; border: 0; border-radius: var(--radius-sm); background-color: transparent; color: var(--label-ink); cursor: pointer; }
+.swap button { font: inherit; font-size: 13px; line-height: 1; padding: 10px 14px; border: 0; border-radius: var(--radius-sm); background-color: transparent; color: var(--label-ink); cursor: pointer; }
 .swap button:hover { color: var(--color-text); }
 .swap button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
 .demo[data-theme="t1"] .swap-t1, .demo[data-theme="t2"] .swap-t2 { background-color: var(--color-accent); color: var(--color-bg); }
 
-.chrome { --dt-bg: #f3f3f3; --dt-surface: #ffffff; --dt-fg: #1b1a19; --dt-fg-mute: #6b6a68; --dt-line: #e2e2e2; --dt-brand: #0078d4; --dt-radius: 9px;
-  border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--color-divider); box-shadow: var(--shadow-sm);
-  background-color: var(--dt-bg); }
-.demo[data-theme="t2"] .chrome { --dt-bg: #fbf8f5; --dt-surface: #fffefd; --dt-fg: #3a2f27; --dt-fg-mute: #8a7b6e; --dt-line: #ece5dc; --dt-brand: #b08662; --dt-radius: 10px; }
-.demo[data-theme="t2"] .ch-btn { background-color: #201a16; }
-.ch-tabs { display: flex; align-items: flex-end; gap: 6px; padding: 8px 10px 0; }
-.ch-tab { display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: var(--dt-radius) var(--dt-radius) 0 0; font-size: 12px; color: var(--dt-fg-mute); background-color: transparent; }
-.ch-tab[data-on] { background-color: var(--dt-surface); color: var(--dt-fg); position: relative; }
-.ch-tab[data-on]::before, .ch-tab[data-on]::after { content: ""; position: absolute; bottom: 0; width: var(--dt-radius); height: var(--dt-radius); background-color: var(--dt-surface); }
-.ch-tab[data-on]::before { left: calc(-1 * var(--dt-radius)); mask: radial-gradient(circle at 0 0, transparent calc(var(--dt-radius) - 0.5px), #000 var(--dt-radius)); -webkit-mask: radial-gradient(circle at 0 0, transparent calc(var(--dt-radius) - 0.5px), #000 var(--dt-radius)); }
-.ch-tab[data-on]::after { right: calc(-1 * var(--dt-radius)); mask: radial-gradient(circle at 100% 0, transparent calc(var(--dt-radius) - 0.5px), #000 var(--dt-radius)); -webkit-mask: radial-gradient(circle at 100% 0, transparent calc(var(--dt-radius) - 0.5px), #000 var(--dt-radius)); }
-.ch-tabs { padding-left: calc(10px + var(--dt-radius)); }
-.ch-dot { width: 9px; height: 9px; border-radius: 50%; background-color: var(--dt-brand); flex: none; }
-.ch-bar { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background-color: var(--dt-surface); border-bottom: 1px solid var(--dt-line); }
-.ch-ico { width: 16px; height: 16px; border-radius: 4px; background-color: var(--dt-fg-mute); opacity: 0.35; flex: none; }
-.ch-omni { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px; background-color: var(--dt-bg); border: 1px solid var(--dt-line); font-size: 12px; color: var(--dt-fg-mute); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-.ch-url { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ch-lock { width: 10px; height: 10px; border-radius: 2px; background-color: var(--dt-brand); flex: none; }
-.ch-body { background-color: var(--dt-surface); padding: 22px 20px 26px; display: grid; gap: 12px; }
-.ch-h { height: 14px; width: 46%; border-radius: 4px; background-color: var(--dt-fg); opacity: 0.82; }
-.ch-l { height: 8px; border-radius: 4px; background-color: var(--dt-fg-mute); opacity: 0.3; }
-.ch-l.s { width: 72%; }
-.ch-btn { justify-self: start; margin-top: 6px; padding: 9px 16px; border-radius: var(--dt-radius); background-color: var(--dt-brand); color: #fff; font-size: 12.5px; }
-.demo-note { font-size: 12.5px; line-height: 1.5; color: var(--label-ink); margin: 12px 0 0; }
+.chrome { --t-strip: #dfe2e6; --t-surface: #fff; --t-sub: #f1f2f4; --t-fg: #1b1a19; --t-mute: #5d5c5a; --t-line: #e2e4e8; --t-brand: #2169eb; --t-field: #fff; --t-stroke: #8a8886; --t-corner: 5px; --t-card: 8px;
+  border-radius: 12px; overflow: hidden; border: 1px solid var(--color-divider); background: var(--t-strip); color: var(--t-fg); font-size: 14px; line-height: 1.3; }
+.demo[data-theme="t2"] .chrome { --t-strip: #ebebeb; --t-sub: #f5f5f5; --t-line: #e0e0e0; --t-brand: #272320; --t-field: #f5f5f5; --t-stroke: #e0e0e0; --t-corner: 8px; --t-card: 12px; }
+.chrome, .chrome * { transition: background-color 260ms ease, border-color 260ms ease, border-radius 260ms ease; }
+@media (prefers-reduced-motion: reduce) { .chrome, .chrome * { transition: none; } }
+.ch-tabs { display: flex; align-items: flex-end; padding: 9px 20px 0; }
+.ch-tab { position: relative; display: flex; align-items: center; gap: 9px; padding: 9px 16px 10px; border-radius: 10px 10px 0 0; background: var(--t-surface); }
+.ch-tab::before, .ch-tab::after { content: ""; position: absolute; bottom: 0; width: 10px; height: 10px; background: radial-gradient(circle at 0 0, transparent 9.5px, var(--t-surface) 10px); }
+.ch-tab::before { left: -10px; }
+.ch-tab::after { right: -10px; transform: scaleX(-1); }
+.ch-tab svg, .ch-bar svg { flex: none; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.ch-tab svg { color: var(--t-brand); }
+.ch-bar { display: flex; align-items: center; gap: 16px; padding: 10px 18px; background: var(--t-surface); border-bottom: 1px solid var(--t-line); }
+.ch-omni { flex: 1; min-width: 0; padding: 8px 16px; border-radius: 999px; background: var(--t-sub); color: var(--t-mute); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ch-body { display: grid; grid-template-columns: 168px minmax(0,1fr); gap: 32px; padding: 26px 28px 30px 18px; background: var(--t-surface); }
+.ch-nav { display: grid; gap: 4px; align-content: start; }
+.ch-nav span { padding: 9px 12px; border-radius: var(--t-corner); color: var(--t-mute); }
+.ch-nav span[data-on] { background: var(--t-sub); color: var(--t-fg); font-weight: 600; }
+.ch-t { margin: 4px 0 16px; font-size: 19px; font-weight: 650; }
+.ch-set { border: 1px solid var(--t-line); border-radius: var(--t-card); }
+.ch-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding: 0 18px; }
+.ch-row + .ch-row { border-top: 1px solid var(--t-line); }
+.ch-sw { width: 42px; height: 24px; box-sizing: border-box; padding: 3px; border-radius: 12px; background: var(--t-brand); flex: none; }
+.ch-sw::before { content: ""; display: block; width: 18px; height: 18px; border-radius: 50%; background: #fff; margin-left: auto; }
+.ch-sel { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-width: 96px; padding: 8px 12px; border: 1px solid var(--t-stroke); border-radius: var(--t-corner); background: var(--t-field); }
+.ch-act { display: flex; gap: 10px; margin-top: 20px; }
+.ch-btn { padding: 10px 20px; border-radius: var(--t-corner); border: 1px solid var(--t-stroke); font-weight: 500; }
+.ch-btn[data-on] { background: var(--t-brand); border-color: var(--t-brand); color: #fff; }
+@media (max-width: 1000px) { .ch-body { grid-template-columns: 1fr; padding: 20px; } .ch-nav { display: none; } }
+.vals { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; margin: 14px 0 0; }
+.vals div { padding: 12px 14px; border: 1px solid var(--color-divider); border-radius: var(--radius-md); }
+.vals dt { font-size: 12.5px; color: var(--label-ink); }
+.vals dd { display: flex; align-items: center; gap: 8px; margin: 5px 0 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+.demo[data-theme="t1"] .vals .v2, .demo[data-theme="t2"] .vals .v1 { display: none; }
+@media (max-width: 900px) { .vals { grid-template-columns: 1fr 1fr; } }
+.demo-note { font-size: 13px; line-height: 1.5; color: var(--label-ink); margin: 12px 0 0; }
 .inline-fig { margin: var(--space-4) 0 0; }
 .inline-fig { overflow: hidden; border-radius: var(--radius-md); }
 .inline-fig figcaption { font-size: 13px; line-height: 1.45; margin-top: 10px; color: var(--label-ink); }
 .craft-fig { position: relative; max-width: 923px; margin-left: auto; margin-right: auto; }
-.craft-tag { position: absolute; transform: translate(-50%,-100%); font-size: 10.5px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; padding: 4px 8px; border-radius: 6px; background: rgba(255,255,255,0.92); border: 1px solid #0078d4; color: #0078d4; box-shadow: var(--shadow-sm); white-space: nowrap; }
+.craft-shot { position: relative; }
+.craft-dot { position: absolute; transform: translate(-50%,-50%); width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: #1b1a19; color: #fff; font-size: 12px; font-weight: 600; line-height: 1; box-shadow: 0 0 0 2px #fff; }
+@media (max-width: 700px) { .craft-shot .craft-dot { width: 16px; height: 16px; font-size: 10px; box-shadow: 0 0 0 1px #fff; } }
+.craft-key { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 14px 0 0; padding: 0; list-style: none; font-size: 14px; }
+.craft-key li { display: flex; align-items: center; gap: 8px; }
+.craft-key .craft-dot { position: static; transform: none; box-shadow: none; }
 .evid-row { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: clamp(10px,1.6vw,16px); }
-.evo { background: var(--color-bg); border: 1px solid var(--color-divider); border-radius: var(--radius-md); padding: clamp(16px,2.4vw,28px); display: grid; gap: 18px; }
-.evo-stage { position: relative; aspect-ratio: 400 / 300; max-width: 560px; width: 100%; margin: 0 auto; }
-.evo-img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transform: scale(0.985); transition: opacity 560ms cubic-bezier(.2,.6,.2,1), transform 560ms cubic-bezier(.2,.6,.2,1); }
-.evo[data-step="0"] .evo-img[data-i="0"], .evo[data-step="1"] .evo-img[data-i="1"], .evo[data-step="2"] .evo-img[data-i="2"] { opacity: 1; transform: none; }
-.evo-steps { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
-.evo-step { font: inherit; font-size: 12px; display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--color-divider); background: var(--glass-bg); color: var(--label-ink); cursor: pointer; transition: border-color 200ms, color 200ms, background 200ms; }
-.evo-step:hover { border-color: var(--color-accent-300); color: var(--color-text); }
-.evo-n { font-size: 10px; letter-spacing: 0.08em; opacity: 0.7; }
-.evo[data-step="0"] .evo-step[data-i="0"], .evo[data-step="1"] .evo-step[data-i="1"], .evo[data-step="2"] .evo-step[data-i="2"] { border-color: var(--color-accent-500); color: var(--color-accent-700); background: var(--color-accent-100); }
-.evo-arrow { font-size: 12px; color: var(--label-ink); }
+/* three states of one flyout, side by side across the full panel */
+.panel > .trio { grid-column: 1 / -1; margin: calc(1.2 * var(--leading)) 0 0; }
+.trio-row { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: clamp(12px,1.6vw,20px); }
+.trio-col { border-radius: var(--radius-md); background: #e9ebee; padding: 18px 10px 14px; }
+.trio-l { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 10px; margin: 0 10px 4px; font-size: 15px; font-weight: 600; }
+.trio-l span { font-size: 13px; font-weight: 400; color: var(--label-ink); }
+.trio img { display: block; width: 100%; height: auto; aspect-ratio: 360 / 292; }
+.trio figcaption { font-size: 13px; line-height: 1.45; margin-top: 12px; color: var(--label-ink); }
+@media (max-width: 800px) { .trio-row { grid-template-columns: 1fr; } .trio img { max-width: 420px; margin: 0 auto; } }
 .evid-col { background: var(--color-bg); border: 1px solid var(--color-divider); border-radius: var(--radius-md); padding: 14px; display: grid; gap: 10px; }
 .evid-cap { margin: 0; font-size: 11.5px; letter-spacing: 0.02em; color: var(--label-ink); text-align: center; }
 @media (max-width: 700px) { .evid-row { grid-template-columns: 1fr; } }
@@ -345,9 +366,19 @@ footer.credits { display: flex; flex-wrap: wrap; align-items: baseline; justify-
   .panel > .section-title, .panel > :not(.section-title) { grid-column: 1; }
   .gallery { grid-template-columns: 1fr; }
   .meta-row { grid-template-columns: repeat(2, minmax(0,1fr)); }
-  .map-head { display: none; }
-  .map-row { grid-template-columns: 1fr; gap: 6px; }
-  .map-arrow { text-align: left; }
+}
+/* below this the five columns no longer fit: each row becomes a labelled card */
+@media (max-width: 1320px) {
+  .map-head, .map-arrow { display: none; }
+  .map-row { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; padding: 16px 0; }
+  .map-head + .map-row { border-top: 0; }
+  .map-row .tok { grid-column: 1 / -1; grid-row: 1; font-size: 13px; }
+  .map-row > .chip, .map-row > .map-out { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 7px; font-size: 12px; }
+  .map-row > [data-l]::before { content: attr(data-l); flex: 0 0 100%; font-family: var(--font-body); font-size: 12.5px; color: var(--label-ink); }
+}
+@media (max-width: 860px) {
+  .swap button { min-height: 44px; }
+  .side-nav a, .side-links a, .backlink { min-height: 44px; display: inline-flex; align-items: center; }
 }
 .reveal { opacity: 0; transform: translateY(10px); transition: opacity 500ms cubic-bezier(.33,0,.35,1), transform 500ms cubic-bezier(.16,.7,.28,1); }
 .reveal.is-in { opacity: 1; transform: none; }
@@ -385,9 +416,9 @@ footer.credits { display: flex; flex-wrap: wrap; align-items: baseline; justify-
   </div>
   <div class="rail-grp">
     <p class="rail-h">Outcome</p>
-    <a href="#shipped">What shipped</a>
-    <a href="#learned">What I learned</a>
+    <a href="#shipped">50+ surfaces, now on tokens</a>
     <a href="#now">Where it is now</a>
+    <a href="#learned">What I learned</a>
   </div>
 </nav>
 <div class="wrap">
@@ -408,33 +439,69 @@ footer.credits { display: flex; flex-wrap: wrap; align-items: baseline; justify-
     </div>
   </header>
 
-  <figure class="hero-figure" aria-label="Schematic: a hard-coded value and the semantic token that replaced it, both resolving to the same color">
+  <figure class="hero-figure" role="img" aria-label="An Edge window with a favorites flyout. Three hard-coded colors are crossed out and replaced by tokens: strokeDividerDefault for the toolbar divider, foregroundCtrlNeutralPrimaryRest for the text and backgroundCtrlBrandRest for the Done button.">
     <div class="hero-art">
-      <div class="hero-side">
-        <p class="hero-cap"><b>Before</b><span>Hard-coded</span></p>
-        <div class="chrome">
-          <div class="ch-tabs"><div class="ch-tab" data-on><span class="ch-dot"></span>Microsoft Edge</div><div class="ch-tab">New tab</div></div>
-          <div class="ch-bar"><span class="ch-ico"></span><span class="ch-omni"><span class="ch-lock"></span><span class="ch-url">microsoft.com/edge</span></span><span class="ch-ico"></span></div>
-          <div class="ch-body"><div class="ch-h"></div><div class="ch-l"></div><div class="ch-l s"></div><div class="ch-btn">Primary action</div></div>
-        </div>
-        <div class="code-win">
-          <div class="code-tb"><span></span><span></span><span></span><b>chromium/src</b></div>
-          <pre class="hero-code"><i class="kw">background</i>: <i class="val">#FFFFFF</i>;<br><i class="kw">color</i>:      <i class="val">#1B1A19</i>;<br><i class="kw">border</i>:     <i class="val">#E2E2E2</i>;<br><i class="kw">fill</i>:       <i class="val">#0078D4</i>;</pre>
-        </div>
-      </div>
-      <div class="hero-eq"><span>=</span><small>Same value</small></div>
-      <div class="hero-side">
-        <p class="hero-cap"><b>After</b><span>Semantic tokens</span></p>
-        <div class="chrome">
-          <div class="ch-tabs"><div class="ch-tab" data-on><span class="ch-dot"></span>Microsoft Edge</div><div class="ch-tab">New tab</div></div>
-          <div class="ch-bar"><span class="ch-ico"></span><span class="ch-omni"><span class="ch-lock"></span><span class="ch-url">microsoft.com/edge</span></span><span class="ch-ico"></span></div>
-          <div class="ch-body"><div class="ch-h"></div><div class="ch-l"></div><div class="ch-l s"></div><div class="ch-btn">Primary action</div></div>
-        </div>
-        <div class="code-win">
-          <div class="code-tb"><span></span><span></span><span></span><b>chromium/src</b></div>
-          <pre class="hero-code"><i class="kw">background</i>: <em>backgroundLayerApp</em>;<br><i class="kw">color</i>:      <em>foregroundCtrlNeutralPrimaryRest</em>;<br><i class="kw">border</i>:     <em>strokeDividerDefault</em>;<br><i class="kw">fill</i>:       <em>backgroundCtrlBrandRest</em>;</pre>
-        </div>
-      </div>
+      <svg class="art art-wide" viewBox="0 0 1016 430" aria-hidden="true">
+        <text class="a-note" x="44" y="66">Divider</text>
+        <rect x="44" y="78" width="20" height="20" rx="5" fill="#E2E2E2" stroke="rgba(20,22,28,0.15)"></rect><text class="a-old" x="74" y="95" font-size="20">#E2E2E2</text>
+        <text class="a-new" x="44" y="123" font-size="16.5">strokeDividerDefault</text>
+        <text class="a-note" x="44" y="186">Text</text>
+        <rect x="44" y="198" width="20" height="20" rx="5" fill="#1B1A19" stroke="rgba(20,22,28,0.15)"></rect><text class="a-old" x="74" y="215" font-size="20">#1B1A19</text>
+        <text class="a-new" x="44" y="243" font-size="16.5">foregroundCtrlNeutralPrimaryRest</text>
+        <text class="a-note" x="44" y="306">Button</text>
+        <rect x="44" y="318" width="20" height="20" rx="5" fill="#0078D4" stroke="rgba(20,22,28,0.15)"></rect><text class="a-old" x="74" y="335" font-size="20">#0078D4</text>
+        <text class="a-new" x="44" y="363" font-size="16.5">backgroundCtrlBrandRest</text>
+        <path class="a-card" d="M484 440 V37 a13 13 0 0 1 13 -13 H959 a13 13 0 0 1 13 13 V440 Z"></path>
+        <path fill="#dfe2e6" d="M484 66 V37 a13 13 0 0 1 13 -13 H959 a13 13 0 0 1 13 13 V66 Z"></path>
+        <path fill="#fff" d="M496 66 a10 10 0 0 0 10 -10 V44 a10 10 0 0 1 10 -10 h146 a10 10 0 0 1 10 10 V56 a10 10 0 0 0 10 10 Z"></path>
+        <path class="a-line" style="stroke: #2169eb" d="M520 42 h6 l4 4 v11 h-10 z m6 0 v4 h4"></path>
+        <text x="540" y="55" font-size="14">Microsoft Edge</text><path class="a-line" d="M650 45 l8 8 m0 -8 l-8 8"></path><path class="a-line" d="M702 43 v12 m-6 -6 h12"></path>
+        <path class="a-line" d="M520 92 h-15 m6 -6 l-6 6 l6 6 M551 88 a6.2 6.2 0 1 0 0.8 4.5 m0.1 -9 v4.5 h-4.5"></path>
+        <rect x="570" y="76" width="348" height="32" rx="16" fill="#f1f2f4"></rect>
+        <path class="a-line" style="stroke: #6b6a68" d="M586 91 h9 v7 h-9 z m2 0 v-2.5 a2.5 2.5 0 0 1 5 0 v2.5"></path>
+        <text x="606" y="97" font-size="14">microsoft.com/edge</text>
+        <path class="a-fill" d="M899 83.5 l2.6 5.3 5.8 0.8 -4.2 4.1 1 5.8 -5.2 -2.7 -5.2 2.7 1 -5.8 -4.2 -4.1 5.8 -0.8 z"></path>
+        <path class="a-line" style="stroke-width: 2.6" d="M935 92 h0.1 m6 0 h0.1 m6 0 h0.1"></path>
+        <path stroke="#e2e2e2" stroke-width="1.5" d="M484 118 H972"></path>
+        <rect class="a-card" x="644" y="200" width="304" height="200" rx="12"></rect>
+        <text class="a-h" x="668" y="244" font-size="17">Favorite added</text><path class="a-line" d="M914 228 l10 10 m0 -10 l-10 10"></path>
+        <text x="668" y="270" font-size="14">Name</text>
+        <rect class="a-box" x="668" y="280" width="256" height="36" rx="6"></rect>
+        <path fill="none" stroke="#2169eb" stroke-width="2.5" d="M669.5 312 a6 6 0 0 0 5.5 3 H917 a6 6 0 0 0 5.5 -3"></path>
+        <text x="680" y="303">Microsoft Edge</text>
+        <rect class="a-box" x="668" y="338" width="60" height="36" rx="6"></rect><text class="a-c" x="698" y="361">More</text><rect class="a-fill" x="784" y="338" width="60" height="36" rx="6"></rect><text class="a-c a-on" x="814" y="361">Done</text><rect class="a-box" x="852" y="338" width="72" height="36" rx="6"></rect><text class="a-c" x="888" y="361">Remove</text>
+        <path class="a-wire" d="M262 118 H496"></path><circle cx="496" cy="118" r="5" fill="#2169eb" stroke="#fff" stroke-width="2"></circle>
+        <path class="a-wire" d="M384 238 H654"></path><circle cx="654" cy="238" r="5" fill="#2169eb" stroke="#fff" stroke-width="2"></circle>
+        <path class="a-wire" d="M292 358 H596 a12 12 0 0 1 12 12 V378 a12 12 0 0 0 12 12 H802 a12 12 0 0 0 12 -12 V374"></path>
+      </svg>
+      <svg class="art art-narrow" viewBox="0 0 360 540" aria-hidden="true">
+        <path class="a-card" d="M33 322 a13 13 0 0 1 -13 -13 V33 a13 13 0 0 1 13 -13 H327 a13 13 0 0 1 13 13 V309 a13 13 0 0 1 -13 13 Z"></path>
+        <path fill="#dfe2e6" d="M20 62 V33 a13 13 0 0 1 13 -13 H327 a13 13 0 0 1 13 13 V62 Z"></path>
+        <path fill="#fff" d="M32 62 a10 10 0 0 0 10 -10 V40 a10 10 0 0 1 10 -10 h146 a10 10 0 0 1 10 10 V52 a10 10 0 0 0 10 10 Z"></path>
+        <path class="a-line" style="stroke: #2169eb" d="M56 38 h6 l4 4 v11 h-10 z m6 0 v4 h4"></path>
+        <text x="76" y="51" font-size="14">Microsoft Edge</text><path class="a-line" d="M186 41 l8 8 m0 -8 l-8 8"></path><path class="a-line" d="M238 39 v12 m-6 -6 h12"></path>
+        <path class="a-line" d="M56 88 h-15 m6 -6 l-6 6 l6 6 M87 84 a6.2 6.2 0 1 0 0.8 4.5 m0.1 -9 v4.5 h-4.5"></path>
+        <rect x="106" y="72" width="180" height="32" rx="16" fill="#f1f2f4"></rect>
+        <path class="a-line" style="stroke: #6b6a68" d="M122 87 h9 v7 h-9 z m2 0 v-2.5 a2.5 2.5 0 0 1 5 0 v2.5"></path>
+        <text x="142" y="93" font-size="14">microsoft.com</text>
+        <path class="a-fill" d="M267 79.5 l2.6 5.3 5.8 0.8 -4.2 4.1 1 5.8 -5.2 -2.7 -5.2 2.7 1 -5.8 -4.2 -4.1 5.8 -0.8 z"></path>
+        <path class="a-line" style="stroke-width: 2.6" d="M303 88 h0.1 m6 0 h0.1 m6 0 h0.1"></path>
+        <path stroke="#e2e2e2" stroke-width="1.5" d="M20 114 H340"></path>
+        <rect class="a-card" x="38" y="126" width="284" height="200" rx="12"></rect>
+        <text class="a-h" x="62" y="166" font-size="17">Favorite added</text><path class="a-line" d="M288 154 l10 10 m0 -10 l-10 10"></path>
+        <text x="62" y="196" font-size="14">Name</text>
+        <rect class="a-box" x="62" y="206" width="236" height="36" rx="6"></rect>
+        <path fill="none" stroke="#2169eb" stroke-width="2.5" d="M63.5 238 a6 6 0 0 0 5.5 3 H291 a6 6 0 0 0 5.5 -3"></path>
+        <text x="74" y="229">Microsoft Edge</text>
+        <rect class="a-box" x="62" y="264" width="60" height="36" rx="6"></rect><text class="a-c" x="92" y="287">More</text><rect class="a-fill" x="158" y="264" width="60" height="36" rx="6"></rect><text class="a-c a-on" x="188" y="287">Done</text><rect class="a-box" x="226" y="264" width="72" height="36" rx="6"></rect><text class="a-c" x="262" y="287">Remove</text>
+        <circle cx="20" cy="114" r="11" fill="#2169eb" stroke="#fff" stroke-width="2"></circle><text class="a-c a-on" x="20" y="118.5" font-size="13">1</text><circle cx="38" cy="160" r="11" fill="#2169eb" stroke="#fff" stroke-width="2"></circle><text class="a-c a-on" x="38" y="164.5" font-size="13">2</text><circle cx="188" cy="264" r="11" fill="#2169eb" stroke="#fff" stroke-width="2"></circle><text class="a-c a-on" x="188" y="268.5" font-size="13">3</text>
+        <circle cx="31" cy="362" r="11" fill="#2169eb" stroke="#fff" stroke-width="2"></circle><text class="a-c a-on" x="31" y="366.5" font-size="13">1</text><text class="a-old" x="54" y="358" font-size="15">#E2E2E2</text><text class="a-note" x="136" y="358" font-size="14">Divider</text>
+        <text class="a-new" x="54" y="380" font-size="15">strokeDividerDefault</text>
+        <circle cx="31" cy="430" r="11" fill="#2169eb" stroke="#fff" stroke-width="2"></circle><text class="a-c a-on" x="31" y="434.5" font-size="13">2</text><text class="a-old" x="54" y="426" font-size="15">#1B1A19</text><text class="a-note" x="136" y="426" font-size="14">Text</text>
+        <text class="a-new" x="54" y="448" font-size="15">foregroundCtrlNeutralPrimaryRest</text>
+        <circle cx="31" cy="498" r="11" fill="#2169eb" stroke="#fff" stroke-width="2"></circle><text class="a-c a-on" x="31" y="502.5" font-size="13">3</text><text class="a-old" x="54" y="494" font-size="15">#0078D4</text><text class="a-note" x="136" y="494" font-size="14">Button</text>
+        <text class="a-new" x="54" y="516" font-size="15">backgroundCtrlBrandRest</text>
+      </svg>
     </div>
   </figure>
 
@@ -472,11 +539,11 @@ footer.credits { display: flex; flex-wrap: wrap; align-items: baseline; justify-
     </div>
     <p class="section-body" style="margin-top: var(--space-4)">The design files couldn't tell me what was really in the product, so I learned to read the source and traced the values myself. I audited the native interface on my own in about two months, going component by component and documenting every difference between production and Figma.</p>
     <figure class="inline-fig">
-      <div class="code-win code-win-lg">
+      <div class="code-win">
         <div class="code-tb"><span></span><span></span><span></span><b>chromium/src</b></div>
-        <pre class="hero-code src-code"><i class="cm">// --- ui/gfx/color_palette.h ---</i><br><br><i class="kw">constexpr</i> SkColor k‌GoogleBlue600 = SkColorSetRGB(<i class="val">0x1A</i>, <i class="val">0x73</i>, <i class="val">0xE8</i>); <i class="cm">// literal button-accent hex</i><br><br><i class="cm">// --- ui/views/controls/button/md_text_button.cc ---</i><br><br><i class="kw">const</i> int k‌FocusBorderThickness = <i class="val">2</i>; <i class="cm">// focus ring stroke width (dp)</i><br><i class="kw">const</i> int k‌FocusBorderCornerRadius = <i class="val">3</i>; <i class="cm">// focus ring corner radius (dp)</i><br><i class="kw">const</i> int k‌BaseHeight = <i class="val">28</i>; <i class="cm">// default button height (dp)</i><br><i class="kw">const</i> int k‌HorizontalPadding = <i class="val">16</i>; <i class="cm">// left/right padding inside button (dp)</i><br><i class="kw">const</i> SkAlpha k‌StrokeOpacity = <i class="val">0x1A</i>; <i class="cm">// ~10% opacity border stroke</i><br><br><i class="cm">// --- chrome/browser/ui/layout_constants.cc (TOOLBAR_BUTTON inset) ---</i><br><br>gfx::Insets(touch_optimized_material ? <i class="val">12</i> : <i class="val">6</i>); <i class="cm">// padding around toolbar button icon (dp)</i><br><br><i class="cm">// --- ash/search_box/search_box_constants.h ---</i><br><br><i class="kw">constexpr</i> int k‌SearchBoxBorderCornerRadius = <i class="val">24</i>; <i class="cm">// search box corner radius (dp)</i><br><i class="kw">constexpr</i> int k‌SearchBoxPadding = <i class="val">12</i>; <i class="cm">// search box horizontal padding (dp)</i></pre>
+        <div class="src-code"><i class="cm">ui/gfx/color_palette.h</i>constexpr SkColor k&#8204;GoogleBlue600 = SkColorSetRGB(<i class="val">0x1A</i>, <i class="val">0x73</i>, <i class="val">0xE8</i>);<i class="cm">ui/views/controls/button/md_text_button.cc</i>const int k&#8204;FocusBorderCornerRadius = <i class="val">3</i>;<br>const int k&#8204;BaseHeight = <i class="val">28</i>;<br>const int k&#8204;HorizontalPadding = <i class="val">16</i>;<i class="cm">chrome/browser/ui/layout_constants.cc</i>gfx::Insets(touch_optimized_material ? <i class="val">12</i> : <i class="val">6</i>);</div>
       </div>
-      <figcaption>Where the real values lived, hard-coded in the component source, with no token between the component and the color.</figcaption>
+      <figcaption>Where the real values lived. Colors, corners, heights and padding were each written straight into the source, file by file.</figcaption>
     </figure>
     <p class="section-body" style="margin-top: var(--space-4)">Most components were close to Fluent, though some had been drifting for years, and the same kind of button or border could be written differently from one file to the next. I could have had each value corrected, but with nothing tying the code to the design, they would have drifted again.</p>
   </section>
@@ -486,7 +553,7 @@ footer.credits { display: flex; flex-wrap: wrap; align-items: baseline; justify-
   <section class="panel" id="mapping" data-rail-target>
     <h3 class="section-title">MAI's tokens, Fluent's values</h3>
     <p class="section-body">Partway through, the organization moved from Fluent to MAI, a new design system built on semantic tokens. A semantic token is named for the job it does, like a primary button's background, and the theme decides what it looks like. It was exactly what Edge needed underneath, but MAI was still changing while we built on it, and its look was a long way from both Figma and production.</p>
-    <p class="section-body">Switching straight over would have turned the project into a redesign before we'd finished closing the gaps. So we gave Edge its own theme, using MAI's tokens with the Fluent values already in our Figma files. The design team and I mapped about 500 of them, which let us adopt the new system and keep everything the audit had set in motion.</p>
+    <p class="section-body">Switching straight over would have turned the project into a redesign before we'd finished closing the gaps. So we gave Edge its own theme, using MAI's tokens with the Fluent values already in our Figma files. The design team and I mapped about 500 of them, which let us adopt the new system and keep everything the audit had set in motion. Where Edge needed something of its own, we added overrides for padding and color, along with tokens specific to Edge.</p>
     <div class="map">
       <div class="map-head">
         <p class="map-h">Before</p><span></span>
@@ -495,31 +562,31 @@ footer.credits { display: flex; flex-wrap: wrap; align-items: baseline; justify-
         <p class="map-h">MAI's theme</p>
       </div>
       <div class="map-row">
-        <span class="chip"><span class="sw" style="background:#0078d4"></span>#0078D4</span>
+        <span class="chip" data-l="Before"><span class="sw" style="background:#0078d4"></span>#0078D4</span>
         <span class="map-arrow">→</span>
-        <span class="tok" tabindex="0" data-spec="Edge  #0078D4
+        <span class="tok" tabindex="0" data-spec="Edge  #2169EB
 MAI   rgb(39, 35, 32)">color.brand.background.primary</span>
         <span class="map-arrow">→</span>
-        <span class="map-out"><span class="sw" style="background:#0078d4"></span><span class="chip">unchanged</span></span>
-        <span class="map-out"><span class="sw" style="background:rgb(39, 35, 32)"></span><span class="chip">#272320</span></span>
+        <span class="map-out" data-l="Edge's theme"><span class="sw" style="background:#2169eb"></span><span class="chip">#2169EB</span></span>
+        <span class="map-out" data-l="MAI's theme"><span class="sw" style="background:rgb(39, 35, 32)"></span><span class="chip">#272320</span></span>
       </div>
       <div class="map-row">
-        <span class="chip"><span class="sw" style="background:#f3f3f3"></span>#F3F3F3</span>
+        <span class="chip" data-l="Before"><span class="sw" style="background:#f3f3f3"></span>#F3F3F3</span>
         <span class="map-arrow">→</span>
         <span class="tok" tabindex="0" data-spec="Edge  #F5F5F5
 MAI   #FFFFFFB3">color.neutral.background.subtle</span>
         <span class="map-arrow">→</span>
-        <span class="map-out"><span class="sw" style="background:#f5f5f5"></span><span class="chip">#F5F5F5</span></span>
-        <span class="map-out"><span class="sw" style="background:#FFFFFFB3"></span><span class="chip">#FFFFFFB3</span></span>
+        <span class="map-out" data-l="Edge's theme"><span class="sw" style="background:#f5f5f5"></span><span class="chip">#F5F5F5</span></span>
+        <span class="map-out" data-l="MAI's theme"><span class="sw" style="background:#FFFFFFB3"></span><span class="chip">#FFFFFFB3</span></span>
       </div>
       <div class="map-row">
-        <span class="chip"><span class="sw" style="background:#1b1a19"></span>#1B1A19</span>
+        <span class="chip" data-l="Before"><span class="sw" style="background:#1b1a19"></span>#1B1A19</span>
         <span class="map-arrow">→</span>
         <span class="tok" tabindex="0" data-spec="Edge  #1B1A19
 MAI   rgb(39, 35, 32)">color.neutral.foreground.primary</span>
         <span class="map-arrow">→</span>
-        <span class="map-out"><span class="sw" style="background:#1b1a19"></span><span class="chip">unchanged</span></span>
-        <span class="map-out"><span class="sw" style="background:rgb(39, 35, 32)"></span><span class="chip">#272320</span></span>
+        <span class="map-out" data-l="Edge's theme"><span class="sw" style="background:#1b1a19"></span><span class="chip">unchanged</span></span>
+        <span class="map-out" data-l="MAI's theme"><span class="sw" style="background:rgb(39, 35, 32)"></span><span class="chip">#272320</span></span>
       </div>
       <p class="map-note">The shape of the mapping is illustrative, not the real token names or values. Each token first resolved to the Fluent value already in Figma.</p>
     </div>
@@ -533,7 +600,7 @@ MAI   rgb(39, 35, 32)">color.neutral.foreground.primary</span>
       <p class="dg-h">Why shared components went first</p>
       <div class="seqd">
         <div class="seq-pass" data-first="">
-          <p class="seq-pn">Pass one <span>~20 shared components</span></p>
+          <p class="seq-pn">Pass one <span>~20 shared components, plus the highest-priority surfaces</span></p>
           <div class="seq-chips">
             <span class="seq-chip">accordion</span><span class="seq-chip">badge</span><span class="seq-chip">button</span><span class="seq-chip">checkbox</span><span class="seq-chip">colorpicker</span><span class="seq-chip">divider</span><span class="seq-chip">dropdown</span><span class="seq-chip">input</span><span class="seq-chip">link</span><span class="seq-chip">progressbar</span><span class="seq-chip">radio</span><span class="seq-chip">sequence</span><span class="seq-chip">slider</span><span class="seq-chip">spinner</span><span class="seq-chip">switch</span><span class="seq-chip">tag</span><span class="seq-chip">textarea</span><span class="seq-chip">tooltip</span>
           </div>
@@ -541,16 +608,22 @@ MAI   rgb(39, 35, 32)">color.neutral.foreground.primary</span>
         <p class="seq-down">↓</p>
         <div class="seq-pass">
           <p class="seq-pn">Pass two <span>any one surface, after pass one</span></p>
-          <div class="seq-grid">
-            <div class="seq-cell"></div><div class="seq-cell"></div><div class="seq-cell"></div><div class="seq-cell"></div><div class="seq-cell"></div><div class="seq-cell"></div><div class="seq-cell"></div><div class="seq-cell"></div><div class="seq-cell"></div><div class="seq-cell"></div><div class="seq-cell"></div><div class="seq-cell"></div><div class="seq-cell" data-rest=""></div><div class="seq-cell" data-rest=""></div><div class="seq-cell" data-rest=""></div><div class="seq-cell" data-rest=""></div>
-          </div>
-          <div class="seq-key">
-            <b><i></i>Already correct, inherited from pass one</b>
-            <b data-rest=""><i></i>Values specific to this surface</b>
+          <div class="seq-surface">
+            <svg class="art" viewBox="0 0 300 226" aria-hidden="true">
+              <rect class="a-own" x="1" y="1" width="298" height="224" rx="12" style="fill: #fff"></rect>
+              <text class="a-h" x="22" y="38" font-size="16">Favorite added</text><rect class="a-own" x="16" y="20" width="128" height="26" rx="5"></rect><path class="a-line" d="M266 26 l10 10 m0 -10 l-10 10"></path>
+              <rect class="a-shared" x="18" y="62" width="264" height="36" rx="6"></rect><text x="30" y="85" font-size="14">Microsoft Edge</text>
+              <rect class="a-shared" x="18" y="112" width="264" height="36" rx="6"></rect><text x="30" y="135" font-size="14">Favorites bar</text><path class="a-line" d="M258 128 l5 5 l5 -5"></path>
+              <rect class="a-shared" x="18" y="172" width="62" height="36" rx="6"></rect><text class="a-c" x="49" y="195">More</text><rect class="a-shared" x="140" y="172" width="62" height="36" rx="6"></rect><text class="a-c" x="171" y="195">Done</text><rect class="a-shared" x="208" y="172" width="74" height="36" rx="6"></rect><text class="a-c" x="245" y="195">Remove</text>
+            </svg>
+            <ul class="seq-key">
+              <li>Already done in pass one: the input, the dropdown and every button</li>
+              <li data-rest="">Left to tokenize here: the container, title and spacing</li>
+            </ul>
           </div>
         </div>
       </div>
-      <p class="dg-note">Each block is a part a surface is assembled from. Tokenizing the shared components once moved most of them, so the per-surface work that followed was the remainder rather than the whole thing. Proportions are illustrative.</p>
+      <p class="dg-note">With the shared components done, much of each surface was already in place. The flyout is an illustrative example.</p>
     </div>
     <p class="section-body" style="margin-top: var(--space-4)">For each value in production, I worked out the job it was doing and specified the token engineers should use. Because I'd read the source, we could talk about the actual files a change would touch and what was realistic, and I reviewed changes as they came in.</p>
     <div class="opt-row" style="grid-template-columns:1fr">
@@ -577,50 +650,38 @@ MAI   rgb(39, 35, 32)">color.neutral.foreground.primary</span>
             <div class="dt-row"><span class="dt-k">--smtc-text-style-default-regular-weight</span>: <span class="dt-v">400</span>;</div>
           </div>
           <div class="dt-rule dt-close">}</div>
-          <div class="dt-fade"></div>
         </div>
-        <figcaption><b>DevTools styles pane</b>, how the tokens were actually found. Read in place, grouped as encountered.</figcaption>
+        <figcaption>A sample of the tokens behind the interface, from color and spacing to motion and type.</figcaption>
       </figure>
     </div>
     <p class="section-body" style="margin-top: var(--space-4)">Some values took more thought. One settings page used three different blues, all standing in for the brand. I logged cases like that separately so each could get a proper design decision while the migration kept moving.</p>
     <figure class="inline-fig craft-fig">
+      <div class="craft-shot">
       <img src="assets/edge-craft-before-sharp.png" alt="Edge settings page, pre-tokenization, with three different blues in brand-colored elements" style="display:block; width:100%; max-width:923px; margin:0 auto; border-radius:var(--radius-md); border:1px solid var(--color-divider); box-shadow:var(--shadow-sm);">
-      <span class="craft-tag" style="left:87%; top:38%;">Toggle blue</span>
-      <span class="craft-tag" style="left:48%; top:48%;">Selected-card border blue</span>
-      <span class="craft-tag" style="left:60%; top:20%;">Link blue</span>
-      <figcaption>A settings page from before tokenization. Three visually different blues, all doing brand duty on the same screen, each hard-coded on its own.</figcaption>
+      <span class="craft-dot" aria-hidden="true" style="left:66.8%; top:22.9%;">1</span>
+      <span class="craft-dot" aria-hidden="true" style="left:82.6%; top:47.1%;">2</span>
+      <span class="craft-dot" aria-hidden="true" style="left:48.3%; top:50.4%;">3</span>
+      </div>
+      <ul class="craft-key"><li><span class="craft-dot">1</span>Link</li><li><span class="craft-dot">2</span>Toggle</li><li><span class="craft-dot">3</span>Selected card</li></ul>
+      <figcaption>A settings page from before tokenization, with three different blues standing in for the same brand color.</figcaption>
     </figure>
     <p class="section-body" style="margin-top: var(--space-4)">Plenty of features had no Figma file at all. When engineers hit one, they came to me, and I worked out which token was right.</p>
-    <div class="pull" style="font-style: normal">"Thank you for answering all the token questions for the things that didn't have Figma drawn."<span style="display:block; font-size:13px; letter-spacing:0.06em; text-transform:uppercase; margin-top:12px; opacity:0.8">Partner engineering lead</span></div>
+    <div class="pull" style="font-style: normal">“Thank you for answering all the token questions for the things that didn’t have Figma drawn.”<span style="display:block; font-size:14px; margin-top:10px; color:var(--label-ink)">Partner engineering lead</span></div>
   </section>
 
   <div class="chapter" data-ch="{{ chapterStyle }}" data-n="03"><h2 class="chapter-t">Outcome</h2></div>
 
   <section class="panel" id="shipped" data-rail-target>
-    <h3 class="section-title">What shipped</h3>
+    <h3 class="section-title">50+ surfaces, now on tokens</h3>
     <p class="section-body">More than 50 surfaces and around 20 shared components now run on tokens in production. Designers and engineers work from the same token names, in Figma and in code. We replaced the values underneath a browser people use every day, and the only visible changes were places where production had drifted from the design. We also ran several experiments before the wide rollout to make sure the change held up with real users.</p>
-    <figure class="inline-fig">
-      <div class="evo" data-step="{{ evoStep }}">
-        <div class="evo-stage">
-          <img class="evo-img" data-i="0" src="assets/edge-flyout-pretoken.svg?v=10" alt="Favorites flyout before tokenization, square corners">
-          <img class="evo-img" data-i="1" src="assets/edge-flyout-theme1.svg?v=10" alt="Favorites flyout on the first theme, rounded corners, blue accent">
-          <img class="evo-img" data-i="2" src="assets/edge-flyout-theme2.svg?v=10" alt="Favorites flyout on the second theme, near-black accent">
-        </div>
-        <div class="evo-steps">
-          <button type="button" class="evo-step" data-i="0" onClick="{{ evoGo0 }}"><span class="evo-n">01</span>Hard-coded</button>
-          <span class="evo-arrow">→</span>
-          <button type="button" class="evo-step" data-i="1" onClick="{{ evoGo1 }}"><span class="evo-n">02</span>Edge's theme</button>
-          <span class="evo-arrow">→</span>
-          <button type="button" class="evo-step" data-i="2" onClick="{{ evoGo2 }}"><span class="evo-n">03</span>MAI's theme</button>
-        </div>
+    <figure class="trio">
+      <div class="trio-row">
+        <div class="trio-col"><p class="trio-l">Hard-coded<span>Before</span></p><img src="assets/edge-flyout-pretoken.svg?v=10#svgView(viewBox(20,4,360,292))" alt="Favorites flyout before tokenization, with square corners"></div>
+        <div class="trio-col"><p class="trio-l">Edge's theme<span>On tokens</span></p><img src="assets/edge-flyout-theme1.svg?v=10#svgView(viewBox(20,4,360,292))" alt="Favorites flyout on Edge's theme, with rounded corners and a blue button"></div>
+        <div class="trio-col"><p class="trio-l">MAI's theme<span>Same tokens, new theme</span></p><img src="assets/edge-flyout-theme2.svg?v=10#svgView(viewBox(20,4,360,292))" alt="Favorites flyout on MAI's theme, with softer corners and a near-black button"></div>
       </div>
-      <figcaption>The same favorites flyout, from hard-coded values to Edge's tokenized theme to MAI's. Between the last two steps, only the theme changed.</figcaption>
+      <figcaption>The same favorites flyout at each stage. The last step came from changing the theme.</figcaption>
     </figure>
-  </section>
-
-  <section class="panel" id="learned" data-rail-target>
-    <h3 class="section-title">What I learned</h3>
-    <p class="section-body">I'd test tokens against a wildly different theme much earlier. When two themes look nearly the same, a wrong token blends right in. Put it in a theme that looks nothing like the product and you spot it straight away.</p>
   </section>
 
   <section class="panel" id="now" data-rail-target>
@@ -634,24 +695,30 @@ MAI   rgb(39, 35, 32)">color.neutral.foreground.primary</span>
           <button type="button" class="swap-t2" aria-pressed="{{ theme2Pressed }}" onClick="{{ showTheme2 }}">MAI's theme</button>
         </div>
       </div>
-      <div class="chrome">
-        <div class="ch-tabs">
-          <div class="ch-tab" data-on><span class="ch-dot"></span>Semantic tokens</div>
-          <div class="ch-tab">Component audit</div>
-        </div>
-        <div class="ch-bar">
-          <span class="ch-ico"></span><span class="ch-ico"></span>
-          <span class="ch-omni"><span class="ch-lock"></span><span class="ch-url">learn.microsoft.com/edge</span></span>
-          <span class="ch-ico"></span>
-        </div>
+      <div class="chrome" role="img" aria-label="Edge's appearance settings, restyled by the selected theme">
+        <div class="ch-tabs"><div class="ch-tab"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3.5 1.5 h6 l3 3 v10 h-9 z M9.5 1.5 v3 h3"></path></svg>Settings</div></div>
+        <div class="ch-bar"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M16 9 H3 M8 4 l-5 5 l5 5"></path></svg><svg width="18" height="18" viewBox="0 0 18 18"><path d="M14.5 6 A6.2 6.2 0 1 0 15.2 9.5 M15 2.5 V6.3 H11.2"></path></svg><span class="ch-omni">edge://settings/appearance</span></div>
         <div class="ch-body">
-          <div class="ch-h"></div>
-          <div class="ch-l"></div><div class="ch-l"></div><div class="ch-l s"></div>
-          <div class="ch-btn">Primary action</div>
+          <div class="ch-nav"><span>Profiles</span><span>Privacy</span><span data-on>Appearance</span><span>Downloads</span><span>Accessibility</span></div>
+          <div>
+            <p class="ch-t">Appearance</p>
+            <div class="ch-set">
+              <div class="ch-row">Show favorites bar<span class="ch-sw"></span></div>
+              <div class="ch-row">Show home button<span class="ch-sw"></span></div>
+              <div class="ch-row">Page zoom<span class="ch-sel">100%<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5 l3.5 3.5 l3.5 -3.5"></path></svg></span></div>
+            </div>
+            <div class="ch-act"><span class="ch-btn" data-on>Done</span><span class="ch-btn">Reset</span></div>
+          </div>
         </div>
       </div>
-      <p class="demo-note">Schematic, with illustrative values, but the mechanism is the real one. Nothing in the markup changes between the two states. Only what the tokens resolve to does.</p>
+      <dl class="vals"><div><dt>Button background</dt><dd class="v1"><span class="sw" style="background:#2169EB"></span>#2169EB</dd><dd class="v2"><span class="sw" style="background:#272320"></span>#272320</dd></div><div><dt>Field background</dt><dd class="v1"><span class="sw" style="background:#FFFFFF"></span>#FFFFFF</dd><dd class="v2"><span class="sw" style="background:#F5F5F5"></span>#F5F5F5</dd></div><div><dt>Field border</dt><dd class="v1"><span class="sw" style="background:#8A8886"></span>#8A8886</dd><dd class="v2"><span class="sw" style="background:#E0E0E0"></span>#E0E0E0</dd></div><div><dt>Corner radius</dt><dd class="v1">5px</dd><dd class="v2">8px</dd></div></dl>
+      <p class="demo-note">Try switching the theme. The interface stays the same and the tokens give it a new look. Values are illustrative.</p>
     </div>
+  </section>
+
+  <section class="panel" id="learned" data-rail-target>
+    <h3 class="section-title">What I learned</h3>
+    <p class="section-body">The best test for a token is a theme that looks nothing like the product. When two themes look nearly the same, a wrong token blends right in. Switch to something completely different and you spot it straight away.</p>
   </section>
 
   <a class="next" href="projects/crafting-inc/">
@@ -678,13 +745,9 @@ MAI   rgb(39, 35, 32)">color.neutral.foreground.primary</span>
   &quot;dividerStyle&quot;: {&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;hairline&quot;,&quot;options&quot;:[&quot;hairline&quot;,&quot;none&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Section breaks&quot;}
 }">
 class Component extends DCLogic {
-  state = { demoTheme: 't1', evoStep: 0 };
+  state = { demoTheme: 't1' };
   renderVals() {
     return {
-      evoStep: this.state.evoStep,
-      evoGo0: () => this.evoGo(0),
-      evoGo1: () => this.evoGo(1),
-      evoGo2: () => this.evoGo(2),
       demoTheme: this.state.demoTheme,
       theme1Pressed: this.state.demoTheme === 't1',
       theme2Pressed: this.state.demoTheme === 't2',
@@ -695,17 +758,7 @@ class Component extends DCLogic {
       dividerStyle: this.props.dividerStyle ?? 'hairline',
     };
   }
-  evoGo(i) {
-    this.setState({ evoStep: i });
-    this.evoStart();
-  }
-  evoStart() {
-    if (this.evoTimer) clearInterval(this.evoTimer);
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    this.evoTimer = setInterval(() => this.setState(s => ({ evoStep: (s.evoStep + 1) % 3 })), 2600);
-  }
   componentDidMount() {
-    this.evoStart();
     const io = window.IntersectionObserver && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
       ? new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.06 })
       : null;
@@ -767,7 +820,6 @@ class Component extends DCLogic {
     mark();
   }
   componentWillUnmount() {
-    if (this.evoTimer) clearInterval(this.evoTimer);
     if (this.revealFailsafe) clearTimeout(this.revealFailsafe);
     if (this.io) this.io.disconnect();
     if (this.probeIo) this.probeIo.disconnect();

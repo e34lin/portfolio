@@ -247,6 +247,19 @@
     if ((a.getAttribute("rel") || "").split(/\s+/).indexOf("external") !== -1) return;
     if (!a.getAttribute("href")) return;
 
+    // In-page links ("#id"). <base href> would resolve these to the site root,
+    // so scroll to the section here instead of letting the URL decide.
+    var raw = a.getAttribute("href");
+    if (raw.charAt(0) === "#") {
+      var target = document.getElementById(raw.slice(1));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView();
+        history.replaceState(history.state, "", location.pathname + location.search + raw);
+      }
+      return;
+    }
+
     // a.href is the browser's own fully-resolved URL (it already accounts
     // for <base href>), unlike re-resolving the raw attribute ourselves.
     var url;
