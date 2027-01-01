@@ -45,10 +45,10 @@
 <link rel="stylesheet" href="_ds/liz-modernist-70284a96-fc1c-4876-8891-e6e8d24beee1/styles.css">
 <script src="_ds/liz-modernist-70284a96-fc1c-4876-8891-e6e8d24beee1/_ds_bundle.js"></script>
 <title>Microsoft Edge — Elizabeth Lin</title>
-<meta name="description" content="Case study: retokenizing Microsoft Edge onto a semantic token system that was still being defined, without turning the migration into a redesign.">
+<meta name="description" content="Case study: leading Microsoft Edge from hard-coded values to design tokens, across 50+ surfaces in production.">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <meta property="og:title" content="Microsoft Edge — Elizabeth Lin">
-<meta property="og:description" content="Retokenizing a browser while the design system was still moving.">
+<meta property="og:description" content="Leading Edge from hard-coded values to design tokens in production.">
 <meta property="og:type" content="article">
 <meta name="twitter:card" content="summary">
 <style>
@@ -375,26 +375,19 @@ footer.credits { display: flex; flex-wrap: wrap; align-items: baseline; justify-
 <div class="progress"><span></span></div>
 <nav class="rail" aria-label="Sections">
   <div class="rail-grp">
-    <p class="rail-h">Overview</p>
-    <a href="#background">Background</a>
-    <a href="#system">The system we were adopting</a>
-    <a href="#problem">The problem</a>
-  </div>
-  <div class="rail-grp">
     <p class="rail-h">Investigation</p>
-    <a href="#source">Reading the source</a>
+    <a href="#gaps">Figma and production</a>
   </div>
   <div class="rail-grp">
     <p class="rail-h">Approach</p>
-    <a href="#mapping">The 1:1 mapping</a>
-    <a href="#sequence">Sequencing the rollout</a>
-    <a href="#engineering">Working with engineering</a>
-    <a href="#craft">What tokenizing exposed</a>
+    <a href="#mapping">MAI's tokens, Fluent's values</a>
+    <a href="#tokenizing">Tokenizing the browser</a>
   </div>
   <div class="rail-grp">
     <p class="rail-h">Outcome</p>
     <a href="#shipped">What shipped</a>
-    <a href="#reflection">Reflection</a>
+    <a href="#learned">What I learned</a>
+    <a href="#now">Where it is now</a>
   </div>
 </nav>
 <div class="wrap">
@@ -403,15 +396,15 @@ footer.credits { display: flex; flex-wrap: wrap; align-items: baseline; justify-
 
   <header class="header">
     <span class="kicker">Microsoft Edge</span>
-    <h1 class="display">Retokenizing a browser while the design system was still moving</h1>
-    <p class="hero-q">How do you migrate an entire browser UI onto a new token system that is still being defined, without turning the migration itself into a redesign?</p>
+    <h1 class="display">Moving Edge from <span style="white-space: nowrap">hard-coded</span> values to design tokens</h1>
+    <p class="hero-q">I led Microsoft Edge's move from hard-coded values to design tokens in production. It started with an audit: I read through the browser's source code to find where the shipped product had drifted from our designs. From there I decided what to tackle first, specified the tokens for a team of about six engineers, and reviewed changes as they came in. About a year later, around 20 shared components and more than 50 surfaces had shipped on tokens.</p>
     <div class="meta-row">
-      <div><p class="meta-label">Role</p><p class="meta-value">Product Designer, audit owner</p></div>
+      <div><p class="meta-label">Role</p><p class="meta-value">Product Designer, led tokenization</p></div>
       <div><p class="meta-label">Company</p><p class="meta-value">Microsoft, 2024–</p></div>
-      <div><p class="meta-label">Scope</p><p class="meta-value">Shared components, then 50+ surfaces</p></div>
+      <div><p class="meta-label">Scope</p><p class="meta-value">~20 shared components, 50+ surfaces</p></div>
       <div><p class="meta-label">Partners</p><p class="meta-value">~6 engineers</p></div>
       <div><p class="meta-label">Duration</p><p class="meta-value">~1 year, audit to shipped tokens</p></div>
-      <div><p class="meta-label">Status</p><p class="meta-value">Tokens shipped, stable</p></div>
+      <div><p class="meta-label">Status</p><p class="meta-value">Shipped, now on the MAI theme</p></div>
     </div>
   </header>
 
@@ -445,38 +438,11 @@ footer.credits { display: flex; flex-wrap: wrap; align-items: baseline; justify-
     </div>
   </figure>
 
-  <section class="panel" id="background" data-rail-target>
-    <p class="section-title">Background</p>
-    <p class="section-body lede">Edge's design files were built on Fluent. Edge's code was not. The two had never shared a token layer, so the interface people designed and the interface that shipped were described by different systems, and the plan was to reconcile them.</p>
-    <p class="section-body">Microsoft was moving its whole product line onto a new shared design system, a semantic token set meant to give everything the same visual language. Edge was also being positioned as the browser for the company's shift to AI, and it could not join the new system until its interface was described in the vocabulary it used.</p>
-    <p class="section-body">The browser ships continuously, and that new system arrived partway through Edge's Fluent reconciliation work. It supported theming, but the themes themselves still had to be built.</p>
-  </section>
-
-  <section class="panel" id="system" data-rail-target>
-    <p class="section-title">The system we were adopting</p>
-    <p class="section-body">The new system was Microsoft's shared semantic token set, one vocabulary of role-based tokens built to support theming, so a product could take on a different appearance by changing what its tokens resolve to rather than by being redesigned.</p>
-    <p class="section-body">I was part of that system's design group as well as Edge's adoption of it, so I saw what the system wanted to be in the abstract and what a shipping product needed from it on a schedule, both at the same time. Nearly everything I contributed to the system came out of real problems Edge ran into, cases the token set hadn't accounted for yet.</p>
-    <p class="section-body">It was young. Names, structure and component-level tokens were all still settling while we were building against them, which is the constraint the rest of this project responds to.</p>
-  </section>
-
-  <section class="panel" id="problem" data-rail-target>
-    <p class="section-title">The problem</p>
-    <p class="section-body">Themes were the goal, but you cannot theme what is hard-coded. Before any theme could exist, the browser had to stop referring to specific values and start referring to roles, and design and code had to be describing the same interface first. That problem was concentrated in Views. WebUI was already built with Fluent, but Views' native code was not.</p>
-    <ul class="list" style="margin-top: var(--space-4)">
-      <li><strong>Code shared no tokens with Fluent.</strong> The interface referenced colors directly. Fluent existed in Figma and nowhere in the codebase.</li>
-      <li><strong>Design and production disagreed.</strong> The Figma files described a Fluent-based interface that was not what shipped, so neither side could be trusted as the source of truth.</li>
-      <li><strong>The target changed mid-project.</strong> Partway through the code-to-Fluent reconciliation, the org adopted a new semantic token system, and it was still being defined while we moved onto it.</li>
-      <li><strong>The scope was the whole browser.</strong> Dozens of components across more than 50 surfaces, not a component library in isolation.</li>
-    </ul>
-  </section>
-
   <div class="chapter" data-ch="{{ chapterStyle }}" data-n="01"><h2 class="chapter-t">Investigation</h2></div>
 
-  <section class="panel" id="source" data-rail-target>
-    <p class="section-title">Reading the source</p>
-    <p class="section-body">Edge is built on Chromium. The original task, component by component, was to find where Views' shipped code had drifted from its Fluent counterpart in Figma and work out what each one needed to change to close that gap. Instead of auditing the design files and hoping they matched, I went into the codebase directly to find what the interface was actually made of. I ran that audit alone and documented every finding, and it took about two months.</p>
-    <p class="section-body">That meant learning enough of the repository to know where interface values live, how they are referenced, and which layer a given color comes from. Edge also renders in two different worlds (native Views surfaces and WebUI surfaces) that do not share a styling mechanism. WebUI's stylesheets already pointed at Fluent, which is why this particular audit was about Views.</p>
-    <p class="section-body">It is a very large codebase and none of it is organised for a designer, but it was the only place the real answer existed.</p>
+  <section class="panel" id="gaps" data-rail-target>
+    <h3 class="section-title">Figma and production didn't match</h3>
+    <p class="section-body">When I started, we were designing Edge in Figma with Fluent. The browser itself is built on Chromium, so much of its code structure was inherited from upstream. Pages like settings already used Fluent, but the native parts of Edge, including the tabs, toolbar and menus, had their colors and sizes written straight into each component. Over time the design and the product had drifted apart, and I set out to bring them back together.</p>
     <div class="dg">
       <p class="dg-h">One browser, two rendering worlds</p>
       <div class="worlds">
@@ -502,75 +468,37 @@ footer.credits { display: flex; flex-wrap: wrap; align-items: baseline; justify-
         </div>
         <div class="worlds-join"><span>Both had to end up reading from the same semantic tokens</span></div>
       </div>
-      <p class="dg-note">The Fluent audit only covered Views, since WebUI already matched it. Once the new semantic tokens arrived, both halves needed tracing and replacing, just in two different ways depending on where a value lived.</p>
+      <p class="dg-note">WebUI pages already used Fluent, so the audit focused on Views. Both then moved to the same tokens.</p>
     </div>
-
+    <p class="section-body" style="margin-top: var(--space-4)">The design files couldn't tell me what was really in the product, so I learned to read the source and traced the values myself. I audited the native interface on my own in about two months, going component by component and documenting every difference between production and Figma.</p>
     <figure class="inline-fig">
       <div class="code-win code-win-lg">
         <div class="code-tb"><span></span><span></span><span></span><b>chromium/src</b></div>
         <pre class="hero-code src-code"><i class="cm">// --- ui/gfx/color_palette.h ---</i><br><br><i class="kw">constexpr</i> SkColor k‌GoogleBlue600 = SkColorSetRGB(<i class="val">0x1A</i>, <i class="val">0x73</i>, <i class="val">0xE8</i>); <i class="cm">// literal button-accent hex</i><br><br><i class="cm">// --- ui/views/controls/button/md_text_button.cc ---</i><br><br><i class="kw">const</i> int k‌FocusBorderThickness = <i class="val">2</i>; <i class="cm">// focus ring stroke width (dp)</i><br><i class="kw">const</i> int k‌FocusBorderCornerRadius = <i class="val">3</i>; <i class="cm">// focus ring corner radius (dp)</i><br><i class="kw">const</i> int k‌BaseHeight = <i class="val">28</i>; <i class="cm">// default button height (dp)</i><br><i class="kw">const</i> int k‌HorizontalPadding = <i class="val">16</i>; <i class="cm">// left/right padding inside button (dp)</i><br><i class="kw">const</i> SkAlpha k‌StrokeOpacity = <i class="val">0x1A</i>; <i class="cm">// ~10% opacity border stroke</i><br><br><i class="cm">// --- chrome/browser/ui/layout_constants.cc (TOOLBAR_BUTTON inset) ---</i><br><br>gfx::Insets(touch_optimized_material ? <i class="val">12</i> : <i class="val">6</i>); <i class="cm">// padding around toolbar button icon (dp)</i><br><br><i class="cm">// --- ash/search_box/search_box_constants.h ---</i><br><br><i class="kw">constexpr</i> int k‌SearchBoxBorderCornerRadius = <i class="val">24</i>; <i class="cm">// search box corner radius (dp)</i><br><i class="kw">constexpr</i> int k‌SearchBoxPadding = <i class="val">12</i>; <i class="cm">// search box horizontal padding (dp)</i></pre>
       </div>
-      <figcaption>Where the real values lived, hardcoded in the component source, with no token between the component and the color.</figcaption>
+      <figcaption>Where the real values lived, hard-coded in the component source, with no token between the component and the color.</figcaption>
     </figure>
-
-    <p class="section-body" style="margin-top: var(--space-4)">What that tracing turned up:</p>
-    <div class="cards3">
-      <div class="tcard">
-        <p class="tcard-n">Inconsistent even with itself</p>
-        <p class="tcard-b">The same visual role could be hardcoded differently depending on which file happened to draw it. Nothing forced two components doing the same job to agree, let alone to agree with Fluent.</p>
-      </div>
-      <div class="tcard">
-        <p class="tcard-n">Drift, not redesign</p>
-        <p class="tcard-b">Most of what shipped was already close to what Fluent specified. A handful of components had quietly wandered off it, sometimes for years, and nothing had caught it.</p>
-      </div>
-      <div class="tcard">
-        <p class="tcard-n">No mechanism to stay honest</p>
-        <p class="tcard-b">Nothing connected the two, so any correction made in one place would drift out of the other again.</p>
-      </div>
-    </div>
+    <p class="section-body" style="margin-top: var(--space-4)">Most components were close to Fluent, though some had been drifting for years, and the same kind of button or border could be written differently from one file to the next. I could have had each value corrected, but with nothing tying the code to the design, they would have drifted again.</p>
   </section>
 
   <div class="chapter" data-ch="{{ chapterStyle }}" data-n="02"><h2 class="chapter-t">Approach</h2></div>
 
   <section class="panel" id="mapping" data-rail-target>
-    <p class="section-title">The 1:1 mapping</p>
-    <p class="section-body">We were still reconciling the code against Fluent, one piece at a time, when the semantic system landed. Rather than close that gap once as a one-off patch and retokenize separately later, we combined the two, redrawing Edge in Figma on the new semantic tokens and mapping those tokens to the values Fluent had already specified.</p>
-    <p class="section-body">This meant redrawing a great deal of the browser in Figma, rebuilding it out of tokens instead of raw values, so the design files finally described the same interface the code did, in the vocabulary both would use going forward. I was staffed as the audit's owner. The design team joined in on redrawing surfaces and mapping tokens together, while the line to engineering (making sure the right tokens actually landed in code) stayed mine.</p>
-    <p class="section-body">Every one of roughly 500 new semantic tokens was mapped so it resolved 1:1 to what Fluent had already specified, not to whatever the code happened to be rendering at the time. That's the decision that made this shippable. In Figma, it produced no diff at all, since the redrawn files matched the original spec exactly. In production it did surface real differences, wherever code had quietly drifted from that spec. None of it amounted to a redesign. Primary actions were still blue, and the browser still read as Edge. The architecture underneath changed completely. What it looked like barely moved.</p>
-    <div class="pull">Map every token to what design already specifies, not to what's currently shipping. The gap between the two was already debt. The migration just collects it, once, on purpose.</div>
-    <div class="dg">
-      <p class="dg-h">What changed underneath</p>
-      <div class="stack">
-        <div class="layer" data-top>
-          <p class="layer-n">Theme<small>swappable</small></p>
-          <p class="layer-b">Decides what each role resolves to. Swapping this changes how the browser looks. One theme, then the next.</p>
-        </div>
-        <p class="stack-arrow">↑</p>
-        <div class="layer">
-          <p class="layer-n">Semantic token<small>the role</small></p>
-          <p class="layer-b"><code>color.neutral.background.subtle</code>: names the job the value is doing, not the value itself.</p>
-        </div>
-        <p class="stack-arrow">↑</p>
-        <div class="layer">
-          <p class="layer-n">Component<small>in code</small></p>
-          <p class="layer-b">Asks for a role instead of naming a color. Before the migration it named the color directly, which is why no theme was possible.</p>
-        </div>
-      </div>
-      <p class="dg-note">The component stopped knowing what color it is. That single change turned a redesign into a configuration change.</p>
-    </div>
-
+    <h3 class="section-title">MAI's tokens, Fluent's values</h3>
+    <p class="section-body">Partway through, the organization moved from Fluent to MAI, a new design system built on semantic tokens. A semantic token is named for the job it does, like a primary button's background, and the theme decides what it looks like. It was exactly what Edge needed underneath, but MAI was still changing while we built on it, and its look was a long way from both Figma and production.</p>
+    <p class="section-body">Switching straight over would have turned the project into a redesign before we'd finished closing the gaps. So we gave Edge its own theme, using MAI's tokens with the Fluent values already in our Figma files. The design team and I mapped about 500 of them, which let us adopt the new system and keep everything the audit had set in motion.</p>
     <div class="map">
       <div class="map-head">
         <p class="map-h">Before</p><span></span>
         <p class="map-h">Semantic token</p><span></span>
-        <p class="map-h">Theme one</p>
-        <p class="map-h">Theme two</p>
+        <p class="map-h">Edge's theme</p>
+        <p class="map-h">MAI's theme</p>
       </div>
       <div class="map-row">
         <span class="chip"><span class="sw" style="background:#0078d4"></span>#0078D4</span>
         <span class="map-arrow">→</span>
-        <span class="tok" tabindex="0" data-spec="Theme one  #0078D4
-Theme two  rgb(39, 35, 32)">color.brand.background.primary</span>
+        <span class="tok" tabindex="0" data-spec="Edge  #0078D4
+MAI   rgb(39, 35, 32)">color.brand.background.primary</span>
         <span class="map-arrow">→</span>
         <span class="map-out"><span class="sw" style="background:#0078d4"></span><span class="chip">unchanged</span></span>
         <span class="map-out"><span class="sw" style="background:rgb(39, 35, 32)"></span><span class="chip">#272320</span></span>
@@ -578,8 +506,8 @@ Theme two  rgb(39, 35, 32)">color.brand.background.primary</span>
       <div class="map-row">
         <span class="chip"><span class="sw" style="background:#f3f3f3"></span>#F3F3F3</span>
         <span class="map-arrow">→</span>
-        <span class="tok" tabindex="0" data-spec="Theme one  #F5F5F5
-Theme two  #FFFFFFB3">color.neutral.background.subtle</span>
+        <span class="tok" tabindex="0" data-spec="Edge  #F5F5F5
+MAI   #FFFFFFB3">color.neutral.background.subtle</span>
         <span class="map-arrow">→</span>
         <span class="map-out"><span class="sw" style="background:#f5f5f5"></span><span class="chip">#F5F5F5</span></span>
         <span class="map-out"><span class="sw" style="background:#FFFFFFB3"></span><span class="chip">#FFFFFFB3</span></span>
@@ -587,21 +515,20 @@ Theme two  #FFFFFFB3">color.neutral.background.subtle</span>
       <div class="map-row">
         <span class="chip"><span class="sw" style="background:#1b1a19"></span>#1B1A19</span>
         <span class="map-arrow">→</span>
-        <span class="tok" tabindex="0" data-spec="Theme one  #1B1A19
-Theme two  rgb(39, 35, 32)">color.neutral.foreground.primary</span>
+        <span class="tok" tabindex="0" data-spec="Edge  #1B1A19
+MAI   rgb(39, 35, 32)">color.neutral.foreground.primary</span>
         <span class="map-arrow">→</span>
         <span class="map-out"><span class="sw" style="background:#1b1a19"></span><span class="chip">unchanged</span></span>
         <span class="map-out"><span class="sw" style="background:rgb(39, 35, 32)"></span><span class="chip">#272320</span></span>
       </div>
-      <p class="map-note">The shape of the mapping is illustrative, not the real token names or values. Most values lined up with what was already shipping. A few, like this one, had quietly drifted. The second theme was mapped in the same pass, ready to switch on.</p>
+      <p class="map-note">The shape of the mapping is illustrative, not the real token names or values. Each token first resolved to the Fluent value already in Figma.</p>
     </div>
-    <p class="section-body" style="margin-top: var(--space-4)">We mapped the second theme at the same time, so the appearance swap was already specified before anyone asked for it. It also meant only names were in flight, never appearances. When the semantic system changed underneath us, we were re-pointing references rather than re-deciding how Edge should look.</p>
+    <p class="section-body" style="margin-top: var(--space-4)">I was also part of MAI's design group, and Edge was a good test of it. When we ran into something the system had no token for, I defined one and took it back to the system's owners.</p>
   </section>
 
-  <section class="panel" id="sequence" data-rail-target>
-    <p class="section-title">Sequencing the rollout</p>
-    <p class="section-body">I ordered the migration shared components first, surfaces second. The twenty or so general components (button and its neighbours) account for most of what the browser is made of, so tokenizing them once moved a large fraction of the interface before any individual feature was touched.</p>
-    <p class="section-body">Only then did we go surface by surface, starting with the favorites flyout, then the next one, across both Views and WebUI. By that point each surface was mostly assembled from parts that were already correct, and the remaining work was the handful of values specific to it.</p>
+  <section class="panel" id="tokenizing" data-rail-target>
+    <h3 class="section-title">Tokenizing the browser</h3>
+    <p class="section-body">With the mapping in place, I decided where we'd start. Buttons, inputs and other shared components show up almost everywhere, so tokenizing those first, along with the highest-priority surfaces, improved the most of Edge soonest. The rest of the browser followed, surface by surface.</p>
     <div class="dg">
       <p class="dg-h">Why shared components went first</p>
       <div class="seqd">
@@ -625,6 +552,7 @@ Theme two  rgb(39, 35, 32)">color.neutral.foreground.primary</span>
       </div>
       <p class="dg-note">Each block is a part a surface is assembled from. Tokenizing the shared components once moved most of them, so the per-surface work that followed was the remainder rather than the whole thing. Proportions are illustrative.</p>
     </div>
+    <p class="section-body" style="margin-top: var(--space-4)">For each value in production, I worked out the job it was doing and specified the token engineers should use. Because I'd read the source, we could talk about the actual files a change would touch and what was realistic, and I reviewed changes as they came in.</p>
     <div class="opt-row" style="grid-template-columns:1fr">
       <figure>
         <div class="dt-panel">
@@ -654,46 +582,56 @@ Theme two  rgb(39, 35, 32)">color.neutral.foreground.primary</span>
         <figcaption><b>DevTools styles pane</b>, how the tokens were actually found. Read in place, grouped as encountered.</figcaption>
       </figure>
     </div>
-  </section>
-
-  <section class="panel" id="engineering" data-rail-target>
-    <p class="section-title">Working with engineering</p>
-    <p class="section-body">I worked directly with a partner team of about six engineers. Having read the source myself, I could talk about the change in terms of the files it touched and ask what was feasible, instead of handing over a spec and finding out later it wasn't.</p>
-    <p class="section-body">For each component we traced the shipped value back to the role it was playing and assigned the semantic token for that role. Where the system had no token for a case Edge needed, I defined one and fed it back to the system owners, because a real product need is exactly what a young semantic set is missing.</p>
-    <p class="section-body">It also made me the person engineers came to. A large share of the browser was being tokenized at once and plenty of features had no Figma at all, so when a team hit a value with no drawing behind it, the question came to me to resolve. The engineering lead thanked me for that specifically, which said more about where the bottleneck had been than any documentation could.</p>
-    <div class="pull" style="font-style: normal">"Thank you for answering all the token questions for the things that didn't have Figma drawn."<span style="display:block; font-size:13px; letter-spacing:0.06em; text-transform:uppercase; margin-top:12px; opacity:0.8">Partner engineering lead</span></div>
-    <p class="section-body">The instability was the hard part. An earlier candidate theme was nearly adopted before the one we settled on, and component tokens in the new system kept changing underneath us. Engineering absorbed a steady trickle of small revisions as a result. The 1:1 mapping kept that trickle small. Churn landed on names and references, never on how anything looked.</p>
-  </section>
-
-  <section class="panel" id="craft" data-rail-target>
-    <p class="section-title">What tokenizing exposed</p>
-    <p class="section-body">Assigning a semantic token forces you to say what a value is <em>for</em>. That question does not have an answer everywhere, and the places it did not were the interesting ones.</p>
-    <p class="section-body">Reviewing surface after surface, I kept finding the same class of problem, like one color doing two unrelated jobs, or two near-identical colors doing the same job on different surfaces. Nobody had decided those. They were the residue of values copied between files over years. A token cannot express "this gray, because the file next to it used this gray," so each one had to be resolved into an actual decision.</p>
-    <p class="section-body">I kept those corrections separate from the migration and logged them as their own work. Fluent hadn't settled these cases either, so there was no spec to map to, unlike the drift the audit had already resolved. Folding them in would have meant making real design decisions inside what was supposed to be a structural change. Held apart, they became a list of things worth fixing on purpose, with a reason attached to each.</p>
+    <p class="section-body" style="margin-top: var(--space-4)">Some values took more thought. One settings page used three different blues, all standing in for the brand. I logged cases like that separately so each could get a proper design decision while the migration kept moving.</p>
     <figure class="inline-fig craft-fig">
       <img src="assets/edge-craft-before-sharp.png" alt="Edge settings page, pre-tokenization, with three different blues in brand-colored elements" style="display:block; width:100%; max-width:923px; margin:0 auto; border-radius:var(--radius-md); border:1px solid var(--color-divider); box-shadow:var(--shadow-sm);">
       <span class="craft-tag" style="left:87%; top:38%;">Toggle blue</span>
       <span class="craft-tag" style="left:48%; top:48%;">Selected-card border blue</span>
       <span class="craft-tag" style="left:60%; top:20%;">Link blue</span>
-      <figcaption>A case the audit surfaced, from before tokenization. Three visually different blues, all doing brand duty on the same screen, each hard-coded on its own.</figcaption>
+      <figcaption>A settings page from before tokenization. Three visually different blues, all doing brand duty on the same screen, each hard-coded on its own.</figcaption>
     </figure>
+    <p class="section-body" style="margin-top: var(--space-4)">Plenty of features had no Figma file at all. When engineers hit one, they came to me, and I worked out which token was right.</p>
+    <div class="pull" style="font-style: normal">"Thank you for answering all the token questions for the things that didn't have Figma drawn."<span style="display:block; font-size:13px; letter-spacing:0.06em; text-transform:uppercase; margin-top:12px; opacity:0.8">Partner engineering lead</span></div>
   </section>
 
   <div class="chapter" data-ch="{{ chapterStyle }}" data-n="03"><h2 class="chapter-t">Outcome</h2></div>
 
   <section class="panel" id="shipped" data-rail-target>
-    <p class="section-title">What shipped</p>
-    <p class="section-body">The semantic tokens shipped. Edge's interface now reads from a semantic layer rather than from hard-coded values, and for the first time Figma and production describe the same system in the same vocabulary.</p>
-    <p class="section-body">Then the swap actually happened. Edge shipped first on the first theme, which resolved to what Fluent had already specified and closed the drift the audit had found, without amounting to a redesign. It then moved to the shared system's compact theme, visually aligned to the shared Microsoft language, with the adjustments Edge's own surfaces needed. A change of that size, made by swapping what the tokens resolve to rather than by reopening every component. Deeper theming and additional themes are still working through canary and dev channels.</p>
-    <p class="section-body">Because the first theme did move real pixels, even if modestly, we didn't just trust the mapping and ship it. Several experiment flights ran before the wide rollout, checking that the change read as neutral or positive rather than as a regression.</p>
-    <p class="section-body">The swap also did something the mapping alone couldn't. It found bugs. The first theme was close enough to the browser's existing look that a wrong token could hide in plain sight. A value that resolved to nearly the same pixel as before was never going to draw anyone's eye. The second theme's bigger visual delta made those wrong assignments visible for the first time, in places that had shipped without complaint on the first theme. None of it looked like a regression until the second theme arrived. It just looked like Edge.</p>
-    <p class="section-body">The browser also simply looks more consistent than it did. Surfaces that had drifted apart over years now resolve from the same set of roles, so they agree by construction rather than by anyone remembering to check.</p>
+    <h3 class="section-title">What shipped</h3>
+    <p class="section-body">More than 50 surfaces and around 20 shared components now run on tokens in production. Designers and engineers work from the same token names, in Figma and in code. We replaced the values underneath a browser people use every day, and the only visible changes were places where production had drifted from the design. We also ran several experiments before the wide rollout to make sure the change held up with real users.</p>
+    <figure class="inline-fig">
+      <div class="evo" data-step="{{ evoStep }}">
+        <div class="evo-stage">
+          <img class="evo-img" data-i="0" src="assets/edge-flyout-pretoken.svg?v=10" alt="Favorites flyout before tokenization, square corners">
+          <img class="evo-img" data-i="1" src="assets/edge-flyout-theme1.svg?v=10" alt="Favorites flyout on the first theme, rounded corners, blue accent">
+          <img class="evo-img" data-i="2" src="assets/edge-flyout-theme2.svg?v=10" alt="Favorites flyout on the second theme, near-black accent">
+        </div>
+        <div class="evo-steps">
+          <button type="button" class="evo-step" data-i="0" onClick="{{ evoGo0 }}"><span class="evo-n">01</span>Hard-coded</button>
+          <span class="evo-arrow">→</span>
+          <button type="button" class="evo-step" data-i="1" onClick="{{ evoGo1 }}"><span class="evo-n">02</span>Edge's theme</button>
+          <span class="evo-arrow">→</span>
+          <button type="button" class="evo-step" data-i="2" onClick="{{ evoGo2 }}"><span class="evo-n">03</span>MAI's theme</button>
+        </div>
+      </div>
+      <figcaption>The same favorites flyout, from hard-coded values to Edge's tokenized theme to MAI's. Between the last two steps, only the theme changed.</figcaption>
+    </figure>
+  </section>
+
+  <section class="panel" id="learned" data-rail-target>
+    <h3 class="section-title">What I learned</h3>
+    <p class="section-body">I'd test tokens against a wildly different theme much earlier. When two themes look nearly the same, a wrong token blends right in. Put it in a theme that looks nothing like the product and you spot it straight away.</p>
+  </section>
+
+  <section class="panel" id="now" data-rail-target>
+    <h3 class="section-title">Where it is now</h3>
+    <p class="section-body">That work has now scaled to MAI's own theme, which all of those surfaces run on today. Because they already used tokens, Edge's look could change by updating what the tokens point to, without reopening every component.</p>
     <div class="demo" data-theme="{{ demoTheme }}">
       <div class="demo-bar">
         <p class="demo-h">The same interface, two themes</p>
         <div class="swap">
-          <button type="button" class="swap-t1" aria-pressed="{{ theme1Pressed }}" onClick="{{ showTheme1 }}">Theme one</button>
-          <button type="button" class="swap-t2" aria-pressed="{{ theme2Pressed }}" onClick="{{ showTheme2 }}">Theme two</button>
+          <button type="button" class="swap-t1" aria-pressed="{{ theme1Pressed }}" onClick="{{ showTheme1 }}">Edge's theme</button>
+          <button type="button" class="swap-t2" aria-pressed="{{ theme2Pressed }}" onClick="{{ showTheme2 }}">MAI's theme</button>
         </div>
       </div>
       <div class="chrome">
@@ -714,31 +652,6 @@ Theme two  rgb(39, 35, 32)">color.neutral.foreground.primary</span>
       </div>
       <p class="demo-note">Schematic, with illustrative values, but the mechanism is the real one. Nothing in the markup changes between the two states. Only what the tokens resolve to does.</p>
     </div>
-
-    <figure class="inline-fig">
-      <div class="evo" data-step="{{ evoStep }}">
-        <div class="evo-stage">
-          <img class="evo-img" data-i="0" src="assets/edge-flyout-pretoken.svg?v=10" alt="Favorites flyout before tokenization, square corners">
-          <img class="evo-img" data-i="1" src="assets/edge-flyout-theme1.svg?v=10" alt="Favorites flyout on the first theme, rounded corners, blue accent">
-          <img class="evo-img" data-i="2" src="assets/edge-flyout-theme2.svg?v=10" alt="Favorites flyout on the second theme, near-black accent">
-        </div>
-        <div class="evo-steps">
-          <button type="button" class="evo-step" data-i="0" onClick="{{ evoGo0 }}"><span class="evo-n">01</span>Hard-coded</button>
-          <span class="evo-arrow">→</span>
-          <button type="button" class="evo-step" data-i="1" onClick="{{ evoGo1 }}"><span class="evo-n">02</span>Theme one</button>
-          <span class="evo-arrow">→</span>
-          <button type="button" class="evo-step" data-i="2" onClick="{{ evoGo2 }}"><span class="evo-n">03</span>Theme two</button>
-        </div>
-      </div>
-      <figcaption>The payoff, for real. The same favorites flyout across the actual progression, from hard-coded to tokenized on the first theme to swapped on the second. Between the last two steps, only the theme changed, no code touched.</figcaption>
-    </figure>
-  </section>
-
-  <section class="panel" id="reflection" data-rail-target>
-    <p class="section-title">Reflection</p>
-    <p class="section-body">One of the most useful things I did on this project was read the code. Every plan built on the design files would have been a plan for a browser that did not exist, and no amount of care in Figma would have surfaced that.</p>
-    <p class="section-body">The second was being precise about which visual changes belonged inside the structural one. Correcting drift against a spec Fluent had already settled was fair game, since that was debt already owed and the architecture change was the moment to pay it. Cases with no single correct answer, where nothing had been decided yet, were a different kind of change, and folding those in too would have smuggled real design decisions into what was supposed to be a structural pass. Keeping that line clear made the work reviewable, and let the project survive a specification that changed twice while we were building against it.</p>
-    <p class="section-body">A migration that stays this close to what's already there can hide mistakes as easily as it avoids risk, and that's what I'd carry forward. Folding the Fluent correction into the architecture change kept its footprint small on purpose, but that also meant a few wrong token assignments didn't surface until the second theme's larger visual delta forced them into view, a year after they'd shipped quietly. Next time, I'd stress-test the mapping against a deliberately different theme earlier, instead of waiting for the first real theme swap to be the first real test.</p>
   </section>
 
   <a class="next" href="projects/crafting-inc/">
