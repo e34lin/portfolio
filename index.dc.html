@@ -73,13 +73,13 @@ a:hover { color: var(--color-accent); }
 /* persistent left sidebar — current-page nav up top, contact pinned to
    the bottom, in place of a top bar + separate contact card/footer */
 .layout { display: flex; align-items: flex-start; max-width: 1760px; margin: clamp(48px, 4vw, 64px) auto; background: #fff; border-radius: 28px; box-shadow: 0 1px 2px rgba(20,22,28,0.04), 0 30px 70px rgba(20,22,28,0.14); }
-.side { position: sticky; top: clamp(48px, 4vw, 64px); flex: none; width: 196px; height: calc(100vh - clamp(48px, 4vw, 64px)); box-sizing: border-box; padding-top: calc(2.6 * var(--leading)); padding-bottom: calc(1.3 * var(--leading)); padding-left: clamp(16px,2vw,28px); padding-right: clamp(16px,2vw,28px); display: flex; flex-direction: column; justify-content: space-between; view-transition-name: sidebar; }
+.side { position: sticky; top: clamp(48px, 4vw, 64px); flex: none; width: 224px; height: calc(100vh - clamp(48px, 4vw, 64px)); box-sizing: border-box; padding-top: calc(2.6 * var(--leading)); padding-bottom: calc(1.3 * var(--leading)); padding-left: clamp(16px,2vw,28px); padding-right: clamp(16px,2vw,28px); display: flex; flex-direction: column; justify-content: space-between; view-transition-name: sidebar; }
 .side-nav { display: flex; flex-direction: column; gap: var(--space-4); }
 .side-nav a { position: relative; display: inline-block; padding-left: 20px; font-size: 14px; color: color-mix(in srgb, var(--color-text) 56%, transparent); text-decoration: none; }
 .side-nav a:hover { color: var(--color-text); }
 .side-nav a[aria-current="location"] { color: var(--color-text); }
 .side-mark { position: absolute; left: 0; top: 50%; transform: translateY(-50%); font-size: 11px; color: var(--color-accent); }
-.side-contact { display: flex; flex-direction: column; gap: var(--space-3); }
+.side-contact { display: flex; flex-direction: column; gap: var(--space-3); padding-left: 20px; }
 .side-avail { font-size: 12.5px; line-height: 1.4; color: color-mix(in srgb, var(--color-text) 55%, transparent); margin: 0; }
 .side-links { display: flex; flex-direction: column; gap: var(--space-2); }
 .side-links a { font-size: 13px; color: color-mix(in srgb, var(--color-text) 70%, transparent); text-decoration: none; }
@@ -91,7 +91,7 @@ a:hover { color: var(--color-accent); }
   .side-nav { flex-direction: row; gap: var(--space-4); }
   .side-nav a { padding-left: 18px; }
   .side-mark { left: 0; }
-  .side-contact { flex-direction: row; align-items: center; gap: var(--space-4); }
+  .side-contact { flex-direction: row; align-items: center; gap: var(--space-4); padding-left: 0; }
   .side-avail { display: none; }
   .side-links { flex-direction: row; flex-wrap: wrap; gap: var(--space-4); }
 }
@@ -109,34 +109,6 @@ a:hover { color: var(--color-accent); }
 .avail::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--color-accent); margin-right: 9px; vertical-align: middle; }
 .avail a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--color-divider); }
 .avail a:hover { color: var(--color-accent); text-decoration-color: currentColor; }
-
-/* token console — a small working demo in the hero: pick an accent (the
-   same --brand each case study panel below already uses) and the Edge
-   chrome re-skins live. "Preview: dark" is a visual preview only, labeled
-   as such since there's no real dark-mode token set yet. */
-.console { margin: calc(1.1 * var(--leading)) 0 0; border: 1px solid var(--color-divider); border-radius: var(--radius-lg); background: var(--glass-bg); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); box-shadow: var(--shadow-sm); padding: 16px 18px; max-width: 780px; }
-.console-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 11.5px; margin-bottom: 14px; }
-.console-top .lbl { text-transform: uppercase; letter-spacing: 0.06em; color: color-mix(in srgb, var(--color-text) 55%, transparent); margin-right: 2px; }
-.console-top .swatch { width: 19px; height: 19px; border-radius: 50%; cursor: pointer; border: 2px solid #fff; outline: 1px solid var(--color-divider); padding: 0; }
-.console-top .swatch.on { outline: 2px solid var(--color-text); }
-.console-top .modebtn { font: inherit; font-size: 11.5px; border: 1px solid var(--color-divider); background: #fff; color: var(--color-text); border-radius: 99px; padding: 5px 12px; cursor: pointer; }
-.console-top .hint { margin-left: auto; color: color-mix(in srgb, var(--color-text) 55%, transparent); font-size: 10.5px; max-width: 22ch; line-height: 1.3; }
-.console-demo { --brand: #e07a5c; --brand-ink: #ad4a24; position: relative; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 6px rgba(20,22,28,.10), 0 14px 28px rgba(20,22,28,.14); background: #fff; font-family: var(--font-body); }
-.cd-tabs { display: flex; align-items: flex-end; gap: 6px; padding: 10px 10px 0 10px; background: #f3f3f3; }
-.cd-tab { padding: 8px 15px; display: flex; align-items: center; gap: 7px; font-size: 11.5px; color: #6b6a68; background: #fff; border-radius: 8px 8px 0 0; }
-.cd-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--brand); }
-.cd-bar { display: flex; align-items: center; gap: 10px; padding: 9px 14px; background: #fff; border-bottom: 1px solid #e2e2e2; }
-.cd-ico { width: 13px; height: 13px; border-radius: 4px; background: #6b6a68; opacity: .35; flex: none; }
-.cd-omni { flex: 1; height: 24px; border-radius: 12px; background: #f3f3f3; border: 1px solid #e2e2e2; display: flex; align-items: center; gap: 7px; padding: 0 11px; font-size: 11px; color: #6b6a68; }
-.cd-lock { width: 9px; height: 9px; border-radius: 2px; background: var(--brand); flex: none; }
-.cd-body { padding: 16px 18px; display: grid; gap: 9px; background: #fff; position: relative; }
-.cd-h { width: 40%; height: 11px; border-radius: 4px; background: var(--brand); opacity: .92; }
-.cd-l { width: 70%; height: 7px; border-radius: 4px; background: #ececec; }
-.cd-l.s { width: 50%; }
-.cd-btn { width: max-content; margin-top: 6px; padding: 7px 14px; border-radius: 7px; background: var(--brand); color: #fff; font-size: 10.5px; font-weight: 600; }
-.cd-tag { position: absolute; padding: 5px 9px; border-radius: 6px; background: rgba(255,255,255,.86); border: 1px solid color-mix(in oklch, var(--brand) 30%, transparent); backdrop-filter: blur(6px); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.5px; line-height: 1; color: var(--brand-ink); box-shadow: 0 4px 12px rgba(20,22,28,.10); white-space: nowrap; }
-.cd-tag[data-at="tab"] { left: 14px; top: 7px; }
-.cd-tag[data-at="btn"] { right: 14px; bottom: 12px; }
 
 .projects { padding: calc(1.6 * var(--leading)) 0 0; }
 .group-h { display: flex; align-items: baseline; gap: var(--space-4); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: color-mix(in srgb, var(--color-text) 52%, transparent); margin: 0 0 calc(1.1 * var(--leading)); }
@@ -292,27 +264,6 @@ footer { display: flex; flex-wrap: wrap; align-items: baseline; justify-content:
       <h1 class="display">Hello! I'm Elizabeth. I design the parts of Microsoft Edge you click without thinking.</h1>
       <p class="sub">I work across cross-platform design systems and the theming infrastructure that keeps them consistent, from component tokens up to the products people use every day.</p>
       <p class="avail">Open to full-time roles. <a href="mailto:lizlin.lin@gmail.com">Get in touch</a>.</p>
-
-      <div class="console">
-        <div class="console-top">
-          <span class="lbl">Accent</span>
-          <button type="button" class="swatch on" style="background:#e07a5c" data-brand="#e07a5c" data-ink="#ad4a24" aria-label="Edge"></button>
-          <button type="button" class="swatch" style="background:#4a63e8" data-brand="#4a63e8" data-ink="#2d3fa0" aria-label="Edge Agents"></button>
-          <button type="button" class="swatch" style="background:#2f8fd1" data-brand="#2f8fd1" data-ink="#1c5c8a" aria-label="Crafting Sandbox"></button>
-          <button type="button" class="swatch" style="background:#2f9e6b" data-brand="#2f9e6b" data-ink="#1c6945" aria-label="NaSYMSurgical"></button>
-          <button type="button" class="modebtn" data-console-mode>Preview: dark</button>
-          <span class="hint">same --brand token each case study panel uses below</span>
-        </div>
-        <div class="console-demo" data-console-demo>
-          <div class="cd-tabs"><div class="cd-tab"><span class="cd-dot"></span>Microsoft Edge</div></div>
-          <div class="cd-bar"><span class="cd-ico"></span><span class="cd-ico"></span><span class="cd-omni"><span class="cd-lock"></span>microsoft.com/edge</span><span class="cd-ico"></span></div>
-          <div class="cd-body">
-            <div class="cd-h"></div><div class="cd-l"></div><div class="cd-l s"></div><div class="cd-btn">Primary action</div>
-            <div class="cd-tag" data-at="tab">backgroundTabActiveRest</div>
-            <div class="cd-tag" data-at="btn">backgroundCtrlBrandRest</div>
-          </div>
-        </div>
-      </div>
     </section>
   </sc-if>
   <sc-if value="{{ isFlushHero }}" hint-placeholder-val="{{ true }}">
@@ -321,27 +272,6 @@ footer { display: flex; flex-wrap: wrap; align-items: baseline; justify-content:
       <h1 class="display">Hello! I'm Elizabeth. I design the parts of Microsoft Edge you click without thinking.</h1>
       <p class="sub">I work across cross-platform design systems and the theming infrastructure that keeps them consistent, from component tokens up to the products people use every day.</p>
       <p class="avail">Open to full-time roles. <a href="mailto:lizlin.lin@gmail.com">Get in touch</a>.</p>
-
-      <div class="console">
-        <div class="console-top">
-          <span class="lbl">Accent</span>
-          <button type="button" class="swatch on" style="background:#e07a5c" data-brand="#e07a5c" data-ink="#ad4a24" aria-label="Edge"></button>
-          <button type="button" class="swatch" style="background:#4a63e8" data-brand="#4a63e8" data-ink="#2d3fa0" aria-label="Edge Agents"></button>
-          <button type="button" class="swatch" style="background:#2f8fd1" data-brand="#2f8fd1" data-ink="#1c5c8a" aria-label="Crafting Sandbox"></button>
-          <button type="button" class="swatch" style="background:#2f9e6b" data-brand="#2f9e6b" data-ink="#1c6945" aria-label="NaSYMSurgical"></button>
-          <button type="button" class="modebtn" data-console-mode>Preview: dark</button>
-          <span class="hint">same --brand token each case study panel uses below</span>
-        </div>
-        <div class="console-demo" data-console-demo>
-          <div class="cd-tabs"><div class="cd-tab"><span class="cd-dot"></span>Microsoft Edge</div></div>
-          <div class="cd-bar"><span class="cd-ico"></span><span class="cd-ico"></span><span class="cd-omni"><span class="cd-lock"></span>microsoft.com/edge</span><span class="cd-ico"></span></div>
-          <div class="cd-body">
-            <div class="cd-h"></div><div class="cd-l"></div><div class="cd-l s"></div><div class="cd-btn">Primary action</div>
-            <div class="cd-tag" data-at="tab">backgroundTabActiveRest</div>
-            <div class="cd-tag" data-at="btn">backgroundCtrlBrandRest</div>
-          </div>
-        </div>
-      </div>
     </section>
 
   </sc-if>
@@ -474,36 +404,6 @@ class Component extends DCLogic {
     };
   }
   componentDidMount() {
-    // token console: swatches re-skin the demo via the same --brand/--brand-ink
-    // custom properties each case study panel already uses; the mode button is
-    // a visual-only preview (inverted filter), not a claim the site has a real
-    // dark theme yet.
-    this.consoleCleanup = [];
-    document.querySelectorAll('.console').forEach(console => {
-      const demo = console.querySelector('[data-console-demo]');
-      if (!demo) return;
-      console.querySelectorAll('.swatch').forEach(sw => {
-        const onClick = () => {
-          console.querySelectorAll('.swatch').forEach(s => s.classList.remove('on'));
-          sw.classList.add('on');
-          demo.style.setProperty('--brand', sw.dataset.brand);
-          demo.style.setProperty('--brand-ink', sw.dataset.ink);
-        };
-        sw.addEventListener('click', onClick);
-        this.consoleCleanup.push(() => sw.removeEventListener('click', onClick));
-      });
-      const modeBtn = console.querySelector('[data-console-mode]');
-      if (modeBtn) {
-        let dark = false;
-        const onMode = () => {
-          dark = !dark;
-          demo.style.filter = dark ? 'invert(1) hue-rotate(180deg)' : '';
-          modeBtn.textContent = dark ? 'Preview: light' : 'Preview: dark';
-        };
-        modeBtn.addEventListener('click', onMode);
-        this.consoleCleanup.push(() => modeBtn.removeEventListener('click', onMode));
-      }
-    });
     const io = window.IntersectionObserver && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
       ? new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.06 })
       : null;
@@ -532,7 +432,6 @@ class Component extends DCLogic {
     if (this.revealFailsafe) clearTimeout(this.revealFailsafe);
     if (this.io) this.io.disconnect();
     if (this.probeIo) this.probeIo.disconnect();
-    if (this.consoleCleanup) this.consoleCleanup.forEach(fn => fn());
   }
 }
 
