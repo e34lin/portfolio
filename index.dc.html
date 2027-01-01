@@ -107,6 +107,35 @@ a:hover { color: var(--color-accent); }
 .avail::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--color-accent); margin-right: 9px; vertical-align: middle; }
 .avail a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--color-divider); }
 .avail a:hover { color: var(--color-accent); text-decoration-color: currentColor; }
+
+/* token console — a small working demo in the hero: pick an accent (the
+   same --brand each case study panel below already uses) and the Edge
+   chrome re-skins live. "Preview: dark" is a visual preview only, labeled
+   as such since there's no real dark-mode token set yet. */
+.console { margin: calc(1.1 * var(--leading)) 0 0; border: 1px solid var(--color-divider); border-radius: var(--radius-lg); background: var(--glass-bg); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); box-shadow: var(--shadow-sm); padding: 16px 18px; max-width: 780px; }
+.console-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 11.5px; margin-bottom: 14px; }
+.console-top .lbl { text-transform: uppercase; letter-spacing: 0.06em; color: color-mix(in srgb, var(--color-text) 55%, transparent); margin-right: 2px; }
+.console-top .swatch { width: 19px; height: 19px; border-radius: 50%; cursor: pointer; border: 2px solid #fff; outline: 1px solid var(--color-divider); padding: 0; }
+.console-top .swatch.on { outline: 2px solid var(--color-text); }
+.console-top .modebtn { font: inherit; font-size: 11.5px; border: 1px solid var(--color-divider); background: #fff; color: var(--color-text); border-radius: 99px; padding: 5px 12px; cursor: pointer; }
+.console-top .hint { margin-left: auto; color: color-mix(in srgb, var(--color-text) 55%, transparent); font-size: 10.5px; max-width: 22ch; line-height: 1.3; }
+.console-demo { --brand: #e07a5c; --brand-ink: #ad4a24; position: relative; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 6px rgba(20,22,28,.10), 0 14px 28px rgba(20,22,28,.14); background: #fff; font-family: var(--font-body); }
+.cd-tabs { display: flex; align-items: flex-end; gap: 6px; padding: 10px 10px 0 10px; background: #f3f3f3; }
+.cd-tab { padding: 8px 15px; display: flex; align-items: center; gap: 7px; font-size: 11.5px; color: #6b6a68; background: #fff; border-radius: 8px 8px 0 0; }
+.cd-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--brand); }
+.cd-bar { display: flex; align-items: center; gap: 10px; padding: 9px 14px; background: #fff; border-bottom: 1px solid #e2e2e2; }
+.cd-ico { width: 13px; height: 13px; border-radius: 4px; background: #6b6a68; opacity: .35; flex: none; }
+.cd-omni { flex: 1; height: 24px; border-radius: 12px; background: #f3f3f3; border: 1px solid #e2e2e2; display: flex; align-items: center; gap: 7px; padding: 0 11px; font-size: 11px; color: #6b6a68; }
+.cd-lock { width: 9px; height: 9px; border-radius: 2px; background: var(--brand); flex: none; }
+.cd-body { padding: 16px 18px; display: grid; gap: 9px; background: #fff; position: relative; }
+.cd-h { width: 40%; height: 11px; border-radius: 4px; background: var(--brand); opacity: .92; }
+.cd-l { width: 70%; height: 7px; border-radius: 4px; background: #ececec; }
+.cd-l.s { width: 50%; }
+.cd-btn { width: max-content; margin-top: 6px; padding: 7px 14px; border-radius: 7px; background: var(--brand); color: #fff; font-size: 10.5px; font-weight: 600; }
+.cd-tag { position: absolute; padding: 5px 9px; border-radius: 6px; background: rgba(255,255,255,.86); border: 1px solid color-mix(in oklch, var(--brand) 30%, transparent); backdrop-filter: blur(6px); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.5px; line-height: 1; color: var(--brand-ink); box-shadow: 0 4px 12px rgba(20,22,28,.10); white-space: nowrap; }
+.cd-tag[data-at="tab"] { left: 14px; top: 7px; }
+.cd-tag[data-at="btn"] { right: 14px; bottom: 12px; }
+
 .projects { padding: calc(1.6 * var(--leading)) 0 0; }
 .group-h { display: flex; align-items: baseline; gap: var(--space-4); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: color-mix(in srgb, var(--color-text) 52%, transparent); margin: 0 0 calc(1.1 * var(--leading)); }
 .group-h::after { content: ""; flex: 1; height: 1px; background: var(--color-divider); }
@@ -144,6 +173,16 @@ a:hover { color: var(--color-accent); }
 .work-title { font-family: var(--display); font-weight: 400; font-size: clamp(20px, 2.3vw, 27px); margin: 0; letter-spacing: -0.01em; color: var(--color-text); transition: color 180ms ease; }
 .work-item:hover .work-title, .work-item:focus-visible .work-title { color: var(--color-accent); }
 .work-desc { margin: 0; font-size: 14px; line-height: 1.55; max-width: 52ch; color: color-mix(in srgb, var(--color-text) 68%, transparent); }
+
+/* cited stat callouts under each case study's description — every number
+   here is pulled from that case study's own page, not invented; the
+   source line underneath says exactly where. */
+.stat-row { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; margin-top: 10px; }
+.stat-row .pri { padding-left: 10px; border-left: 2px solid var(--brand); }
+.stat-row .pri b { font-family: var(--font-heading); font-weight: 700; font-size: 22px; color: var(--brand-ink, var(--brand)); line-height: 1; display: block; }
+.stat-row .pri span { font-size: 10px; color: color-mix(in srgb, var(--color-text) 55%, transparent); text-transform: uppercase; letter-spacing: 0.03em; }
+.stat-source { font-size: 10.5px; color: color-mix(in srgb, var(--color-text) 50%, transparent); margin-top: 8px; }
+
 @media (max-width: 860px) {
   .work-panel { aspect-ratio: 16/10; }
 }
@@ -248,19 +287,61 @@ footer { display: flex; flex-wrap: wrap; align-items: baseline; justify-content:
   <sc-if value="{{ isGlowHero }}" hint-placeholder-val="{{ false }}">
     <section class="hero-glow">
       <span class="kicker">Elizabeth Lin · Product Designer</span>
-      <h1 class="display">Hello! I'm Elizabeth. I design the parts of <em>Microsoft Edge</em> you click without thinking.</h1>
+      <h1 class="display">Hello! I'm Elizabeth. I design the parts of Microsoft Edge you click without thinking.</h1>
       <p class="sub">I work across cross-platform design systems and the theming infrastructure that keeps them consistent, from component tokens up to the products people use every day.</p>
       <p class="avail">Open to full-time roles. <a href="mailto:lizlin.lin@gmail.com">Get in touch</a>.</p>
+
+      <div class="console">
+        <div class="console-top">
+          <span class="lbl">Accent</span>
+          <button type="button" class="swatch on" style="background:#e07a5c" data-brand="#e07a5c" data-ink="#ad4a24" aria-label="Edge"></button>
+          <button type="button" class="swatch" style="background:#4a63e8" data-brand="#4a63e8" data-ink="#2d3fa0" aria-label="Edge Agents"></button>
+          <button type="button" class="swatch" style="background:#2f8fd1" data-brand="#2f8fd1" data-ink="#1c5c8a" aria-label="Crafting Sandbox"></button>
+          <button type="button" class="swatch" style="background:#2f9e6b" data-brand="#2f9e6b" data-ink="#1c6945" aria-label="NaSYMSurgical"></button>
+          <button type="button" class="modebtn" data-console-mode>Preview: dark</button>
+          <span class="hint">same --brand token each case study panel uses below</span>
+        </div>
+        <div class="console-demo" data-console-demo>
+          <div class="cd-tabs"><div class="cd-tab"><span class="cd-dot"></span>Microsoft Edge</div></div>
+          <div class="cd-bar"><span class="cd-ico"></span><span class="cd-ico"></span><span class="cd-omni"><span class="cd-lock"></span>microsoft.com/edge</span><span class="cd-ico"></span></div>
+          <div class="cd-body">
+            <div class="cd-h"></div><div class="cd-l"></div><div class="cd-l s"></div><div class="cd-btn">Primary action</div>
+            <div class="cd-tag" data-at="tab">backgroundTabActiveRest</div>
+            <div class="cd-tag" data-at="btn">backgroundCtrlBrandRest</div>
+          </div>
+        </div>
+      </div>
     </section>
   </sc-if>
   <sc-if value="{{ isFlushHero }}" hint-placeholder-val="{{ true }}">
     <section class="hero-flush">
       <span class="kicker">Elizabeth Lin · Product Designer</span>
-      <h1 class="display">Hello! I'm Elizabeth. I design the parts of <em>Microsoft Edge</em> you click without thinking.</h1>
+      <h1 class="display">Hello! I'm Elizabeth. I design the parts of Microsoft Edge you click without thinking.</h1>
       <p class="sub">I work across cross-platform design systems and the theming infrastructure that keeps them consistent, from component tokens up to the products people use every day.</p>
       <p class="avail">Open to full-time roles. <a href="mailto:lizlin.lin@gmail.com">Get in touch</a>.</p>
+
+      <div class="console">
+        <div class="console-top">
+          <span class="lbl">Accent</span>
+          <button type="button" class="swatch on" style="background:#e07a5c" data-brand="#e07a5c" data-ink="#ad4a24" aria-label="Edge"></button>
+          <button type="button" class="swatch" style="background:#4a63e8" data-brand="#4a63e8" data-ink="#2d3fa0" aria-label="Edge Agents"></button>
+          <button type="button" class="swatch" style="background:#2f8fd1" data-brand="#2f8fd1" data-ink="#1c5c8a" aria-label="Crafting Sandbox"></button>
+          <button type="button" class="swatch" style="background:#2f9e6b" data-brand="#2f9e6b" data-ink="#1c6945" aria-label="NaSYMSurgical"></button>
+          <button type="button" class="modebtn" data-console-mode>Preview: dark</button>
+          <span class="hint">same --brand token each case study panel uses below</span>
+        </div>
+        <div class="console-demo" data-console-demo>
+          <div class="cd-tabs"><div class="cd-tab"><span class="cd-dot"></span>Microsoft Edge</div></div>
+          <div class="cd-bar"><span class="cd-ico"></span><span class="cd-ico"></span><span class="cd-omni"><span class="cd-lock"></span>microsoft.com/edge</span><span class="cd-ico"></span></div>
+          <div class="cd-body">
+            <div class="cd-h"></div><div class="cd-l"></div><div class="cd-l s"></div><div class="cd-btn">Primary action</div>
+            <div class="cd-tag" data-at="tab">backgroundTabActiveRest</div>
+            <div class="cd-tag" data-at="btn">backgroundCtrlBrandRest</div>
+          </div>
+        </div>
+      </div>
     </section>
-    
+
   </sc-if>
 </div>
 
@@ -291,6 +372,12 @@ footer { display: flex; flex-wrap: wrap; align-items: baseline; justify-content:
           <p class="work-eyebrow"><span class="work-dot"></span>Design systems · Tokenization</p>
           <h3 class="work-title">Microsoft Edge</h3>
           <p class="work-desc">Redefining Edge's semantic token system and tokenizing every component in the browser. →</p>
+          <div class="stat-row">
+            <div class="pri"><b>~500</b><span>tokens remapped</span></div>
+            <div class="pri"><b>50+</b><span>surfaces</span></div>
+            <div class="pri"><b>~1yr</b><span>w/ 6 engineers</span></div>
+          </div>
+          <p class="stat-source">From the case study's scope/partners/duration, and "roughly 500 new semantic tokens."</p>
         </div>
       </a>
 
@@ -319,6 +406,10 @@ footer { display: flex; flex-wrap: wrap; align-items: baseline; justify-content:
           <p class="work-eyebrow"><span class="work-dot"></span>AI tooling · Content design</p>
           <h3 class="work-title">Edge Agents</h3>
           <p class="work-desc">Scoping an AI content-design skill that cites its sources and always hands the final copy back to a person. →</p>
+          <div class="stat-row">
+            <div class="pri"><b>20/189</b><span>marketplace plugins</span></div>
+          </div>
+          <p class="stat-source">From the case study's "Scale" field. Its outcome section still has a placeholder, so no second stat until that's written for real.</p>
         </div>
       </a>
 
@@ -332,6 +423,11 @@ footer { display: flex; flex-wrap: wrap; align-items: baseline; justify-content:
           <p class="work-eyebrow"><span class="work-dot"></span>Developer tools · Web app</p>
           <h3 class="work-title">Crafting Sandbox</h3>
           <p class="work-desc">A single-machine interface for cloud dev environments, without disrupting existing multi-service users. →</p>
+          <div class="stat-row">
+            <div class="pri"><b>5→2</b><span>steps to launch</span></div>
+            <div class="pri"><b>1–2mo</b><span>shipped 2024</span></div>
+          </div>
+          <p class="stat-source">From the walkthrough ("nested five levels deep" → "became two steps") and the case study's timeline.</p>
         </div>
       </a>
 
@@ -345,6 +441,12 @@ footer { display: flex; flex-wrap: wrap; align-items: baseline; justify-content:
           <p class="work-eyebrow"><span class="work-dot"></span>Mobile product · Medical UX</p>
           <h3 class="work-title">NaSYMSurgical</h3>
           <p class="work-desc">Real-time nasal symmetry measurement for rhinoplasty, on hardware surgeons already carry. →</p>
+          <div class="stat-row">
+            <div class="pri"><b>90%</b><span>wanted sub-mm accuracy</span></div>
+            <div class="pri"><b>100%</b><span>wanted real-time feedback</span></div>
+            <div class="pri"><b>0.44mm</b><span>vs. clinical scanner</span></div>
+          </div>
+          <p class="stat-source">From interviews with 8 facial plastic surgeons and 5 surgical residents, and the iPhone-vs-Canfield H1 measurement.</p>
         </div>
       </a>
 
@@ -370,6 +472,36 @@ class Component extends DCLogic {
     };
   }
   componentDidMount() {
+    // token console: swatches re-skin the demo via the same --brand/--brand-ink
+    // custom properties each case study panel already uses; the mode button is
+    // a visual-only preview (inverted filter), not a claim the site has a real
+    // dark theme yet.
+    this.consoleCleanup = [];
+    document.querySelectorAll('.console').forEach(console => {
+      const demo = console.querySelector('[data-console-demo]');
+      if (!demo) return;
+      console.querySelectorAll('.swatch').forEach(sw => {
+        const onClick = () => {
+          console.querySelectorAll('.swatch').forEach(s => s.classList.remove('on'));
+          sw.classList.add('on');
+          demo.style.setProperty('--brand', sw.dataset.brand);
+          demo.style.setProperty('--brand-ink', sw.dataset.ink);
+        };
+        sw.addEventListener('click', onClick);
+        this.consoleCleanup.push(() => sw.removeEventListener('click', onClick));
+      });
+      const modeBtn = console.querySelector('[data-console-mode]');
+      if (modeBtn) {
+        let dark = false;
+        const onMode = () => {
+          dark = !dark;
+          demo.style.filter = dark ? 'invert(1) hue-rotate(180deg)' : '';
+          modeBtn.textContent = dark ? 'Preview: light' : 'Preview: dark';
+        };
+        modeBtn.addEventListener('click', onMode);
+        this.consoleCleanup.push(() => modeBtn.removeEventListener('click', onMode));
+      }
+    });
     const io = window.IntersectionObserver && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
       ? new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.06 })
       : null;
@@ -398,6 +530,7 @@ class Component extends DCLogic {
     if (this.revealFailsafe) clearTimeout(this.revealFailsafe);
     if (this.io) this.io.disconnect();
     if (this.probeIo) this.probeIo.disconnect();
+    if (this.consoleCleanup) this.consoleCleanup.forEach(fn => fn());
   }
 }
 
