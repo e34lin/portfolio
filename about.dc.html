@@ -5,15 +5,45 @@
 <base href="/portfolio/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="support.js"></script>
+<script>try{if(sessionStorage.getItem('dc-ldg-seen')){document.write('<style>#ldg-overlay{display:none!important}</style>')}}catch(e){}</script>
+<script src="loading.js" defer></script>
+<script src="nav.js" defer></script>
+<style>
+/* Loading boot cover — inline so it paints before the CDN fetch even starts.
+   Colors mirror the slate palette in _ds/.../styles.css; update both if it changes. */
+#ldg-overlay{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#eef1f6;opacity:1;transition:opacity .4s cubic-bezier(.4,0,.2,1);}
+.ldg-ring{position:relative;width:64px;height:64px;display:flex;align-items:center;justify-content:center;}
+.ldg-ring svg{position:absolute;inset:0;transform:rotate(-90deg);}
+.ldg-ring-track{stroke:#dbe0ea;stroke-width:1.5;fill:none;}
+.ldg-ring-fill{stroke:#38457c;stroke-width:1.5;fill:none;stroke-linecap:round;}
+#ldg-mark{position:relative;font:580 13px/1 "Aspekta Variable",system-ui,sans-serif;letter-spacing:.02em;color:#1c2230;display:flex;}
+#ldg-mark span{display:inline-block;}
+#ldg-caption{margin:0;font:12.5px/1 "Aspekta Variable",system-ui,sans-serif;color:#69738c;letter-spacing:.01em;min-width:7.5em;text-align:center;}
+@media (prefers-reduced-motion: reduce){#ldg-overlay{transition:none}.ldg-ring svg{display:none}}
+</style>
 </head>
 <body>
+<div id="ldg-overlay" aria-hidden="true"><div class="ldg-ring"><svg viewBox="0 0 64 64"><circle class="ldg-ring-track" cx="32" cy="32" r="27"></circle><circle class="ldg-ring-fill" id="ldg-ring-fill" cx="32" cy="32" r="27" stroke-dasharray="169.6" stroke-dashoffset="169.6"></circle></svg><span id="ldg-mark"><span>E</span><span>L</span></span></div><p id="ldg-caption">Just one sec...</p></div>
+<div class="layout">
+<aside class="side">
+  <nav class="side-nav">
+    <a href="./#work">Work</a>
+    <a href="about/" aria-current="location"><span class="side-mark">✳</span>About</a>
+  </nav>
+  <div class="side-contact">
+    <p class="side-avail">Currently open to full-time roles.</p>
+    <div class="side-links">
+      <a href="mailto:lizlin.lin@gmail.com">lizlin.lin@gmail.com</a>
+      <a href="assets/resume.pdf" target="_blank" rel="noopener">Resume</a>
+      <a href="https://www.linkedin.com/in/e34lin/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+  </div>
+</aside>
+<div class="main">
 <x-dc>
 <helmet>
 <link rel="stylesheet" href="_ds/liz-modernist-70284a96-fc1c-4876-8891-e6e8d24beee1/styles.css">
 <script src="_ds/liz-modernist-70284a96-fc1c-4876-8891-e6e8d24beee1/_ds_bundle.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <title>About — Elizabeth Lin</title>
 <meta name="description" content="About Elizabeth Lin — a Product Designer at Microsoft working on Edge, focused on design tokens, theming architecture, and component systems.">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -22,180 +52,136 @@
 <meta property="og:type" content="profile">
 <meta name="twitter:card" content="summary">
 <style>
-:root { --display: "Instrument Serif", Georgia, serif; --leading: 26px; --edge: clamp(20px, 5vw, 72px); --measure: 58ch; }
-body { margin: 0; text-wrap: pretty; }
+:root { --display: "Aspekta Variable", system-ui, sans-serif; --leading: 26px; --edge: clamp(20px, 5vw, 72px); --measure: 58ch; }
+body { margin: 0; text-wrap: pretty; background: #e4e7ee; }
+a { color: var(--color-accent-700); }
+a:hover { color: var(--color-accent); }
 .wrap { max-width: 1160px; margin: 0 auto; padding: 0 var(--edge); }
-.nav { padding-inline: max(var(--edge), calc((100% - 1160px) / 2 + var(--edge))); position: sticky; top: 0; z-index: 10; }
-.kicker { display: block; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent-700); margin: 0 0 var(--space-3); }
-.display { font-family: var(--display); font-weight: 400; font-size: clamp(34px, 4.6vw, 56px); line-height: 1.04; letter-spacing: -0.02em; margin: 0; }
-.header .sub { font-size: 16px; line-height: 1.6; max-width: var(--measure); margin: var(--space-4) 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent); }
-.section-body { font-size: 16px; line-height: 1.6; max-width: var(--measure); margin: 0; color: color-mix(in srgb, var(--color-text) 82%, transparent); }
-.skill-label { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin: 0 0 10px; }
-.skill-list { font-size: 15px; line-height: 1.7; margin: 0; color: color-mix(in srgb, var(--color-text) 85%, transparent); }
-.contact-row { display: flex; gap: var(--space-3); flex-wrap: wrap; margin-top: var(--space-4); }
+@view-transition { navigation: auto; }
+
+/* persistent left sidebar — current-page nav up top, contact pinned to
+   the bottom, in place of a top bar + separate contact card/footer */
+.layout { display: flex; align-items: flex-start; max-width: 1760px; margin: clamp(48px, 4vw, 64px) auto; background: #fff; border-radius: 28px; box-shadow: 0 1px 2px rgba(20,22,28,0.04), 0 30px 70px rgba(20,22,28,0.14); }
+.side { position: sticky; top: clamp(48px, 4vw, 64px); flex: none; width: 224px; height: calc(100vh - clamp(48px, 4vw, 64px)); box-sizing: border-box; padding-top: clamp(16px,2vw,28px); padding-bottom: calc(1.3 * var(--leading)); padding-left: clamp(16px,2vw,28px); padding-right: clamp(16px,2vw,28px); display: flex; flex-direction: column; justify-content: space-between; view-transition-name: sidebar; }
+.side-nav { display: flex; flex-direction: column; gap: var(--space-4); }
+.side-nav a { position: relative; display: inline-block; padding-left: 20px; font-size: 14px; color: color-mix(in srgb, var(--color-text) 56%, transparent); text-decoration: none; }
+.side-nav a:hover { color: var(--color-text); }
+.side-nav a[aria-current="location"] { color: var(--color-text); }
+.side-mark { position: absolute; left: 0; top: 50%; transform: translateY(-50%); font-size: 11px; color: var(--color-accent); }
+.side-contact { display: flex; flex-direction: column; gap: var(--space-3); padding-left: 20px; }
+.side-avail { font-size: 12.5px; line-height: 1.4; color: color-mix(in srgb, var(--color-text) 55%, transparent); margin: 0; }
+.side-links { display: flex; flex-direction: column; gap: var(--space-2); }
+.side-links a { font-size: 13px; color: color-mix(in srgb, var(--color-text) 70%, transparent); text-decoration: none; }
+.side-links a:hover { color: var(--color-accent); }
+.main { flex: 1; min-width: 0; }
+@media (max-width: 860px) {
+  .layout { flex-direction: column; margin: 0; border-radius: 0; max-width: none; }
+  .side { position: static; width: auto; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-4) var(--edge); background: var(--glass-bg); border-bottom: 1px solid var(--glass-border); }
+  .side-nav { flex-direction: row; gap: var(--space-4); }
+  .side-nav a { padding-left: 18px; }
+  .side-mark { left: 0; }
+  .side-contact { flex-direction: row; align-items: center; gap: var(--space-4); padding-left: 0; }
+  .side-avail { display: none; }
+  .side-links { flex-direction: row; flex-wrap: wrap; gap: var(--space-4); }
+}
+
+.kicker { display: block; font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent-700); margin: 0 0 var(--space-3); }
+.about-header { margin: clamp(16px,2vw,28px) 0 0; display: grid; grid-template-columns: minmax(0,7fr) minmax(0,5fr); gap: var(--space-6) clamp(24px,4vw,56px); align-items: center; }
+.about-h { font-family: var(--display); font-weight: 580; font-size: clamp(34px, 4.6vw, 56px); line-height: 1.04; letter-spacing: -0.015em; margin: 0; }
+.about-sub { font-size: 16px; line-height: 1.6; max-width: var(--measure); margin: var(--space-4) 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent); }
+.about-portrait { margin: 0; }
+.about-portrait img { display: block; width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; border-radius: 20px; }
+.about-skills { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: var(--space-6) clamp(24px,3vw,40px); margin-top: calc(4 * var(--leading)); padding-bottom: calc(1.6 * var(--leading)); }
+.about-skill-label { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin: 0 0 12px; }
+/* a real list with a small marker, rather than <br>-joined text, gives the
+   grid a little of the rhythm the rest of the site already has (the
+   work-dot beside each case study's eyebrow) instead of reading as a bare
+   text dump. Spacing and the label's weight separate each group now,
+   instead of a rule over every one of them. */
+.about-skill-list { list-style: none; font-size: 15px; line-height: 1.8; margin: 0; padding: 0; color: color-mix(in srgb, var(--color-text) 85%, transparent); }
+.about-skill-list li { position: relative; padding-left: 14px; }
+.about-skill-list li::before { content: ""; position: absolute; left: 0; top: 0.66em; width: 6px; height: 6px; border-radius: 50%; background: color-mix(in srgb, var(--color-text) 55%, transparent); }
+@media (max-width: 1000px) { .about-skills { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 800px) {
+  .about-header { grid-template-columns: 1fr; }
+  /* photo first on mobile so the read goes name -> face -> bio, instead of
+     making a reader scroll past a full-width image mid-paragraph */
+  .about-header > div { order: 2; }
+  .about-portrait { order: 1; }
+}
+
 footer { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-3) var(--space-6); padding: calc(1.2 * var(--leading)) 0 calc(2 * var(--leading)); margin-top: calc(0.6 * var(--leading)); border-top: 1px solid var(--color-divider); font-size: 13px; color: color-mix(in srgb, var(--color-text) 66%, transparent); }
-.cred-name { font-family: var(--display); font-weight: 400; font-size: 19px; line-height: 1; color: var(--color-text); margin: 0; }
+.cred-name { font-family: var(--display); font-weight: 580; font-size: 19px; line-height: 1; color: var(--color-text); margin: 0; }
 .cred-links { display: flex; gap: var(--space-4); flex-wrap: wrap; }
 .cred-links a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--color-divider); padding-bottom: 2px; }
 .cred-links a:hover { color: var(--color-accent); border-bottom-color: var(--color-accent); }
 .cred-year { margin: 0; }
-
-/* layout only — chrome comes from the surface variant */
-.header { margin: calc(2 * var(--leading)) 0 0; display: grid; grid-template-columns: minmax(0,7fr) minmax(0,5fr); gap: var(--space-6) clamp(24px,4vw,56px); align-items: center; }
-.portrait { margin: 0; }
-.portrait img { display: block; width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; border-radius: 20px; }
-.panel { margin: 0; }
-.nav a.nav-brand { font-size: 18px; font-family: var(--font-heading); font-weight: var(--font-heading-weight); color: var(--color-text); }
-.nav a.nav-brand:hover { color: var(--color-accent); }
-.skills { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: var(--space-6); }
-@media (max-width: 1000px) { .skills { grid-template-columns: repeat(2, minmax(0,1fr)); } }
-
-/* ---- surface ---- */
-/* ---- surface: the panels below ---- */
-[data-sf="cards"] .panel { padding: clamp(24px,3vw,40px); border-radius: var(--radius-lg); background: var(--glass-bg); border: 1px solid var(--glass-border); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); box-shadow: var(--shadow-sm); margin-bottom: var(--space-6); }
-[data-sf="flush"] .panel { padding: calc(1.8 * var(--leading)) 0; border-top: 1px solid var(--color-divider); }
-[data-sf="plain"] .panel { padding: 0 0 calc(2.2 * var(--leading)); }
-
-/* ---- contact panel: set independently of the other panels ---- */
-[data-cs="card"] .panel.contact { padding: clamp(24px,3vw,40px); border-top: 0; border-radius: var(--radius-lg); background: var(--glass-bg); border: 1px solid var(--glass-border); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); box-shadow: var(--shadow-sm); }
-[data-cs="tint"] .panel.contact { padding: clamp(24px,3vw,40px); border-top: 0; border-radius: var(--radius-lg); background: var(--color-accent-100); border: 1px solid var(--color-accent-300); }
-[data-cs="flush"] .panel.contact { padding: calc(1.8 * var(--leading)) 0; border: 0; border-top: 1px solid var(--color-divider); border-radius: 0; background: none; box-shadow: none; }
-[data-cs="plain"] .panel.contact { padding: 0 0 calc(2.2 * var(--leading)); border: 0; border-radius: 0; background: none; box-shadow: none; }
-
-/* ---- hero surface: set independently of the panels ---- */
-[data-hs="cards"] .header { padding: clamp(24px,3vw,40px); border-radius: var(--radius-lg); background: var(--glass-bg); border: 1px solid var(--glass-border); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); box-shadow: var(--shadow-md); margin-bottom: var(--space-6); }
-[data-hs="flush"] .header { padding-bottom: calc(1.8 * var(--leading)); }
-[data-hs="plain"] .header { padding-bottom: calc(2.2 * var(--leading)); }
-[data-hs="accent"] .header { padding: clamp(28px,3.4vw,48px); border-radius: var(--radius-lg); background: linear-gradient(135deg, var(--color-accent), var(--color-accent-700)); color: var(--color-bg); box-shadow: var(--shadow-md); margin-bottom: var(--space-6); }
-[data-hs="accent"] .header .kicker { color: var(--color-bg); opacity: 0.82; }
-[data-hs="accent"] .header .sub { color: var(--color-bg); opacity: 0.92; }
-[data-hs="tint"] .header { padding: clamp(24px,3vw,40px); border-radius: var(--radius-lg); background: var(--color-accent-100); border: 1px solid var(--color-accent-300); margin-bottom: var(--space-6); }
-
-/* ---- header layout ---- */
-[data-hl="flipped"] .header { grid-template-columns: minmax(0,5fr) minmax(0,7fr); }
-[data-hl="flipped"] .header > div { order: 2; }
-[data-hl="flipped"] .header > .portrait { order: 1; }
-[data-hl="stacked"] .header { grid-template-columns: 1fr; }
-[data-hl="stacked"] .portrait { max-width: 300px; }
-[data-hl="banner"] .header { grid-template-columns: 1fr; }
-[data-hl="banner"] .portrait img { aspect-ratio: 21/9; }
-[data-hl="none"] .header { grid-template-columns: 1fr; }
-[data-hl="none"] .portrait { display: none; }
-
-/* ---- focus list ---- */
-[data-sk="rows"] .skills { display: block; }
-[data-sk="rows"] .skills > div { display: grid; grid-template-columns: minmax(0,150px) minmax(0,1fr); gap: 8px clamp(20px,3vw,40px); padding: 14px 0; border-top: 1px solid var(--color-divider); }
-[data-sk="rows"] .skills > div:first-child { border-top: 0; padding-top: 0; }
-[data-sk="rows"] .skill-label { margin: 0; padding-top: 3px; }
-[data-sk="list"] .skills { display: block; }
-[data-sk="list"] .skills > div + div { margin-top: var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--color-divider); }
-
-@media (max-width: 800px) {
-  .header { grid-template-columns: 1fr; }
-  .skills { grid-template-columns: 1fr; }
-  [data-sk="rows"] .skills > div { grid-template-columns: 1fr; }
-}
 
 /* on-load entrance. opacity and transform run as separate animations so the
    fade can stay gradual while the lift decelerates. */
 @keyframes dcFade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes dcLift { from { transform: translateY(13px); } to { transform: none; } }
 @media (prefers-reduced-motion: no-preference) {
-  .nav { animation: dcFade 600ms cubic-bezier(.33,0,.35,1) both; }
-  .header > div > * { --i: 0; animation: dcFade 700ms cubic-bezier(.33,0,.35,1) both, dcLift 700ms cubic-bezier(.16,.7,.28,1) both; animation-delay: calc(120ms + var(--i) * 78ms); }
-  .header > div > :nth-child(2) { --i: 1; }
-  .header > div > :nth-child(3) { --i: 2; }
-  .header > div > :nth-child(4) { --i: 3; }
-  .portrait { animation: dcFade 760ms cubic-bezier(.33,0,.35,1) both, dcLift 760ms cubic-bezier(.16,.7,.28,1) both; animation-delay: 180ms; }
+  .side { animation: dcFade 600ms cubic-bezier(.33,0,.35,1) both; }
+  .about-header > div > * { --i: 0; animation: dcFade 700ms cubic-bezier(.33,0,.35,1) both, dcLift 700ms cubic-bezier(.16,.7,.28,1) both; animation-delay: calc(120ms + var(--i) * 78ms); }
+  .about-header > div > :nth-child(2) { --i: 1; }
+  .about-header > div > :nth-child(3) { --i: 2; }
+  .about-header > div > :nth-child(4) { --i: 3; }
+  .about-portrait { animation: dcFade 760ms cubic-bezier(.33,0,.35,1) both, dcLift 760ms cubic-bezier(.16,.7,.28,1) both; animation-delay: 180ms; }
 }
 
 /* scroll reveal, applied by the observer in componentDidMount */
 .reveal { opacity: 0; transform: translateY(10px); transition: opacity 500ms cubic-bezier(.33,0,.35,1), transform 500ms cubic-bezier(.16,.7,.28,1); }
 .reveal.is-in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .reveal, .reveal.is-in { opacity: 1; transform: none; transition: none; } }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
 </style>
 </helmet>
-<div data-sf="{{ surface }}" data-hs="{{ heroSurface }}" data-hl="{{ headerLayout }}" data-sk="{{ focusLayout }}" data-cs="{{ contactSurface }}">
-<nav class="nav">
-  <a href="./" class="nav-brand" style="text-decoration:none;">Elizabeth Lin</a>
-  <a href="./#work">Work</a>
-  <a href="about/" aria-current="location">About</a>
-  <a href="assets/resume.pdf" target="_blank" rel="noopener">Resume</a>
-  <a href="mailto:lizlin.lin@gmail.com"><button type="button" class="btn btn-primary">Get in touch</button></a>
-</nav>
-
 <div class="wrap">
-
-  
-
-  <header class="header">
+  <div class="about-header">
     <div>
       <span class="kicker">About</span>
-      <h1 class="display">Hi, I'm Elizabeth.</h1>
-      <p class="sub">I'm a Product Designer at Microsoft, working on Edge. Most of my work sits between design and engineering. I read the code to find out how a product is actually built, and I make the pieces other designers work from.</p>
-
-      <p class="sub">Outside of work I have two dogs, play a lot of tennis, and bring a camera more places than I need to. I'm usually also trying to track down a better version of whatever I ate last.</p>
+      <h1 class="about-h">Hi, I'm Elizabeth.</h1>
+      <p class="about-sub">I'm a Product Designer at Microsoft, working on Edge. Most of my work sits between design and engineering. I read the code to find out how a product is actually built, and I make the pieces other designers work from.</p>
+      <p class="about-sub">Outside of work I have two dogs, play a lot of tennis, and bring a camera more places than I need to. I'm usually also trying to track down a better version of whatever I ate last.</p>
+      <p class="about-sub">I'm open to full-time roles, and always happy to talk, whether that's a project, a collaboration, or just design systems — <a href="mailto:lizlin.lin@gmail.com">say hello</a>.</p>
     </div>
-    <figure class="portrait"><img src="assets/about-portrait.jpg" alt="Elizabeth Lin"></figure>
-  </header><section class="panel">
-    <span class="kicker">Focus</span>
-    <div class="skills">
-      <div>
-        <p class="skill-label">Systems</p>
-        <p class="skill-list">Design tokens<br>Theming architecture<br>Component libraries</p>
-      </div>
-      <div>
-        <p class="skill-label">Product</p>
-        <p class="skill-list">User research<br>End-to-end flows<br>Prototyping and testing</p>
-      </div>
-      <div>
-        <p class="skill-label">Technical</p>
-        <p class="skill-list">Reading production source<br>Chromium and upstream<br>Front-end in Swift</p>
-      </div>
-      <div>
-        <p class="skill-label">Where</p>
-        <p class="skill-list">Microsoft Edge<br>Crafting Inc.<br>Sunnybrook Research Institute</p>
-      </div>
+    <figure class="about-portrait"><img src="assets/about-portrait.jpg" alt="Elizabeth Lin"></figure>
+  </div>
+  <div class="about-skills">
+    <div class="about-skill-group">
+      <p class="about-skill-label">Systems</p>
+      <ul class="about-skill-list"><li>Design tokens</li><li>Theming architecture</li><li>Component libraries</li></ul>
     </div>
-  </section>
-
-  <section class="panel contact">
-    <span class="kicker">Get in touch</span>
-    <p class="section-body">I'm open to full-time roles, and always happy to talk, whether that's a project, a collaboration, or just design systems.</p>
-    <div class="contact-row">
-      <a href="mailto:lizlin.lin@gmail.com"><button type="button" class="btn btn-primary">Email me</button></a>
-      <a href="https://www.linkedin.com/in/e34lin/" target="_blank" rel="noopener"><button type="button" class="btn btn-secondary">LinkedIn ↗</button></a>
+    <div class="about-skill-group">
+      <p class="about-skill-label">Product</p>
+      <ul class="about-skill-list"><li>User research</li><li>End-to-end flows</li><li>Prototyping and testing</li></ul>
     </div>
-  </section>
-
-</div><div class="wrap"><footer>
+    <div class="about-skill-group">
+      <p class="about-skill-label">Technical</p>
+      <ul class="about-skill-list"><li>Reading production source</li><li>Chromium and upstream</li><li>Front-end in Swift</li></ul>
+    </div>
+    <div class="about-skill-group">
+      <p class="about-skill-label">Where</p>
+      <ul class="about-skill-list"><li>Microsoft Edge</li><li>Crafting Inc.</li><li>Sunnybrook Research Institute</li></ul>
+    </div>
+  </div>
+</div>
+<div class="wrap"><footer>
   <p class="cred-name">Elizabeth Lin</p>
   <div class="cred-links"><a href="mailto:lizlin.lin@gmail.com">lizlin.lin@gmail.com</a><a href="https://www.linkedin.com/in/e34lin/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
   <p class="cred-year">© 2026</p>
 </footer></div>
-</div>
 
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;contactSurface&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;card&quot;,&quot;options&quot;:[&quot;card&quot;,&quot;tint&quot;,&quot;flush&quot;,&quot;plain&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Layout&quot;},&quot;surface&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;plain&quot;,&quot;options&quot;:[&quot;cards&quot;,&quot;flush&quot;,&quot;plain&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Layout&quot;},&quot;heroSurface&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;plain&quot;,&quot;options&quot;:[&quot;match&quot;,&quot;cards&quot;,&quot;flush&quot;,&quot;plain&quot;,&quot;tint&quot;,&quot;accent&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Layout&quot;},&quot;headerLayout&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;flipped&quot;,&quot;options&quot;:[&quot;split&quot;,&quot;flipped&quot;,&quot;stacked&quot;,&quot;banner&quot;,&quot;none&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Layout&quot;},&quot;focusLayout&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;columns&quot;,&quot;options&quot;:[&quot;columns&quot;,&quot;rows&quot;,&quot;list&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Layout&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{}">
 class Component extends DCLogic {
-  renderVals() {
-    const surface = this.props.surface ?? 'cards';
-    const hero = this.props.heroSurface ?? 'match';
-    const contact = this.props.contactSurface ?? 'card';
-    return {
-      contactSurface: contact,
-      surface,
-      heroSurface: hero === 'match' ? surface : hero,
-      headerLayout: this.props.headerLayout ?? 'split',
-      focusLayout: this.props.focusLayout ?? 'columns',
-    };
-  }
   componentDidMount() {
     const io = window.IntersectionObserver && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
       ? new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.06 })
       : null;
     if (!io) return;
-    this.revealTargets = [...document.querySelectorAll('.panel, footer')];
+    this.revealTargets = [...document.querySelectorAll('.about-skills, footer')];
     this.revealTargets.forEach(el => { el.classList.add('reveal'); io.observe(el); });
     this.io = io;
     // Failsafe: reveal everything if the observer never fires. The 1px probe
@@ -222,5 +208,7 @@ class Component extends DCLogic {
   }
 }
 </script>
+</div>
+</div>
 </body>
 </html>

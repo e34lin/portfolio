@@ -1,6 +1,6 @@
 # Modernist design system
 
-Modernist is round, glassy and clean, set entirely in Archivo: a soft warm-white ground with faint accent glows, translucent glass surfaces with backdrop blur, soft corner radii (8px controls, 6px small) and hairline rules. Red stays the single accent, spent sparingly on primary actions and small emphasis.
+Modernist is round, glassy and clean, set entirely in Aspekta: a cool blue-gray ground with faint accent glows, translucent glass surfaces with backdrop blur, soft corner radii (8px controls, 6px small) and hairline rules. Ink indigo stays the single accent, spent sparingly on primary actions and small emphasis.
 
 ## How to use this
 
@@ -11,15 +11,15 @@ Modernist is round, glassy and clean, set entirely in Archivo: a soft warm-white
 
 ## Direction
 
-Soft, layered, luminous. The body carries faint accent-tinted glows on a warm white ground; content floats above it on glass panels (`--glass-bg` + `--glass-blur` + a bright `--glass-border`, packaged as the `.glass` utility and baked into `.card`, `.nav`, `.dialog`, `.input`, `.seg` and `.btn-secondary`). Corners are softly rounded — `--radius-sm` 6px for small controls (tags), `--radius-md` 8px for default controls (buttons, inputs, cards), `--radius-lg` 24px for large panels (dialogs). Rules are 1px hairlines (`--color-divider`); depth comes from soft diffuse shadows (`--shadow-sm/md/lg`), never hard edges. Photography runs full color in rounded frames.
+Soft, layered, luminous. The body carries faint accent-tinted glows on a warm white ground; content floats above it on glass panels (`--glass-bg` + `--glass-blur` + a bright `--glass-border`, packaged as the `.glass` utility and baked into `.card`, `.nav`, `.dialog`, `.input`, `.seg` and `.btn-secondary`). Corners are rounded, slightly crisper than before — `--radius-sm` 5px for small controls (tags), `--radius-md` 7px for default controls (buttons, inputs, cards), `--radius-lg` 12px for large panels (dialogs). Rules are 1px hairlines (`--color-divider`); depth comes from soft diffuse shadows (`--shadow-sm/md/lg`), never hard edges. Photography runs full color in rounded frames.
 
 ## Color
 
-A cool light ground (`--color-bg` #f2f3f6, lit by subtle accent glows in the body background) with `--color-text` #26282e and a single indigo accent #4a5fd6 (a mono scheme: the `--color-accent-2-*` variables mirror the accent ramp exactly; treat them as one role). Each role carries a 100–900 tonal ramp (`--color-neutral-100` … `--color-accent-2-900`) generated in OKLCH on a shared perceptual lightness scale. Use the light steps (100–300) for tinted fills, hovers and subtle borders, 500 as the role's base, and the dark steps (700–900) for text on tinted fills and for pressed states; prefer ramp steps over ad-hoc `color-mix()`. For elevation use `--shadow-sm/md/lg` (already tuned to the ground) rather than ad-hoc box-shadows.
+A cool light ground (`--color-bg` #eef1f6, lit by subtle accent glows in the body background) with `--color-text` #1c2230 and a single ink-indigo accent #38457c (a mono scheme: the `--color-accent-2-*` variables mirror the accent ramp exactly; treat them as one role). Each role carries a 100–900 tonal ramp (`--color-neutral-100` … `--color-accent-2-900`) generated in OKLCH on a shared perceptual lightness scale. Use the light steps (100–300) for tinted fills, hovers and subtle borders, 500 as the role's base, and the dark steps (700–900) for text on tinted fills and for pressed states; prefer ramp steps over ad-hoc `color-mix()`. For elevation use `--shadow-sm/md/lg` (already tuned to the ground) rather than ad-hoc box-shadows.
 
 ## Type
 
-Archivo for headings over Archivo for body text, loaded as `--font-heading` / `--font-body`; headings sit at weight 600 (`--font-heading-weight`) — confident, not heavy. Density 1.00× is baked into the `--space-*` scale — use the variables, not raw numbers.
+Aspekta (self-hosted, OFL-1.1) for headings over Aspekta for body text, loaded as `--font-heading` / `--font-body`; headings sit at weight 650 (`--font-heading-weight`) — confident, not heavy. Density ~0.88× is baked into the `--space-*` scale (tightened from 1.00× to suit the denser grotesk) — use the variables, not raw numbers.
 
 ## Icons
 

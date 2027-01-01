@@ -5,16 +5,46 @@
 <base href="/portfolio/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="support.js"></script>
+<script>try{if(sessionStorage.getItem('dc-ldg-seen')){document.write('<style>#ldg-overlay{display:none!important}</style>')}}catch(e){}</script>
+<script src="loading.js" defer></script>
+<script src="nav.js" defer></script>
+<style>
+/* Loading boot cover — inline so it paints before the CDN fetch even starts.
+   Colors mirror the slate palette in _ds/.../styles.css; update both if it changes. */
+#ldg-overlay{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#eef1f6;opacity:1;transition:opacity .4s cubic-bezier(.4,0,.2,1);}
+.ldg-ring{position:relative;width:64px;height:64px;display:flex;align-items:center;justify-content:center;}
+.ldg-ring svg{position:absolute;inset:0;transform:rotate(-90deg);}
+.ldg-ring-track{stroke:#dbe0ea;stroke-width:1.5;fill:none;}
+.ldg-ring-fill{stroke:#38457c;stroke-width:1.5;fill:none;stroke-linecap:round;}
+#ldg-mark{position:relative;font:580 13px/1 "Aspekta Variable",system-ui,sans-serif;letter-spacing:.02em;color:#1c2230;display:flex;}
+#ldg-mark span{display:inline-block;}
+#ldg-caption{margin:0;font:12.5px/1 "Aspekta Variable",system-ui,sans-serif;color:#69738c;letter-spacing:.01em;min-width:7.5em;text-align:center;}
+@media (prefers-reduced-motion: reduce){#ldg-overlay{transition:none}.ldg-ring svg{display:none}}
+</style>
 </head>
 <body>
+<div id="ldg-overlay" aria-hidden="true"><div class="ldg-ring"><svg viewBox="0 0 64 64"><circle class="ldg-ring-track" cx="32" cy="32" r="27"></circle><circle class="ldg-ring-fill" id="ldg-ring-fill" cx="32" cy="32" r="27" stroke-dasharray="169.6" stroke-dashoffset="169.6"></circle></svg><span id="ldg-mark"><span>E</span><span>L</span></span></div><p id="ldg-caption">Just one sec...</p></div>
+<div class="layout">
+<aside class="side">
+  <nav class="side-nav">
+    <a href="./#work" aria-current="location"><span class="side-mark">✳</span>Work</a>
+    <a href="about/">About</a>
+  </nav>
+  <div class="side-contact">
+    <p class="side-avail">Currently open to full-time roles.</p>
+    <div class="side-links">
+      <a href="mailto:lizlin.lin@gmail.com">lizlin.lin@gmail.com</a>
+      <a href="assets/resume.pdf" target="_blank" rel="noopener">Resume</a>
+      <a href="https://www.linkedin.com/in/e34lin/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+  </div>
+</aside>
+<div class="main">
 <x-dc>
 <helmet>
 <link rel="stylesheet" href="_ds/liz-modernist-70284a96-fc1c-4876-8891-e6e8d24beee1/styles.css">
 <script src="_ds/liz-modernist-70284a96-fc1c-4876-8891-e6e8d24beee1/_ds_bundle.js"></script>
 <script src="image-slot.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <title>Edge component layer — Elizabeth Lin</title>
 <meta name="description" content="Case study: deciding what a browser should carry, which parts of Edge's interface the team must own and which it should stop owning.">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -23,21 +53,45 @@
 <meta property="og:type" content="article">
 <meta name="twitter:card" content="summary">
 <style>
-:root { --display: "Instrument Serif", Georgia, serif; --leading: 26px; --edge: clamp(20px, 5vw, 72px); --measure: 58ch; --label-ink: color-mix(in srgb, var(--color-text) 70%, transparent); }
-body { margin: 0; text-wrap: pretty; }
+:root { --display: "Aspekta Variable", system-ui, sans-serif; --leading: 26px; --edge: clamp(20px, 5vw, 72px); --measure: 58ch; --label-ink: color-mix(in srgb, var(--color-text) 70%, transparent); }
+body { margin: 0; text-wrap: pretty; background: #e4e7ee; }
 a { color: var(--color-accent-700); }
 a:hover { color: var(--color-accent); }
 .wrap { max-width: 1160px; margin: 0 auto; padding: 0 var(--edge); }
-.nav { padding-inline: max(var(--edge), calc((100% - 1160px) / 2 + var(--edge))); position: sticky; top: 0; z-index: 10; }
-.nav a.nav-brand { font-size: 18px; font-family: var(--font-heading); font-weight: var(--font-heading-weight); color: var(--color-text); }
-.nav a.nav-brand:hover { color: var(--color-accent); }
-.backlink { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; letter-spacing: 0.01em; text-decoration: none; color: color-mix(in srgb, var(--color-text) 76%, transparent); padding: calc(1.1 * var(--leading)) 0 0; }
+@view-transition { navigation: auto; }
+
+/* persistent left sidebar — current-page nav up top, contact pinned to
+   the bottom, in place of a top bar + separate contact card/footer */
+.layout { display: flex; align-items: flex-start; max-width: 1760px; margin: clamp(48px, 4vw, 64px) auto; background: #fff; border-radius: 28px; box-shadow: 0 1px 2px rgba(20,22,28,0.04), 0 30px 70px rgba(20,22,28,0.14); }
+.side { position: sticky; top: clamp(48px, 4vw, 64px); flex: none; width: 224px; height: calc(100vh - clamp(48px, 4vw, 64px)); box-sizing: border-box; padding-top: clamp(16px,2vw,28px); padding-bottom: calc(1.3 * var(--leading)); padding-left: clamp(16px,2vw,28px); padding-right: clamp(16px,2vw,28px); display: flex; flex-direction: column; justify-content: space-between; view-transition-name: sidebar; }
+.side-nav { display: flex; flex-direction: column; gap: var(--space-4); }
+.side-nav a { position: relative; display: inline-block; padding-left: 20px; font-size: 14px; color: color-mix(in srgb, var(--color-text) 56%, transparent); text-decoration: none; }
+.side-nav a:hover { color: var(--color-text); }
+.side-nav a[aria-current="location"] { color: var(--color-text); }
+.side-mark { position: absolute; left: 0; top: 50%; transform: translateY(-50%); font-size: 11px; color: var(--color-accent); }
+.side-contact { display: flex; flex-direction: column; gap: var(--space-3); padding-left: 20px; }
+.side-avail { font-size: 12.5px; line-height: 1.4; color: color-mix(in srgb, var(--color-text) 55%, transparent); margin: 0; }
+.side-links { display: flex; flex-direction: column; gap: var(--space-2); }
+.side-links a { font-size: 13px; color: color-mix(in srgb, var(--color-text) 70%, transparent); text-decoration: none; }
+.side-links a:hover { color: var(--color-accent); }
+.main { flex: 1; min-width: 0; }
+@media (max-width: 860px) {
+  .layout { flex-direction: column; margin: 0; border-radius: 0; max-width: none; }
+  .side { position: static; width: auto; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-4) var(--edge); background: var(--glass-bg); border-bottom: 1px solid var(--glass-border); }
+  .side-nav { flex-direction: row; gap: var(--space-4); }
+  .side-nav a { padding-left: 18px; }
+  .side-mark { left: 0; }
+  .side-contact { flex-direction: row; align-items: center; gap: var(--space-4); padding-left: 0; }
+  .side-avail { display: none; }
+  .side-links { flex-direction: row; flex-wrap: wrap; gap: var(--space-4); }
+}
+.backlink { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; letter-spacing: 0.01em; text-decoration: none; color: color-mix(in srgb, var(--color-text) 76%, transparent); padding: clamp(16px,2vw,28px) 0 0; }
 .backlink:hover { color: var(--color-accent); }
 .backlink + .header { padding-top: calc(1.1 * var(--leading)); }
 .backlink span { font-size: 15px; line-height: 1; }
-.kicker { display: block; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent-700); margin: 0 0 var(--space-3); }
+.kicker { display: block; font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent-700); margin: 0 0 var(--space-3); }
 .header { padding: calc(2.4 * var(--leading)) 0 calc(1.8 * var(--leading)); }
-.display { font-family: var(--display); font-weight: 400; font-size: clamp(32px, 4.6vw, 52px); line-height: 1.04; letter-spacing: -0.015em; margin: 0; max-width: 20ch; }
+.display { font-family: var(--display); font-weight: 580; font-size: clamp(32px, 4.6vw, 52px); line-height: 1.04; letter-spacing: -0.012em; margin: 0; max-width: 20ch; }
 .hero-q { font-size: 18px; line-height: 1.55; max-width: 54ch; margin: var(--space-4) 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent); }
 .meta-row { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); row-gap: var(--space-4); column-gap: var(--space-6); margin-top: var(--space-6); align-items: start; }
 .meta-label { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--label-ink); margin: 0 0 4px; }
@@ -138,8 +192,8 @@ a:hover { color: var(--color-accent); }
 [data-fn="on"] .fn-off, [data-fn="off"] .fn-on { display: none; }
 
 .rail { display: none; }
-@media (min-width: 1560px) {
-  .rail { display: block; position: fixed; top: 50%; transform: translateY(-50%); left: calc((100vw - 1160px) / 2 - 188px); width: 164px; z-index: 5; }
+@media (min-width: 1756px) {
+  .rail { display: block; position: fixed; top: 50%; transform: translateY(-50%); left: calc((100vw - 1356px) / 2 + 8px); width: 164px; z-index: 5; }
   .rail-grp { margin: 0 0 18px; }
   .rail-grp:last-child { margin-bottom: 0; }
   .rail-h { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent-700); margin: 0 0 7px; font-family: var(--font-heading); font-weight: var(--font-heading-weight); }
@@ -177,6 +231,7 @@ footer.credits { display: flex; flex-wrap: wrap; align-items: baseline; justify-
 .reveal { opacity: 0; transform: translateY(10px); transition: opacity 500ms cubic-bezier(.33,0,.35,1), transform 500ms cubic-bezier(.16,.7,.28,1); }
 .reveal.is-in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .reveal, .reveal.is-in { opacity: 1; transform: none; transition: none; } }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
 .progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 20; pointer-events: none; }
 .progress span { display: block; height: 100%; width: 0%; background: var(--color-accent); transition: width 90ms linear; }
 
@@ -185,7 +240,7 @@ footer.credits { display: flex; flex-wrap: wrap; align-items: baseline; justify-
 @keyframes dcFade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes dcLift { from { transform: translateY(13px); } to { transform: none; } }
 @media (prefers-reduced-motion: no-preference) {
-  .nav { animation: dcFade 600ms cubic-bezier(.33,0,.35,1) both; }
+  .side { animation: dcFade 600ms cubic-bezier(.33,0,.35,1) both; }
   .backlink { animation: dcFade 660ms cubic-bezier(.33,0,.35,1) both, dcLift 660ms cubic-bezier(.16,.7,.28,1) both; animation-delay: 80ms; }
   .header > * { --i: 0; animation: dcFade 700ms cubic-bezier(.33,0,.35,1) both, dcLift 700ms cubic-bezier(.16,.7,.28,1) both; animation-delay: calc(140ms + var(--i) * 78ms); }
   .header > :nth-child(2) { --i: 1; }
@@ -197,13 +252,6 @@ footer.credits { display: flex; flex-wrap: wrap; align-items: baseline; justify-
 </helmet>
 <div data-st="{{ titleStyle }}" data-div="{{ dividerStyle }}" data-fn="{{ featureNames }}">
 <div class="progress"><span></span></div>
-<nav class="nav">
-  <a href="./" class="nav-brand" style="text-decoration:none;">Elizabeth Lin</a>
-  <a href="./#work">Work</a>
-  <a href="about/">About</a>
-  <a href="assets/resume.pdf" target="_blank" rel="noopener">Resume</a>
-  <a href="mailto:lizlin.lin@gmail.com"><button type="button" class="btn btn-primary">Get in touch</button></a>
-</nav>
 <nav class="rail" aria-label="Sections">
   <div class="rail-grp">
     <p class="rail-h">Overview</p>
@@ -510,5 +558,7 @@ class Component extends DCLogic {
 }
 
 </script>
+</div>
+</div>
 </body>
 </html>
